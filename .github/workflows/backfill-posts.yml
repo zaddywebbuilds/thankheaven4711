@@ -1,0 +1,63 @@
+name: Backfill Blog Posts
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "First date to backfill (YYYY-MM-DD)"
+        required: true
+        default: "2026-11-06"
+      end_date:
+        description: "Last date to backfill inclusive (YYYY-MM-DD)"
+        required: true
+        default: "2026-11-29"
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openai requests
+
+      - name: Generate posts for each missed date
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          START="${{ inputs.start_date }}"
+          END="${{ inputs.end_date }}"
+          CURRENT="$START"
+
+          while [ "$CURRENT" \<= "$END" ]; do
+            echo "==============================="
+            echo "Generating post for $CURRENT"
+            echo "==============================="
+            python scripts/generate_post.py --date "$CURRENT" || echo "WARN: failed for $CURRENT, continuing"
+            # Advance to next day
+            CURRENT=$(date -d "$CURRENT + 1 day" +%Y-%m-%d)
+          done
+
+      - name: Commit all backfilled posts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add blog/ sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            COUNT=$(git diff --cached --name-only | grep -c '\.html$' || true)
+            git commit -m "feat: backfill ${COUNT} blog posts (${{ inputs.start_date }} to ${{ inputs.end_date }})"
+            git push
+          fi

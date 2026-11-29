@@ -373,6 +373,11 @@ def update_sitemap(topic, post_date):
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--date", help="Post date YYYY-MM-DD (default: today)")
+    args = parser.parse_args()
+
     api_key = os.environ.get("DEEPSEEK_API_KEY")
     if not api_key:
         print("ERROR: DEEPSEEK_API_KEY not set", file=sys.stderr)
@@ -389,7 +394,11 @@ def main():
     print(f"Generating post: {topic['slug']}")
 
     client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
-    post_date = date.today()
+    if args.date:
+        from datetime import datetime
+        post_date = datetime.strptime(args.date, "%Y-%m-%d").date()
+    else:
+        post_date = date.today()
 
     html = generate_post_html(topic, post_date, client)
 
