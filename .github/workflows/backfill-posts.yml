@@ -93,7 +93,11 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing to commit"
           else
-            COUNT=$(git diff --cached --name-only | grep -c '\.html$' || true)
+            # blog/index.html changes on every run and is not a post, so
+            # counting it made a two-day backfill report as three posts.
+            COUNT=$(git diff --cached --name-only \
+              | grep '^blog/.*\.html$' \
+              | grep -vc '^blog/index\.html$' || true)
             git commit -m "feat: backfill ${COUNT} blog posts (${{ inputs.start_date }} to ${{ inputs.end_date }})"
             git push
           fi
