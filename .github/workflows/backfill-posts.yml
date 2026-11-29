@@ -3,14 +3,15 @@ name: Backfill Blog Posts
 on:
   workflow_dispatch:
     inputs:
+      # Deliberately no defaults. The previous ones spanned 24 days, and
+      # dispatching without reading them would have published 24 backdated
+      # posts and consumed 24 topics from the queue.
       start_date:
         description: "First date to backfill (YYYY-MM-DD)"
         required: true
-        default: "2026-11-06"
       end_date:
         description: "Last date to backfill inclusive (YYYY-MM-DD)"
         required: true
-        default: "2026-11-29"
 
 jobs:
   backfill:
@@ -36,18 +37,53 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
+          set -uo pipefail
           START="${{ inputs.start_date }}"
           END="${{ inputs.end_date }}"
-          CURRENT="$START"
 
-          while [ "$CURRENT" \<= "$END" ]; do
-            echo "==============================="
-            echo "Generating post for $CURRENT"
-            echo "==============================="
-            python scripts/generate_post.py --date "$CURRENT" || echo "WARN: failed for $CURRENT, continuing"
-            # Advance to next day
-            CURRENT=$(date -d "$CURRENT + 1 day" +%Y-%m-%d)
+          # Dates are compared as epoch seconds. The previous version used
+          # [ "$CURRENT" \<= "$END" ], and test has < and > but no <=, so the
+          # condition was false on the first pass, the loop never ran, and the
+          # job still reported success while generating nothing.
+          if ! START_TS=$(date -u -d "$START" +%s 2>/dev/null); then
+            echo "::error::start_date is not a date: $START"; exit 1
+          fi
+          if ! END_TS=$(date -u -d "$END" +%s 2>/dev/null); then
+            echo "::error::end_date is not a date: $END"; exit 1
+          fi
+          if [ "$START_TS" -gt "$END_TS" ]; then
+            echo "::error::start_date ($START) is after end_date ($END)"; exit 1
+          fi
+
+          generated=0
+          offset=0
+          while :; do
+            CURRENT=$(date -u -d "$START + $offset day" +%Y-%m-%d)
+            CURRENT_TS=$(date -u -d "$CURRENT" +%s)
+            if [ "$CURRENT_TS" -gt "$END_TS" ]; then break; fi
+
+            # A fat-fingered range would burn API credit and flood the blog.
+            if [ "$offset" -ge 31 ]; then
+              echo "::error::refusing to backfill more than 31 days in one run"; exit 1
+            fi
+
+            echo "::group::Generating post for $CURRENT"
+            if python scripts/generate_post.py --date "$CURRENT"; then
+              generated=$((generated + 1))
+            else
+              echo "::warning::generation failed for $CURRENT, continuing"
+            fi
+            echo "::endgroup::"
+
+            offset=$((offset + 1))
           done
+
+          # Finishing green having written nothing is how this went unnoticed
+          # the first time.
+          if [ "$generated" -eq 0 ]; then
+            echo "::error::no posts were generated for $START..$END"; exit 1
+          fi
+          echo "Generated $generated post(s)."
 
       - name: Commit all backfilled posts
         run: |
