@@ -8,6 +8,14 @@
   <atom:link href="https://thankheaven4711maui.com/blog/feed.xml" rel="self" type="application/rss+xml" />
 
   <item>
+    <title><![CDATA[Visiting Maui in January: What to Expect]]></title>
+    <link>https://thankheaven4711maui.com/blog/maui-january-travel-guide.html</link>
+    <guid isPermaLink="true">https://thankheaven4711maui.com/blog/maui-january-travel-guide.html</guid>
+    <description><![CDATA[January is peak whale season and peak visitor season. What the island is like in January and how to plan around the crowds.]]></description>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 -0000</pubDate>
+    <enclosure url="https://thankheaven4711maui.com/assets/gallery/lanai-v110-200.webp" type="image/webp" />
+  </item>
+  <item>
     <title><![CDATA[Visiting Maui in December: What to Expect]]></title>
     <link>https://thankheaven4711maui.com/blog/maui-december-travel-guide.html</link>
     <guid isPermaLink="true">https://thankheaven4711maui.com/blog/maui-december-travel-guide.html</guid>
@@ -158,14 +166,6 @@
     <description><![CDATA[Maui's dive sites include everything from Molokini's back wall to the Carthaginian wreck. Where to dive and which operators run the safest operations.]]></description>
     <pubDate>Wed, 21 Oct 2026 00:00:00 -0000</pubDate>
     <enclosure url="https://thankheaven4711maui.com/assets/gallery/beach-v087-200.webp" type="image/webp" />
-  </item>
-  <item>
-    <title><![CDATA[Best Beginner Hikes in Maui]]></title>
-    <link>https://thankheaven4711maui.com/blog/maui-hiking-guide-beginners.html</link>
-    <guid isPermaLink="true">https://thankheaven4711maui.com/blog/maui-hiking-guide-beginners.html</guid>
-    <description><![CDATA[From the Waihee Ridge Trail to the Kapalua Coastal Trail, the Maui hikes that reward effort without requiring technical skills or fitness you don't have yet.]]></description>
-    <pubDate>Tue, 20 Oct 2026 00:00:00 -0000</pubDate>
-    <enclosure url="https://thankheaven4711maui.com/assets/gallery/beach-038-400.webp" type="image/webp" />
   </item>
 </channel>
 </rss>
