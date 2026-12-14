@@ -11,40 +11,218 @@
 <meta property="og:site_name" content="O Thank Heaven 4 711" />
 <meta property="og:title" content="Wake to the water. Oceanfront Maui, unit 711." />
 <meta property="og:description" content="Thirty-five feet of private lanai facing Molokai and Lanai, with no resort next door to fill the view or the quiet." />
-<meta property="og:image" content="https://thankheaven4711maui.com/assets/img/og-cover.jpg" />
+<meta property="og:image" content="https://thankheaven4711maui.com/assets/gallery/new/aerial-cover.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The 35-foot private lanai at unit 711, looking out over the water" />
+<meta property="og:image:alt" content="Aerial view of Maui Sands Seaside Unit 711 at the reef edge" />
 <meta property="og:url" content="https://thankheaven4711maui.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Wake to the water. Oceanfront Maui, unit 711." />
 <meta name="twitter:description" content="A one-bedroom at Maui Sands Seaside. Open water to Molokai and Lanai, and the reef starts where the lawn ends." />
-<meta name="twitter:image" content="https://thankheaven4711maui.com/assets/img/og-cover.jpg" />
+<meta name="twitter:image" content="https://thankheaven4711maui.com/assets/gallery/new/aerial-cover.jpg" />
 
 <meta name="theme-color" content="#06131A" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="image" href="assets/img/hero-poster.webp" fetchpriority="high" type="image/webp" />
+<link rel="preload" as="image" href="assets/gallery/new/aerial-cover.jpg" fetchpriority="high" />
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="assets/css/site.css?v=45" />
 <link rel="stylesheet" href="assets/css/chatbot-widget.css?v=5" />
-<script>
-  /* Two reveal systems, and only ever one running. Without either class
-     the page renders fully visible, so nothing can hide behind a
-     stalled animation. */
-  (function () {
-    var css = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-    var motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (css && motionOK) { document.documentElement.classList.add('css-depth'); return; }
-    if ('IntersectionObserver' in window && motionOK) {
-      document.documentElement.classList.add('js-reveal');
-    }
-  })();
-</script>
+
+<style>
+/* ---- New layout layer (KJ Augusta style) ---- */
+
+/* HERO SPLIT */
+.hero2{background:#0C3D5C;color:#fff;padding-top:var(--nav-h);}
+.hero2__inner{max-width:1300px;margin:0 auto;display:grid;
+  grid-template-columns:1fr 1fr;min-height:calc(100vh - var(--nav-h));align-items:center;}
+@media(max-width:860px){.hero2__inner{grid-template-columns:1fr;}}
+.hero2__text{padding:clamp(32px,5vw,72px) clamp(20px,4vw,64px);}
+.hero2__kicker{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);margin:0 0 20px;}
+.hero2__h1{font-family:var(--f-display);font-size:clamp(2.2rem,5vw,4.2rem);
+  font-weight:300;line-height:1.1;margin:0 0 24px;letter-spacing:-.02em;}
+.hero2__sub{font-size:1.05rem;line-height:1.65;color:rgba(255,255,255,.8);margin:0 0 36px;max-width:460px;}
+.hero2__acts{display:flex;gap:14px;flex-wrap:wrap;}
+.hero2__acts .btn--avail{background:var(--accent);color:#fff;border-color:var(--accent);
+  padding:16px 28px;font-size:.95rem;}
+.hero2__acts .btn--avail:hover{background:#d45a16;}
+.hero2__acts .btn--ghost{border:1px solid rgba(255,255,255,.45);color:#fff;padding:16px 28px;font-size:.95rem;background:transparent;}
+.hero2__acts .btn--ghost:hover{background:rgba(255,255,255,.12);}
+.hero2__photos{position:relative;height:100%;min-height:520px;overflow:hidden;}
+@media(max-width:860px){.hero2__photos{min-height:55vw;}}
+.hero2__main-img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero2__strip{position:absolute;bottom:0;left:0;right:0;display:grid;
+  grid-template-columns:repeat(3,1fr);gap:3px;height:120px;}
+.hero2__strip img{width:100%;height:100%;object-fit:cover;cursor:pointer;
+  transition:opacity .2s;}
+.hero2__strip img:hover{opacity:.85;}
+
+/* STATS BAR */
+.stats2{background:#F3F2EF;border-bottom:1px solid rgba(12,61,92,.1);}
+.stats2__inner{max-width:1300px;margin:0 auto;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:center;gap:0;}
+.stats2__item{flex:1 1 120px;display:flex;flex-direction:column;align-items:center;
+  padding:28px 20px;text-align:center;border-right:1px solid rgba(12,61,92,.1);}
+.stats2__item:last-child{border-right:none;}
+.stats2__num{font-family:var(--f-display);font-size:2rem;font-weight:300;
+  color:var(--ink);line-height:1;}
+.stats2__label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--on-light-soft);margin-top:6px;}
+
+/* GALLERY TABS */
+.gal2{background:#E6E5E1;padding:clamp(48px,6vw,80px) 0;}
+.gal2__header{max-width:1300px;margin:0 auto;padding:0 var(--gut) 32px;}
+.gal2__eyebrow{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--on-light-soft);margin:0 0 10px;}
+.gal2__h2{font-family:var(--f-display);font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:300;color:var(--ink);margin:0;letter-spacing:-.02em;}
+.gal2__tabs{max-width:1300px;margin:0 auto;padding:0 var(--gut) 28px;
+  display:flex;flex-wrap:wrap;gap:8px;}
+.gal2__tab{background:transparent;border:1px solid rgba(12,61,92,.3);
+  color:var(--on-light);border-radius:999px;padding:10px 20px;
+  font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+  transition:all .2s;font-family:var(--f-sans);}
+.gal2__tab:hover{border-color:var(--ink);}
+.gal2__tab.is-on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.gal2__panels{max-width:1300px;margin:0 auto;padding:0 var(--gut);}
+.gal2__panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;}
+.gal2__panel.is-wide{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));}
+.gal2__panel[hidden]{display:none;}
+.gal2__img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;
+  cursor:pointer;transition:opacity .2s;}
+.gal2__img.tall{aspect-ratio:3/4;}
+.gal2__img:hover{opacity:.88;}
+
+/* SPACE SECTIONS */
+.space{padding:clamp(48px,6vw,80px) 0;}
+.space--dark{background:#0C3D5C;color:#fff;}
+.space--cream{background:#F3F2EF;}
+.space--sand{background:#E6E5E1;}
+.space__inner{max-width:1300px;margin:0 auto;padding:0 var(--gut);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;}
+.space__inner--flip{direction:rtl;}
+.space__inner--flip>*{direction:ltr;}
+@media(max-width:760px){.space__inner,.space__inner--flip{grid-template-columns:1fr;}}
+.space__eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--on-light-soft);margin:0 0 10px;}
+.space--dark .space__eyebrow{color:rgba(255,255,255,.55);}
+.space__h2{font-family:var(--f-display);font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:300;line-height:1.15;margin:0 0 18px;letter-spacing:-.01em;}
+.space__body{font-size:1rem;line-height:1.7;color:var(--on-light-soft);}
+.space--dark .space__body{color:rgba(255,255,255,.75);}
+.space__list{list-style:none;padding:0;margin:16px 0 0;display:grid;
+  grid-template-columns:1fr 1fr;gap:8px 20px;}
+.space__list li{font-size:.88rem;color:var(--on-light-soft);padding-left:16px;position:relative;}
+.space--dark .space__list li{color:rgba(255,255,255,.7);}
+.space__list li::before{content:"";position:absolute;left:0;top:8px;
+  width:6px;height:6px;background:var(--accent);border-radius:50%;}
+.space__photo{border-radius:var(--r-card-sm);overflow:hidden;box-shadow:var(--shadow);}
+.space__photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+
+/* 3-UP FEATURES ROW */
+.feature3{background:#0C3D5C;padding:clamp(48px,6vw,80px) var(--gut);}
+.feature3__inner{max-width:1300px;margin:0 auto;}
+.feature3__header{text-align:center;margin-bottom:48px;}
+.feature3__eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin:0 0 10px;}
+.feature3__h2{font-family:var(--f-display);font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:300;color:#fff;margin:0;letter-spacing:-.02em;}
+.feature3__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+@media(max-width:680px){.feature3__grid{grid-template-columns:1fr;}}
+.feature3__card{position:relative;overflow:hidden;border-radius:4px;}
+.feature3__card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+  transition:transform .6s var(--ease);}
+.feature3__card:hover img{transform:scale(1.04);}
+.feature3__cap{position:absolute;bottom:0;left:0;right:0;padding:28px 20px 20px;
+  background:linear-gradient(to top,rgba(0,0,0,.7),transparent);color:#fff;}
+.feature3__title{font-family:var(--f-display);font-size:1.3rem;font-weight:300;margin:0 0 4px;}
+.feature3__sub{font-size:.8rem;color:rgba(255,255,255,.75);}
+
+/* WATER/OCEAN SECTION */
+.water2{background:#0C3D5C;color:#fff;padding:clamp(48px,6vw,80px) var(--gut);}
+.water2__inner{max-width:1300px;margin:0 auto;}
+.water2__split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:center;}
+@media(max-width:760px){.water2__split{grid-template-columns:1fr;}}
+.water2__eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin:0 0 10px;}
+.water2__h2{font-family:var(--f-display);font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:300;line-height:1.1;margin:0 0 20px;}
+.water2__body{font-size:1.05rem;line-height:1.7;color:rgba(255,255,255,.8);}
+.water2__photo{border-radius:var(--r-card-sm);overflow:hidden;}
+.water2__photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.water2__photos-duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:var(--r-card-sm);overflow:hidden;}
+.water2__photos-duo img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+
+/* LOCATION SECTION */
+.loc{background:#E6E5E1;padding:clamp(48px,6vw,80px) var(--gut);}
+.loc__inner{max-width:1300px;margin:0 auto;display:grid;
+  grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:start;}
+@media(max-width:760px){.loc__inner{grid-template-columns:1fr;}}
+.loc__eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--on-light-soft);margin:0 0 10px;}
+.loc__h2{font-family:var(--f-display);font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:300;color:var(--ink);margin:0 0 6px;}
+.loc__sub{font-size:.85rem;color:var(--on-light-soft);margin:0 0 24px;}
+.loc__detail{font-size:.95rem;line-height:1.7;color:var(--on-light-soft);}
+.loc__detail strong{color:var(--on-light);}
+.loc__map{border-radius:var(--r-card-sm);overflow:hidden;box-shadow:var(--shadow);}
+.loc__map iframe{width:100%;height:380px;border:none;display:block;}
+
+/* FAQ SECTION */
+.faq2{background:#F3F2EF;padding:clamp(48px,6vw,80px) var(--gut);}
+.faq2__inner{max-width:900px;margin:0 auto;}
+.faq2__eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--on-light-soft);margin:0 0 10px;}
+.faq2__h2{font-family:var(--f-display);font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:300;color:var(--ink);margin:0 0 40px;}
+.faq2 details{border-top:1px solid rgba(12,61,92,.15);padding:20px 0;}
+.faq2 details:last-child{border-bottom:1px solid rgba(12,61,92,.15);}
+.faq2 summary{font-weight:500;cursor:pointer;list-style:none;display:flex;
+  justify-content:space-between;align-items:center;gap:16px;font-size:1rem;}
+.faq2 summary::-webkit-details-marker{display:none;}
+.faq2 summary::after{content:"+";font-size:1.4rem;color:var(--ink);flex-shrink:0;
+  transition:transform .2s;}
+.faq2 details[open] summary::after{transform:rotate(45deg);}
+.faq2 details p{margin:14px 0 0;font-size:.95rem;line-height:1.7;color:var(--on-light-soft);}
+
+/* BOOK CTA */
+.book2{background:var(--ink);color:#fff;padding:clamp(64px,8vw,100px) var(--gut);text-align:center;}
+.book2__eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin:0 0 14px;}
+.book2__h2{font-family:var(--f-display);font-size:clamp(2rem,4vw,3.4rem);
+  font-weight:300;margin:0 0 20px;}
+.book2__sub{font-size:1.05rem;color:rgba(255,255,255,.75);max-width:520px;margin:0 auto 36px;}
+.book2__acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.book2__acts .btn--avail{background:var(--accent);color:#fff;border-color:var(--accent);
+  padding:18px 36px;font-size:1rem;}
+.book2__acts .btn--avail:hover{background:#d45a16;}
+.book2__acts .btn--ghost{border:1px solid rgba(255,255,255,.4);color:#fff;
+  padding:18px 28px;font-size:1rem;background:transparent;}
+.book2__acts .btn--ghost:hover{background:rgba(255,255,255,.1);}
+
+/* FOOTER */
+.foot2{background:#060F14;color:rgba(255,255,255,.55);padding:36px var(--gut);}
+.foot2__inner{max-width:1300px;margin:0 auto;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:16px;}
+.foot2__brand{font-family:var(--f-display);color:#fff;font-size:1rem;font-weight:300;}
+.foot2__brand span{color:var(--accent);}
+.foot2__meta{font-size:.82rem;}
+.foot2__links{display:flex;gap:20px;}
+.foot2__links a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.82rem;
+  transition:color .2s;}
+.foot2__links a:hover{color:#fff;}
+
+/* Blog link in nav */
+.nav__links a[href="/blog/"]{font-weight:500;}
+
+/* Night photo object-fit for tall shots */
+.gal2__img.night{aspect-ratio:2/3;}
+</style>
 </head>
 <body>
 
@@ -57,12 +235,10 @@
     O thank Heaven <span class="nav__four">4</span> 711
   </a>
   <nav class="nav__links" aria-label="Sections">
-    <a href="#morning">Morning</a>
-    <a href="#lanai">The Lanai</a>
-    <a href="#water">The Water</a>
-    <a href="#evening">Evening</a>
-    <a href="#inside">Inside</a>
-    <a href="#gallery">Photos</a>
+    <a href="#the-space">The Space</a>
+    <a href="#gallery2">Photos</a>
+    <a href="#location">Location</a>
+    <a href="#faq2">FAQ</a>
     <a href="/blog/">Blog</a>
   </nav>
   <a class="pill pill--solid nav__cta" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Check availability</a>
@@ -72,316 +248,447 @@
 
 <div id="top"></div>
 
-<!-- ============ VIDEO HERO ============ -->
-<section class="hero">
-  <div class="bento">
-
-    <!-- the words live on their own card; the film carries none -->
-    <div class="card card--dark b-type">
-      <p class="b-type__kicker"><span class="rail__mark" aria-hidden="true"></span>
-        Maui Sands Seaside &middot; Unit 711</p>
-      <h1 class="b-type__h1">Wake to the sound of the water.</h1>
-      <p class="b-type__sub">An oceanfront one-bedroom on Maui&rsquo;s west shore.
-        Thirty-five feet of private lanai, open water to Molokai and Lanai, and the
-        reef where the lawn ends.</p>
-      <div class="b-type__act">
-        <a class="pill pill--accent pill--lg" href="#book">
-          <span class="pill__dot" aria-hidden="true"></span>Check availability</a>
-        <a class="pill pill--ghost pill--lg" href="#gallery">See all
-          <span data-gallery-count>127</span> photos</a>
+<!-- ============ HERO SPLIT ============ -->
+<section class="hero2" id="main">
+  <div class="hero2__inner">
+    <div class="hero2__text">
+      <p class="hero2__kicker">Maui Sands Seaside &middot; Unit 711 &middot; West Maui</p>
+      <h1 class="hero2__h1">Your private oceanfront escape in West Maui.</h1>
+      <p class="hero2__sub">Wake up to the Pacific on a 35-foot lanai. Open water to Molokai and Lanai, and the reef starts where the lawn ends.</p>
+      <div class="hero2__acts">
+        <a class="pill btn--avail" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Check availability</a>
+        <a class="pill btn--ghost" href="#gallery2">See the photos</a>
       </div>
     </div>
-
-    <!-- film only -->
-    <figure class="card b-film">
-      <div class="b-film__media">
-        <video class="b-film__video" id="heroVideo" poster="assets/img/hero-poster.webp"
-               muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="hero2__photos">
+      <img class="hero2__main-img" src="assets/gallery/new/aerial-cover.jpg"
+           alt="Aerial view of Maui Sands Seaside, Unit 711 at the reef edge, West Maui"
+           width="900" height="600" fetchpriority="high" />
+      <div class="hero2__strip">
+        <img src="assets/gallery/new/interior-living-1.jpg"
+             alt="Living room with rattan furniture and ocean view" loading="lazy" />
+        <img src="assets/gallery/new/lanai-new-1.jpg"
+             alt="Private lanai with planter and open water" loading="lazy" />
+        <img src="assets/gallery/new/exterior-2.jpg"
+             alt="Building exterior at dusk with palm trees and ocean" loading="lazy" />
       </div>
-      <figcaption class="b-film__cap">
-        <span class="b-film__live" aria-hidden="true"></span>From the lanai, unit 711
-      </figcaption>
-    </figure>
+    </div>
+  </div>
+</section>
 
-    <div class="card card--dark b-stat">
-      <span class="stat__dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-      <p class="stat__fig"><span class="count" data-to="35">35</span><em>ft</em></p>
-      <p class="stat__label">Of private lanai, the length of the unit</p>
+<!-- ============ STATS BAR ============ -->
+<div class="stats2" role="region" aria-label="Property at a glance">
+  <div class="stats2__inner">
+    <div class="stats2__item">
+      <span class="stats2__num">4</span>
+      <span class="stats2__label">Guests</span>
+    </div>
+    <div class="stats2__item">
+      <span class="stats2__num">1</span>
+      <span class="stats2__label">Bedroom</span>
+    </div>
+    <div class="stats2__item">
+      <span class="stats2__num">1</span>
+      <span class="stats2__label">Bathroom</span>
+    </div>
+    <div class="stats2__item">
+      <span class="stats2__num">35<small style="font-size:1rem">ft</small></span>
+      <span class="stats2__label">Private Lanai</span>
+    </div>
+    <div class="stats2__item">
+      <span class="stats2__num">5</span>
+      <span class="stats2__label">Night Minimum</span>
+    </div>
+    <div class="stats2__item">
+      <span class="stats2__num" style="font-size:1.2rem;">&#127754;</span>
+      <span class="stats2__label">Oceanfront</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PHOTO GALLERY TABS ============ -->
+<section class="gal2" id="gallery2">
+  <div class="gal2__header">
+    <p class="gal2__eyebrow">The whole place</p>
+    <h2 class="gal2__h2">Every room, and everything outside it.</h2>
+  </div>
+  <nav class="gal2__tabs" aria-label="Photo sections">
+    <button class="gal2__tab" data-panel="g-air">From the Air</button>
+    <button class="gal2__tab" data-panel="g-living">Living Room</button>
+    <button class="gal2__tab" data-panel="g-bedroom">Bedroom</button>
+    <button class="gal2__tab" data-panel="g-kitchen">Kitchen</button>
+    <button class="gal2__tab" data-panel="g-bathroom">Bathroom</button>
+    <button class="gal2__tab" data-panel="g-lanai">The Lanai</button>
+    <button class="gal2__tab" data-panel="g-view">The View</button>
+    <button class="gal2__tab" data-panel="g-grounds">Grounds &amp; Exterior</button>
+  </nav>
+  <div class="gal2__panels">
+
+    <div class="gal2__panel is-wide" id="g-air" hidden>
+      <img class="gal2__img" src="assets/gallery/new/aerial-cover.jpg"
+           alt="Aerial shot of Maui Sands Seaside Unit 711 right at the reef edge, West Maui" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/new/aerial-2.jpg"
+           alt="Drone aerial showing the oceanfront building and reef below" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/new/aerial-3.jpg"
+           alt="Wide aerial view of Maui Sands coastline from above" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/new/aerial-4.jpg"
+           alt="Aerial view of Unit 711 building and tropical grounds" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/new/aerial-5.jpg"
+           alt="Drone shot of the reef and ocean channel toward Molokai" loading="lazy" />
     </div>
 
-    <div class="card card--dark b-stat">
-      <p class="stat__fig"><span class="count" data-to="180">180</span><em>&deg;</em></p>
-      <p class="stat__label">Open water. Molokai and Lanai on the horizon</p>
+    <div class="gal2__panel" id="g-living" hidden>
+      <img class="gal2__img" src="assets/gallery/new/interior-living-1.jpg"
+           alt="Living room with teal walls, rattan furniture and sliding doors to the lanai" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/new/interior-living-2.jpg"
+           alt="Living room looking toward the kitchen with breakfast bar" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/interior-living-3.jpg"
+           alt="Vertical view of living room looking through to the lanai and ocean" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/interior-living-4.jpg"
+           alt="Living room seating area with tropical decor and ceiling fan" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/living-023.webp"
+           alt="Living room from the lanai side looking in" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/living-027.webp"
+           alt="Living room seating with TV and lanai door wall" loading="lazy" />
     </div>
 
-    <div class="card card--frost b-gauge">
-      <p class="gauge__title">Lanai, against the norm</p>
-      <div class="gauge__ring" id="gaugeRing" aria-hidden="true"><span>+23<i>ft</i></span></div>
-      <dl class="gauge__rows">
-        <div><dt>Unit 711</dt><dd><i style="--w:100%"></i>35 ft</dd></div>
-        <div class="is-muted"><dt>Typical</dt><dd><i style="--w:34%"></i>12 ft</dd></div>
-      </dl>
+    <div class="gal2__panel" id="g-bedroom" hidden>
+      <img class="gal2__img" src="assets/gallery/bedroom-005.webp"
+           alt="Master bedroom with Aloha sign above the bed" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/bedroom-019.webp"
+           alt="Bedroom with tropical decor and ceiling fan" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/bedroom-028.webp"
+           alt="Bedroom view toward the window and trade wind breeze" loading="lazy" />
     </div>
 
-    <!-- live: the clock actually ticks in Hawaii time -->
-    <div class="card card--dark b-now" id="nowCard">
-      <p class="b-now__label">Right now in Maui</p>
-      <p class="b-now__time"><span id="nowTime">--:--</span><em id="nowMeridiem"></em></p>
-      <p class="b-now__meta" id="nowMeta">&nbsp;</p>
-      <div class="b-now__sky" id="nowSky" aria-hidden="true"></div>
+    <div class="gal2__panel" id="g-kitchen" hidden>
+      <img class="gal2__img" src="assets/gallery/kitchen-007.webp"
+           alt="Full kitchen with oven, fridge, microwave and dishwasher" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/kitchen-008.webp"
+           alt="Kitchen with breakfast bar and stools" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/kitchen-087.webp"
+           alt="Kitchen counter and coffee maker" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/kitchen-107.webp"
+           alt="Kitchen looking toward the dining area" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/kitchen-108.webp"
+           alt="Kitchen stove and oven" loading="lazy" />
+    </div>
+
+    <div class="gal2__panel" id="g-bathroom" hidden>
+      <img class="gal2__img" src="assets/gallery/bathroom-096.webp"
+           alt="Updated bathroom with walk-in shower" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/bathroom-113.webp"
+           alt="Bathroom vanity and fixtures" loading="lazy" />
+    </div>
+
+    <div class="gal2__panel" id="g-lanai" hidden>
+      <img class="gal2__img tall" src="assets/gallery/new/lanai-new-1.jpg"
+           alt="Lanai balcony with potted plant, railing, and open ocean view" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/lanai-new-2.jpg"
+           alt="Lanai at sunset with palm trees and channel view" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/lanai-new-3.jpg"
+           alt="Lanai balcony rail looking down toward the reef and lawn" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/lanai-013.webp"
+           alt="The full 35-foot lanai with rocking chairs and planters" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/lanai-012.webp"
+           alt="Lanai chairs and table with ocean view" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/lanai-017.webp"
+           alt="Morning on the lanai with sunlight on the water" loading="lazy" />
+    </div>
+
+    <div class="gal2__panel" id="g-view" hidden>
+      <img class="gal2__img" src="assets/gallery/new/ocean-view-1.jpg"
+           alt="Open ocean channel at dusk looking toward the horizon" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/ocean-view-2.jpg"
+           alt="Waves at sunset with Molokai visible across the channel" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/new/ocean-view-3.jpg"
+           alt="Overcast day view from the lanai of building, lawn, and ocean" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/moon-new.jpg"
+           alt="Moonlit ocean at night with palm trees and stars" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/view-018.webp"
+           alt="Morning ocean view from unit 711 rail" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/sunset-067.webp"
+           alt="Sunset through the palms from the lanai" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/moon-092.webp"
+           alt="Moonlight path across the water" loading="lazy" />
+    </div>
+
+    <div class="gal2__panel" id="g-grounds" hidden>
+      <img class="gal2__img" src="assets/gallery/new/exterior-1.jpg"
+           alt="Maui Sands Seaside building exterior with palm trees and ocean" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/new/exterior-2.jpg"
+           alt="Building and lanai at dusk with palm trees" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/property-sign.jpg"
+           alt="Maui Sands Seaside property sign" loading="lazy" />
+      <img class="gal2__img tall" src="assets/gallery/new/grounds-1.jpg"
+           alt="Tropical garden pathway leading to the building" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/building-102.webp"
+           alt="Building from the reef side" loading="lazy" />
+      <img class="gal2__img" src="assets/gallery/beach-015.webp"
+           alt="Reef and beach below the building" loading="lazy" />
     </div>
 
   </div>
 </section>
 
-<main class="site" id="main">
-
-  <!-- ============ MORNING ============ -->
-  <section class="sec sec--morning" id="morning">
-    <div class="wrap wrap--split">
-      <div>
-        <p class="eyebrow">The morning</p>
-        <h2 class="h2">Tea in the kitchen, and the whole channel in front of you.</h2>
-        <p class="lede">You wake to the sound of the waves and the resident lovebirds.
-          You put the kettle on, and the window gives you the whole panorama: turquoise going to marine blue, and the islands of Molokai and Lanai sitting
-          out on the horizon.</p>
-        <p class="note">Then you carry the cup out onto the lanai, and the trade winds
-          arrive with the smell of salt on them.</p>
-      </div>
-      <figure class="shot">
-        <img src="assets/gallery/view-018.webp" alt="Open water from unit 711, looking across the channel to the islands" loading="lazy" decoding="async" />
-        <figcaption>The view from the rail, most mornings</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ THE LANAI ============ -->
-  <section class="sec sec--lanai" id="lanai">
-    <div class="wrap">
-      <p class="eyebrow">The reason people rebook</p>
-      <h2 class="h2">Thirty-five feet of private lanai.</h2>
-      <p class="lede">Most oceanfront condos hand you twelve feet and a neighbour three
-        arm-lengths away. This one runs the entire length of the unit, faces open water,
-        and has no resort beside it to fill the view or the quiet.</p>
-
-      <div class="compare" aria-label="Lanai comparison">
-        <div class="compare__row compare__row--ours">
-          <span class="compare__label">Unit 711</span>
-          <div class="compare__bar"><i style="--w:100%"></i><b>35 ft</b></div>
-        </div>
-        <div class="compare__row">
-          <span class="compare__label">Typical oceanfront condo</span>
-          <div class="compare__bar compare__bar--muted"><i style="--w:34%"></i><b>12 ft</b></div>
-        </div>
-      </div>
-
-      <ul class="stats">
-        <li><span>180&deg;</span><em>open water</em></li>
-        <li><span>700</span><em>square feet</em></li>
-        <li><span>1</span><em>bedroom</em></li>
-        <li><span>0</span><em>resorts next door</em></li>
+<!-- ============ THE SPACE: LIVING ROOM ============ -->
+<section class="space space--cream" id="the-space">
+  <div class="space__inner">
+    <div>
+      <p class="space__eyebrow">The Living Room</p>
+      <h2 class="space__h2">Seven hundred square feet, all of it pointed at the water.</h2>
+      <p class="space__body">The living room opens fully onto the lanai through sliding glass doors, so in practice they are one long room from the kitchen counter to the rail. Rattan seating, a TV, and 180 degrees of open channel whenever you look up.</p>
+      <ul class="space__list">
+        <li>Rattan sofa &amp; armchairs</li>
+        <li>Large flat-screen TV</li>
+        <li>Ceiling fan</li>
+        <li>Sliding lanai doors</li>
+        <li>Ocean view throughout</li>
+        <li>Trade wind air flow</li>
       </ul>
-
-      <figure class="band">
-        <img src="assets/gallery/lanai-013.webp" alt="The lanai running the full length of the unit, planters along the rail" loading="lazy" decoding="async" />
-        <figcaption>The lanai runs the full length of the unit</figcaption>
-      </figure>
     </div>
-  </section>
+    <div class="space__photo">
+      <img src="assets/gallery/new/interior-living-1.jpg"
+           alt="Living room with teal walls, rattan furniture, and ocean visible through the lanai doors"
+           loading="lazy" width="600" height="450" />
+    </div>
+  </div>
+</section>
 
-  <!-- ============ THE WATER ============ -->
-  <section class="sec sec--water" id="water">
-    <div class="wrap wrap--split wrap--flip">
-      <figure class="honu-stage">
-        <!-- The album has no turtle footage, so the two real honu stills
-             drift and cross-fade instead of a fabricated clip. -->
-        <div class="honu-stage__frame">
-          <img class="honu-shot honu-shot--a" src="assets/gallery/honu-040-s.webp"
-               alt="A Hawaiian green sea turtle resting on the sand, head toward the camera"
-               loading="lazy" decoding="async" width="900" height="675" />
-          <img class="honu-shot honu-shot--b" src="assets/gallery/honu-039-s.webp"
-               alt="A honu at the waterline with surf breaking behind it"
-               loading="lazy" decoding="async" width="900" height="675" />
+<!-- ============ THE SPACE: BEDROOM ============ -->
+<section class="space space--dark">
+  <div class="space__inner space__inner--flip">
+    <div>
+      <p class="space__eyebrow">The Bedroom</p>
+      <h2 class="space__h2">One private bedroom with the Aloha sign above the bed.</h2>
+      <p class="space__body">A separate, enclosed bedroom with a full-size bed, tropical decor, and the ceiling fan running on the trade wind. Quiet and cool, right off the living room.</p>
+      <ul class="space__list">
+        <li>Full-size bed</li>
+        <li>Aloha sign above headboard</li>
+        <li>Ceiling fan</li>
+        <li>Wardrobe storage</li>
+        <li>Private, enclosed room</li>
+        <li>Blackout drapes</li>
+      </ul>
+    </div>
+    <div class="space__photo">
+      <img src="assets/gallery/bedroom-005.webp"
+           alt="Bedroom with Aloha sign above the bed and tropical decor"
+           loading="lazy" width="600" height="450" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE SPACE: KITCHEN ============ -->
+<section class="space space--sand">
+  <div class="space__inner">
+    <div>
+      <p class="space__eyebrow">The Kitchen</p>
+      <h2 class="space__h2">A full kitchen. Tea on the stove, and the whole channel in front of you.</h2>
+      <p class="space__body">Full size, fully stocked. You can cook a real meal here and eat it at the breakfast bar while watching the boats move across the channel. No resort restaurant prices required.</p>
+      <ul class="space__list">
+        <li>Full oven &amp; stove</li>
+        <li>Full-size refrigerator</li>
+        <li>Microwave</li>
+        <li>Dishwasher</li>
+        <li>Coffee maker</li>
+        <li>Breakfast bar with stools</li>
+      </ul>
+    </div>
+    <div class="space__photo">
+      <img src="assets/gallery/kitchen-007.webp"
+           alt="Full kitchen with oven, fridge, and breakfast bar"
+           loading="lazy" width="600" height="450" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE SPACE: BATHROOM ============ -->
+<section class="space space--cream">
+  <div class="space__inner space__inner--flip">
+    <div>
+      <p class="space__eyebrow">The Bathroom</p>
+      <h2 class="space__h2">Updated bathroom with a walk-in shower.</h2>
+      <p class="space__body">Renovated, clean, and functional. A walk-in shower and everything you need. No resort upcharge for the basics.</p>
+      <ul class="space__list">
+        <li>Walk-in shower</li>
+        <li>Updated fixtures</li>
+        <li>Towels provided</li>
+        <li>Beach towels provided</li>
+      </ul>
+    </div>
+    <div class="space__photo">
+      <img src="assets/gallery/bathroom-096.webp"
+           alt="Updated bathroom with walk-in shower"
+           loading="lazy" width="600" height="450" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE LANAI ============ -->
+<section class="space space--dark" id="lanai">
+  <div class="space__inner">
+    <div>
+      <p class="space__eyebrow">The Lanai</p>
+      <h2 class="space__h2">Thirty-five feet of private lanai. The room you will use most.</h2>
+      <p class="space__body">Most oceanfront condos give you twelve feet and a neighbour. This one runs the full length of the unit, faces open water, and has no resort beside it to fill the view or the quiet. Rocking chairs, director's chairs, loungers, and a table set among the planters.</p>
+      <ul class="space__list">
+        <li>35-foot private lanai</li>
+        <li>Rocking chairs</li>
+        <li>Director's chairs</li>
+        <li>Chaise loungers</li>
+        <li>Dining table</li>
+        <li>Planters throughout</li>
+      </ul>
+    </div>
+    <div class="space__photo">
+      <img src="assets/gallery/new/lanai-new-1.jpg"
+           alt="Private lanai balcony with railing, planter, and open Pacific Ocean view"
+           loading="lazy" width="600" height="450" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3-UP FEATURES ============ -->
+<section class="feature3">
+  <div class="feature3__inner">
+    <div class="feature3__header">
+      <p class="feature3__eyebrow">The water</p>
+      <h2 class="feature3__h2">Step outside. The reef is right there.</h2>
+    </div>
+    <div class="feature3__grid">
+      <div class="feature3__card">
+        <img src="assets/gallery/new/exterior-2.jpg"
+             alt="Building exterior at sunset with palms and ocean" loading="lazy" />
+        <div class="feature3__cap">
+          <p class="feature3__title">On the Reef</p>
+          <p class="feature3__sub">Snorkel from the lawn. No road, no drive.</p>
         </div>
-        <figcaption>Photographed on the sand below the building</figcaption>
-      </figure>
+      </div>
+      <div class="feature3__card">
+        <img src="assets/gallery/new/ocean-view-2.jpg"
+             alt="Ocean waves at sunset with Molokai on the horizon" loading="lazy" />
+        <div class="feature3__cap">
+          <p class="feature3__title">The Channel</p>
+          <p class="feature3__sub">Molokai and Lanai across the water.</p>
+        </div>
+      </div>
+      <div class="feature3__card">
+        <img src="assets/gallery/new/moon-new.jpg"
+             alt="Moonlit ocean at night from the building" loading="lazy" />
+        <div class="feature3__cap">
+          <p class="feature3__title">After Dark</p>
+          <p class="feature3__sub">Stars and the moon on the water.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WATER / WILDLIFE ============ -->
+<section class="water2" id="water">
+  <div class="water2__inner">
+    <div class="water2__split">
       <div>
-        <p class="eyebrow">The water</p>
-        <h2 class="h2">The reef starts where the lawn ends.</h2>
-        <p class="lede">No road to cross and no drive. Snorkelling is a decision you make
-          ten minutes beforehand, and the honu are around the reef most days.</p>
-        <p class="note">Hawaiian green sea turtles haul out on the sand below the building
-          to bask. They are wild and federally protected. Watch from about ten feet
-          back and let them be.</p>
+        <p class="water2__eyebrow">Wildlife</p>
+        <h2 class="water2__h2">The honu are on the reef most days.</h2>
+        <p class="water2__body">Hawaiian green sea turtles haul out on the sand below the building to bask. They are wild and federally protected. Watch from about ten feet back and let them be. In winter (December to April) humpback whales pass through this channel on their way to calve in the warm waters of Maui.</p>
+        <p class="water2__body" style="margin-top:16px;font-size:.9rem;opacity:.7;">No road to cross and no drive. Snorkelling is a decision you make ten minutes beforehand.</p>
+      </div>
+      <div class="water2__photos-duo">
+        <img src="assets/gallery/honu-040-s.webp"
+             alt="A Hawaiian green sea turtle resting on the sand below the building"
+             loading="lazy" width="400" height="533" />
+        <img src="assets/gallery/honu-039-s.webp"
+             alt="Honu at the waterline with surf behind it"
+             loading="lazy" width="400" height="533" />
       </div>
     </div>
-    <div class="wrap">
-      <figure class="band band--whale">
-        <video
-          src="assets/video/whale-lanai.mp4"
-          poster="assets/img/whale-poster.jpg"
-          preload="none"
-          muted
-          loop
-          playsinline
-          aria-label="Humpback whale filmed from the lanai of unit 711">
-        </video>
-        <figcaption>Humpback whale from the lanai &mdash; filmed from unit 711</figcaption>
-      </figure>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section class="loc" id="location">
+  <div class="loc__inner">
+    <div>
+      <p class="loc__eyebrow">Where you'll be</p>
+      <h2 class="loc__h2">The quiet side of West Maui.</h2>
+      <p class="loc__sub">Maui Sands Seaside &middot; 3559 Lower Honoapiilani Rd, Lahaina, HI 96767</p>
+      <p class="loc__detail">
+        <strong>West Maui</strong>, between Napili Bay and Kahana. No resort crowds. Ka'anapali is 10 minutes south, the road to Hana is 45 minutes east. This is the quiet part of the coast: a low-rise building right on the water, with lush tropical grounds and direct reef access.<br><br>
+        <strong>Getting around:</strong> A car is useful for day trips, but the reef, the sunset, and the best morning you will have on this trip are all within fifty feet of your front door.
+      </p>
     </div>
-  </section>
-
-  <!-- ============ EVENING ============ -->
-  <section class="sec sec--evening" id="evening">
-    <div class="wrap">
-      <p class="eyebrow">The evening</p>
-      <h2 class="h2">Then the sun goes down across the channel.</h2>
-      <p class="lede">No resort tower in the way, and nobody asking you to move along.
-        Seven years of sunsets, all from the same rail, and after dark the moon
-        puts a path straight out across the water.</p>
-      <div class="duo">
-        <figure class="shot">
-          <img src="assets/gallery/sunset-067.webp" alt="The sun breaking through the palms at the end of the day" loading="lazy" decoding="async" />
-          <figcaption>Sunset through the palms</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/gallery/moon-092.webp" alt="Moonlight laying a path across the water" loading="lazy" decoding="async" />
-          <figcaption>The moon on the water</figcaption>
-        </figure>
-      </div>
+    <div class="loc__map">
+      <iframe
+        title="Maui Sands Seaside location map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1899.76!2d-156.6896!3d20.9382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDU2JzE3LjUiTiAxNTbCsDQxJzIyLjYiVw!5e0!3m2!1sen!2sus!4v1700000000000"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ INSIDE ============ -->
-  <section class="sec sec--inside" id="inside">
-    <div class="wrap">
-      <div class="inside__top">
-        <div>
-          <p class="eyebrow">Inside</p>
-          <h2 class="h2">Seven hundred square feet, all of it pointed at the water.</h2>
-          <p class="lede">The living room opens onto the lanai, so in practice they are one
-            room. Everything below is visible in the photos; nothing listed here that
-            you will not find when you arrive.</p>
-        </div>
-        <figure class="shot shot--tall">
-          <img src="assets/gallery/living-119.webp"
-               srcset="assets/gallery/living-119-400.webp 400w, assets/gallery/living-119-t.webp 800w, assets/gallery/living-119.webp 1536w"
-               sizes="(max-width:880px) 92vw, 440px"
-               alt="The living room looking back toward the breakfast bar and kitchen"
-               loading="lazy" decoding="async" />
-          <figcaption>The living room, end to end</figcaption>
-        </figure>
-      </div>
+<!-- ============ FAQ ============ -->
+<section class="faq2" id="faq2">
+  <div class="faq2__inner">
+    <p class="faq2__eyebrow">Before you ask</p>
+    <h2 class="faq2__h2">The questions we get.</h2>
 
-      <dl class="spec">
-        <div><dt>Kitchen</dt><dd>Full size: oven and stove, fridge, microwave,
-          dishwasher, coffee maker, and a breakfast bar with stools.</dd></div>
-        <div><dt>Bedroom</dt><dd>One separate bedroom, with the Aloha sign over the bed.</dd></div>
-        <div><dt>Bathroom</dt><dd>Updated, with a walk&#8209;in shower.</dd></div>
-        <div><dt>Living room</dt><dd>Rattan seating, TV, and the lanai door along
-          the whole wall.</dd></div>
-        <div><dt>On the lanai</dt><dd>Rocking chairs, director&rsquo;s chairs and loungers,
-          set among the planters.</dd></div>
-        <div><dt>Throughout</dt><dd>Ceiling fans, and the trade wind that comes
-          straight off the water.</dd></div>
-      </dl>
-      <p class="note"><a class="link" href="#gallery">See all
-        <span data-gallery-count>127</span> photos and clips, room by room &rarr;</a></p>
-    </div>
-  </section>
+    <details open>
+      <summary>How private is the lanai, really?</summary>
+      <p>It runs the full thirty-five feet of the unit and faces open water. There is no resort building beside it, which is the part most listings on this coast cannot say. You can sit at one end with coffee and not see anyone.</p>
+    </details>
+    <details>
+      <summary>How close is the water?</summary>
+      <p>The lawn ends and the reef begins. No road to cross, no drive, no shuttle. Snorkelling is a decision you make ten minutes beforehand.</p>
+    </details>
+    <details>
+      <summary>Will we actually see turtles?</summary>
+      <p>Honu (Hawaiian green sea turtles) haul out on the sand below the building to bask, and they are around the reef most days. They are wild and federally protected, so watch from about ten feet back and never touch or crowd them.</p>
+    </details>
+    <details>
+      <summary>Is it big enough for us?</summary>
+      <p>It is a one-bedroom of about 700 square feet, plus the 35-foot lanai, which in practice is the room you will use most. Maximum occupancy is 4 guests. Message us with your dates and party size and we will tell you honestly whether it suits.</p>
+    </details>
+    <details>
+      <summary>What is the view actually of?</summary>
+      <p>Open channel with Molokai and Lanai across it, sailboats and outrigger canoes through the day, and the sun going down over the water every evening. In winter the humpbacks pass through this channel.</p>
+    </details>
+    <details>
+      <summary>How do we book, and what are the check-in details?</summary>
+      <p>Book directly through our listing on My Perfect Stays. Check-in is 3pm, check-out is 11am. Five-night minimum stay. We would rather answer you directly than have you work it out from a calendar &mdash; reach out any time.</p>
+    </details>
+  </div>
+</section>
 
-  <!-- ============ GALLERY ============ -->
-  <section class="sec sec--gallery" id="gallery">
-    <div class="wrap">
-      <p class="eyebrow">The whole place</p>
-      <h2 class="h2">Every room, and everything outside it.</h2>
-      <p class="lede">Room by room, then the water, the weather and the wildlife, photographed from the same lanai over seven years.</p>
-    </div>
-    <nav class="gal__tabs" id="galTabs" aria-label="Jump to a section"></nav>
-    <div class="gal" id="gal"></div>
-  </section>
+<!-- ============ BOOK CTA ============ -->
+<section class="book2" id="book">
+  <p class="book2__eyebrow">Availability</p>
+  <h2 class="book2__h2">Come sit on the lanai.</h2>
+  <p class="book2__sub">Check real-time availability and book securely through My Perfect Stays &mdash; Hawaii's trusted vacation rental platform.</p>
+  <div class="book2__acts">
+    <a class="pill btn--avail" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Check availability</a>
+    <a class="pill btn--ghost" href="https://instagram.com/thankheaven4711" target="_blank" rel="noopener">@thankheaven4711</a>
+  </div>
+</section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="sec sec--faq" id="faq">
-    <div class="wrap">
-      <p class="eyebrow">Before you ask</p>
-      <h2 class="h2">The questions we get.</h2>
-      <div class="faq">
-        <details class="faq__q" open>
-          <summary>How private is the lanai, really?</summary>
-          <p>It runs the full thirty-five feet of the unit and faces open water. There is
-            no resort building beside it, which is the part most listings on this coast
-            cannot say. You can sit at one end with coffee and not see anyone.</p>
-        </details>
-        <details class="faq__q">
-          <summary>How close is the water?</summary>
-          <p>The lawn ends and the reef begins. No road to cross, no drive, no shuttle.
-            Snorkelling is a decision you make ten minutes beforehand.</p>
-        </details>
-        <details class="faq__q">
-          <summary>Will we actually see turtles?</summary>
-          <p>Honu (Hawaiian green sea turtles) haul out on the sand below the
-            building to bask, and they are around the reef most days. They are wild
-            animals and federally protected, so the rule is to watch from about ten feet
-            back and never touch or crowd them.</p>
-        </details>
-        <details class="faq__q">
-          <summary>Is it big enough for us?</summary>
-          <p>It is a one-bedroom of about 700 square feet, plus the lanai, which in
-            practice is the room you will use most. Message us with your dates and party
-            size and we will tell you honestly whether it suits.</p>
-        </details>
-        <details class="faq__q">
-          <summary>What is the view actually of?</summary>
-          <p>Open channel with Molokai and Lanai across it, sailboats and outrigger canoes
-            through the day, and the sun going down over the water every evening. In
-            winter the humpbacks pass through this channel.</p>
-        </details>
-        <details class="faq__q">
-          <summary>How do we book, and what does it cost?</summary>
-          <p>Message us for dates and rates. We would rather answer you directly than
-            have you work it out from a calendar. We will tell you which weeks
-            are worth it and which are not.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+<!-- ============ FOOTER ============ -->
+<footer class="foot2">
+  <div class="foot2__inner">
+    <p class="foot2__brand">O thank Heaven <span>4</span> 711</p>
+    <p class="foot2__meta">Maui Sands Seaside &middot; Unit 711 &middot; Lahaina, Maui, Hawai&#699;i</p>
+    <nav class="foot2__links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Book</a>
+      <a href="https://instagram.com/thankheaven4711" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
 
-  <!-- ============ BOOK ============ -->
-  <section class="sec sec--book" id="book">
-    <div class="wrap wrap--narrow">
-      <p class="eyebrow">Availability</p>
-      <h2 class="h2">Come sit on the lanai.</h2>
-      <p class="lede">Check real-time availability and book securely through our listing on
-        My Perfect Stays &mdash; Hawaii's trusted vacation rental platform.</p>
-      <div class="cta-row">
-        <a class="btn btn--primary pill--lg" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">
-          Check availability
-        </a>
-        <a class="btn" href="https://instagram.com/thankheaven4711" target="_blank" rel="noopener">@thankheaven4711</a>
-      </div>
-      <p class="fineprint" data-cfg="strLine"></p>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap wrap--narrow">
-      <p class="foot__brand">O thank Heaven <span>4</span> 711</p>
-      <p class="foot__meta">Maui Sands Seaside &middot; Unit 711 &middot; Maui, Hawai&#699;i</p>
-      <p class="foot__legal" data-cfg="legalLine"></p>
-    </div>
-  </footer>
-</main>
-
-<!-- LIGHTBOX -->
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-<button class="lb__x"   id="lbX"    aria-label="Close">&times;</button>
-<button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Previous">&#8249;</button>
-<button class="lb__nav lb__nav--next" id="lbNext" aria-label="Next">&#8250;</button>
-<figure class="lb__stage"><div id="lbMedia"></div><figcaption id="lbCap"></figcaption></figure>
-</div>
-
-<!-- sticky conversion bar, revealed once past the hero -->
+<!-- sticky conversion bar -->
 <div class="cta-bar" id="ctaBar" hidden>
   <p><strong>Unit 711</strong><span>Oceanfront &middot; 35&#8209;ft lanai &middot; Maui Sands Seaside</span></p>
   <a class="btn btn--primary" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Check availability</a>
@@ -398,9 +705,9 @@
       "description": "A one-bedroom oceanfront condo at Maui Sands Seaside with a 35-foot private lanai, open water to Molokai and Lanai, and reef snorkelling directly off the lawn.",
       "url": "https://thankheaven4711maui.com/",
       "image": [
-        "https://thankheaven4711maui.com/assets/img/og-cover.jpg",
-        "https://thankheaven4711maui.com/assets/gallery/lanai-013.webp",
-        "https://thankheaven4711maui.com/assets/gallery/view-018.webp"
+        "https://thankheaven4711maui.com/assets/gallery/new/aerial-cover.jpg",
+        "https://thankheaven4711maui.com/assets/gallery/new/interior-living-1.jpg",
+        "https://thankheaven4711maui.com/assets/gallery/new/lanai-new-1.jpg"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -442,7 +749,7 @@
         { "@type": "Question", "name": "Will we actually see turtles?",
           "acceptedAnswer": { "@type": "Answer", "text": "Honu, Hawaiian green sea turtles, haul out on the sand below the building to bask and are around the reef most days. They are wild and federally protected, so watch from about ten feet back." } },
         { "@type": "Question", "name": "Is it big enough for us?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It is a one-bedroom of about 700 square feet, plus the 35-foot lanai, which is the space most guests use the most." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "It is a one-bedroom of about 700 square feet, plus the 35-foot lanai, which is the space most guests use the most. Maximum occupancy is 4 guests." } },
         { "@type": "Question", "name": "What is the view actually of?",
           "acceptedAnswer": { "@type": "Answer", "text": "Open channel with Molokai and Lanai across it, sailboats and outrigger canoes through the day, sunset over the water every evening, and humpback whales passing through in winter." } }
       ]
@@ -451,9 +758,45 @@
 }
 </script>
 
-<script src="assets/js/site.js?v=43" defer></script>
-<script src="assets/js/gallery.js?v=42" defer></script>
+<script>
+// Gallery tab switcher
+(function(){
+  var tabs = document.querySelectorAll('.gal2__tab');
+  var panels = document.querySelectorAll('.gal2__panel');
+  function activate(tab){
+    tabs.forEach(function(t){ t.classList.remove('is-on'); });
+    panels.forEach(function(p){ p.hidden = true; });
+    tab.classList.add('is-on');
+    var panel = document.getElementById(tab.dataset.panel);
+    if(panel) panel.hidden = false;
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ activate(tab); });
+  });
+  if(tabs.length) activate(tabs[0]);
+})();
+
+// Nav scroll-spy
+(function(){
+  var nav = document.getElementById('nav');
+  var ctaBar = document.getElementById('ctaBar');
+  var navToggle = document.getElementById('navToggle');
+  var hero = document.querySelector('.hero2');
+  var io = new IntersectionObserver(function(entries){
+    var out = entries[0].isIntersecting === false;
+    if(ctaBar) ctaBar.hidden = !out;
+  }, {threshold:0.1});
+  if(hero) io.observe(hero);
+  if(navToggle){
+    navToggle.addEventListener('click', function(){
+      var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('nav--open', !expanded);
+    });
+  }
+})();
+</script>
+
 <script src="assets/js/chatbot-widget.js?v=5" defer></script>
 </body>
 </html>
-
