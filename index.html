@@ -164,7 +164,7 @@
 .room-gallery__header {
   display: flex; align-items: baseline; gap: 24px;
   border-bottom: 1px solid rgba(12,61,92,.12); padding-bottom: 20px;
-  margin-bottom: 28px; flex-wrap: wrap;
+  margin-bottom: 24px; flex-wrap: wrap;
 }
 .section--dark .room-gallery__header { border-color: rgba(255,255,255,.12); }
 .section--charcoal .room-gallery__header { border-color: rgba(255,255,255,.1); }
@@ -178,38 +178,49 @@
   opacity: .45; margin-left: auto;
 }
 .room-gallery__desc {
-  flex: 1 1 100%; font-size: .9rem; line-height: 1.6; opacity: .6; margin-top: 10px;
+  flex: 1 1 100%; font-size: .9rem; line-height: 1.6; opacity: .6; margin-top: 8px;
 }
 
+/* Grid: max 3 columns, comfortable spacing */
 .room-gallery__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 .room-gallery__grid--wide {
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
 }
 .room-gallery__grid--tight {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
+}
+@media(max-width: 1000px) {
+  .room-gallery__grid { grid-template-columns: repeat(2, 1fr); }
+  .room-gallery__grid--tight { grid-template-columns: repeat(3, 1fr); }
+}
+@media(max-width: 600px) {
+  .room-gallery__grid { grid-template-columns: 1fr; }
+  .room-gallery__grid--wide { grid-template-columns: 1fr; }
+  .room-gallery__grid--tight { grid-template-columns: repeat(2, 1fr); }
 }
 
 .room-gallery__item {
   margin: 0; overflow: hidden; background: #1a1a1a;
-  border-radius: 2px;
+  border-radius: 3px;
 }
-.section--sand .room-gallery__item { background: #d5d3cf; }
-.section--white .room-gallery__item { background: #e8e8e8; }
+.section--sand .room-gallery__item { background: #c8c5c0; }
+.section--white .room-gallery__item { background: #e0e0e0; }
 
 .room-gallery__item img {
-  width: 100%; height: 300px;
+  width: 100%;
+  height: 320px;
   object-fit: contain;
   display: block;
   transition: transform .4s ease;
 }
-.room-gallery__item:hover img { transform: scale(1.02); }
+.room-gallery__item:hover img { transform: scale(1.015); }
 
-.room-gallery__grid--tall .room-gallery__item img { height: 400px; }
-.room-gallery__grid--short .room-gallery__item img { height: 220px; }
+.room-gallery__grid--tall .room-gallery__item img { height: 420px; }
+.room-gallery__grid--short .room-gallery__item img { height: 240px; }
 
 /* ===== ROOM SPLIT FEATURE ===== */
 .room-split {
@@ -480,174 +491,443 @@
     <div class="section__header">
       <span class="section__eyebrow">Photo Gallery</span>
       <h2 class="section__h2" style="color:#fff">Every view, every room, every corner.</h2>
-      <p class="section__sub" style="color:rgba(255,255,255,.65)">Professional photography by Nicholas G Photography. Each folder shows the full image, nothing cropped.</p>
+      <p class="section__sub" style="color:rgba(255,255,255,.65)">Photography by Nicholas G Photography. 283 photos across 14 categories — full image, nothing cropped.</p>
     </div>
 
-    <!-- FROM THE AIR -->
+    <!-- 1. FROM THE AIR -->
     <div class="room-gallery">
       <div class="room-gallery__header">
         <span class="room-gallery__label" style="color:#fff">From the Air</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">5 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Drone passes over Maui Sands Seaside, showing the building at the reef edge and the channel beyond.</p>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">4 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Drone passes over Maui Sands Seaside showing the building at the reef edge and the Pailolo Channel beyond.</p>
       </div>
       <div class="room-gallery__grid room-gallery__grid--wide room-gallery__grid--tall">
-        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-cover.jpg" alt="Building at reef edge aerial" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-2.jpg" alt="Aerial view over reef" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-3.jpg" alt="Aerial west Maui coast" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-4.jpg" alt="Drone view of grounds and beach" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-5.jpg" alt="Aerial building and ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-2.jpg" alt="Aerial view of Maui Sands reef edge" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-3.jpg" alt="Aerial west Maui coastline" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-4.jpg" alt="Drone view of grounds and channel" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/aerial-5.jpg" alt="Aerial building and open ocean" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- LIVING ROOM -->
+    <!-- 2. LIVING ROOM (30 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
         <span class="room-gallery__label" style="color:#fff">Living Room</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">12 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Teal walls, rattan furniture, ceiling fan, and jalousie windows framing open water from every seat.</p>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">30 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Teal walls, rattan furniture, ceiling fan, and jalousie windows framing open water from every seat. Shown in natural light and HDR.</p>
       </div>
       <div class="room-gallery__grid">
-        <figure class="room-gallery__item"><img src="assets/gallery/new/interior-living-1.jpg" alt="Living room with ocean view through jalousies" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/interior-living-2.jpg" alt="Living room toward kitchen" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/interior-living-3.jpg" alt="Living room vertical angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/interior-living-3.jpg" alt="Living room vertical angle with ocean beyond" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/interior-living-4.jpg" alt="Teal walls and rattan chairs" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-1.jpg" alt="Rattan chair arrangement" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-3.jpg" alt="Dining area and living room wide" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-4.jpg" alt="Living room overhead ceiling fan angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-1.jpg" alt="Rattan chair arrangement living room" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-2.jpg" alt="Living room wide angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-3.jpg" alt="Dining area and living room" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-4.jpg" alt="Living room overhead ceiling fan" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-5.jpg" alt="Living room toward lanai doors" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-6.jpg" alt="Living room couch and TV" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-7.jpg" alt="Living room lounge seating" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-8.jpg" alt="Living room dining table seats four" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-9.jpg" alt="Living room natural window light" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-10.jpg" alt="Living room corner with rattan" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/room-11.jpg" alt="Living room full view" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-1.jpg" alt="Living room HDR morning light" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-3.jpg" alt="Wide angle living room HDR" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-2.jpg" alt="Living room HDR wide angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-3.jpg" alt="Living room HDR kitchen visible" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-4.jpg" alt="Living room HDR natural light" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-5.jpg" alt="Living room HDR full room" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-6.jpg" alt="Living room HDR ceiling fan" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-7.jpg" alt="Living room HDR full view" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-9.jpg" alt="Living room HDR kitchen visible" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-8.jpg" alt="Living room HDR couch angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-9.jpg" alt="Living room HDR dining visible" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-10.jpg" alt="Living room HDR morning angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-11.jpg" alt="Living room HDR wide" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-12.jpg" alt="Living room HDR full" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-13.jpg" alt="Living room HDR lanai doors" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-14.jpg" alt="Living room HDR overhead" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-15.jpg" alt="Living room HDR low angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/living/hdr-16.jpg" alt="Living room HDR full room panorama" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- LANAI -->
+    <!-- 3. THE LANAI (23 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
         <span class="room-gallery__label" style="color:#fff">The Lanai</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">9 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Thirty-five feet of private covered lanai with direct ocean views. Best seats on West Maui for watching the channel.</p>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">23 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Thirty-five feet of private covered lanai facing the Pacific. Best seats on West Maui for watching the channel, the sailboats, and the sunset.</p>
       </div>
       <div class="room-gallery__grid">
-        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai-new-1.jpg" alt="Lanai with planter and ocean beyond" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/lanai-new-2.jpg" alt="Lanai railing and turquoise water" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai-new-3.jpg" alt="Lanai morning light" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai-new-3.jpg" alt="Lanai morning light and open sea" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/chair-pineapple.jpg" alt="Lanai rattan chair with pineapple" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/sandals-ocean.jpg" alt="Sandals on lanai deck with ocean beyond" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/sandals-ocean.jpg" alt="Sandals on lanai deck ocean beyond" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/maui-magazine.jpg" alt="Rattan table with Maui magazine" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/sailboat-view.jpg" alt="Sailboat in channel from lanai" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lanai-table.jpg" alt="Lanai table and chairs" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lanai-railing.jpg" alt="Lanai railing close-up" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/sailboat-view.jpg" alt="Sailboat in channel view from lanai" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lanai-table.jpg" alt="Lanai outdoor table and chairs" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lanai-railing.jpg" alt="Lanai railing overlooking ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-1.jpg" alt="Lanai with ocean view" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-2.jpg" alt="Lanai covered area" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-3.jpg" alt="Lanai seating looking out to sea" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-4.jpg" alt="Lanai morning scene" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-5.jpg" alt="Lanai afternoon view" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-6.jpg" alt="Lanai close detail" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-7.jpg" alt="Lanai railing and horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-8.jpg" alt="Lanai open view west" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/lifestyle-9.jpg" alt="Lanai lounge at golden hour" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/detail-1.jpg" alt="Lanai detail with ocean background" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/detail-2.jpg" alt="Lanai close-up texture and sea" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/after-1.jpg" alt="Lanai view toward channel" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/after-2.jpg" alt="Lanai open end angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/after-3.jpg" alt="Lanai west-facing panorama" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/lanai/after-4.jpg" alt="Lanai ceiling and railing frame" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- SAILBOATS AND THE CHANNEL -->
+    <!-- 4. SAILBOATS & THE CHANNEL (19 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
-        <span class="room-gallery__label" style="color:#fff">Sailboats &amp; The Channel</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">8 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">The Pailolo Channel between Maui and Molokai — sailboats pass within view of the lanai year-round.</p>
+        <span class="room-gallery__label" style="color:#fff">Sailboats &amp; The Pailolo Channel</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">19 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">The Pailolo Channel stretches between Maui and Molokai — sailboats, outrigger canoes, and whale-watch boats pass within view year-round.</p>
       </div>
-      <div class="room-gallery__grid room-gallery__grid--wide">
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-1.jpg" alt="Sailboat on the channel" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-2.jpg" alt="Sailboat passing Maui Sands" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-3.jpg" alt="Double mast sailboat on calm water" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-4.jpg" alt="Sailboat at distance" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-5.jpg" alt="White sail blue channel" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-6.jpg" alt="Sailboat and surf" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/ocean-view-1.jpg" alt="Wide channel at dusk" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/ocean-view-2.jpg" alt="Waves at sunset Molokai visible" loading="lazy" /></figure>
+      <div class="room-gallery__grid">
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-1.jpg" alt="Sailboat on the Pailolo Channel" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-4.jpg" alt="Sailboat at distance on calm water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-5.jpg" alt="White sail against blue channel" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-6.jpg" alt="Sailboat passing the reef" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-7.jpg" alt="Sailboat and surf in foreground" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sailboat-8.jpg" alt="Sailing vessel Pailolo Channel" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-1.jpg" alt="Pailolo Channel calm morning" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-2.jpg" alt="Channel and distant Molokai" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-3.jpg" alt="Wide channel at midday" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-4.jpg" alt="Open channel toward Lanai" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-5.jpg" alt="Channel late afternoon light" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-6.jpg" alt="Channel shimmer and horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-7.jpg" alt="Pailolo Channel wide view" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-8.jpg" alt="Channel toward sunset" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-9.jpg" alt="Channel golden hour" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-10.jpg" alt="Channel Molokai silhouette" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-11.jpg" alt="Open water and far islands" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-12.jpg" alt="Channel dusk colors" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/channel-13.jpg" alt="Pailolo Channel evening" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- SUNSETS AND RAINBOWS -->
+    <!-- 5. SUNSETS (15 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
-        <span class="room-gallery__label" style="color:#fff">Sunsets &amp; Rainbows</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">8 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">West Maui faces the sunset. On most evenings the sky turns and something happens over the water.</p>
+        <span class="room-gallery__label" style="color:#fff">Sunsets</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">15 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">West Maui faces the sunset. The sky ignites almost every evening over the Pacific.</p>
       </div>
       <div class="room-gallery__grid">
         <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-1.jpg" alt="Orange sunset over the Pacific" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-island.jpg" alt="Island silhouette at sunset" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-1.jpg" alt="Double rainbow over the ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-3.jpg" alt="Deep red sunset horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-4.jpg" alt="Golden hour West Maui" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-5.jpg" alt="Sunset clouds over ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-6.jpg" alt="Wide sunset panorama" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-7.jpg" alt="Vibrant orange sunset" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-8.jpg" alt="Soft pink sunset horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-9.jpg" alt="Crimson sunset reflection" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-10.jpg" alt="Sunset with island silhouette" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-11.jpg" alt="Layered sunset colors" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-12.jpg" alt="Late sunset golden hour" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-13.jpg" alt="Sunset clouds fire above ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-14.jpg" alt="Dramatic sunset West Maui" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-15.jpg" alt="Sunset final glow" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/sunset-island.jpg" alt="Island silhouette at golden sunset" loading="lazy" /></figure>
+      </div>
+    </div>
+
+    <!-- 6. RAINBOWS (10 photos) -->
+    <div class="room-gallery">
+      <div class="room-gallery__header">
+        <span class="room-gallery__label" style="color:#fff">Rainbows Over Maui</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">10 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Hawaii is the rainbow state. When the trade winds and passing showers meet the sun, full arcs appear over the channel.</p>
+      </div>
+      <div class="room-gallery__grid room-gallery__grid--wide">
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-1.jpg" alt="Double rainbow over the Pacific" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-2.jpg" alt="Rainbow arc over calm water" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-3.jpg" alt="Rainbow over breaking surf" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-ocean.jpg" alt="Wide rainbow ocean panorama" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-rainbow.jpg" alt="Surf with rainbow" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/moon-new.jpg" alt="Moonlit ocean at night" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-4.jpg" alt="Bright rainbow and trade-wind clouds" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-5.jpg" alt="Rainbow at sunset" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-6.jpg" alt="Wide rainbow full arc" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-7.jpg" alt="Partial rainbow over ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-8.jpg" alt="Rainbow and stormy sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/rainbow-9.jpg" alt="Rainbow over the channel" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-rainbow.jpg" alt="Rainbow above breaking surf" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- EVENING AND DUSK -->
+    <!-- 7. OCEAN VIEWS FROM UNIT 711 (18 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
-        <span class="room-gallery__label" style="color:#fff">Evening &amp; Dusk</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">7 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">When the light drops, West Maui transforms. The moody hour just after golden hour is worth staying up for.</p>
+        <span class="room-gallery__label" style="color:#fff">Ocean Views from Unit 711</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">18 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Unobstructed ocean views to the west. No resort, no road — just open water from the lanai to the horizon.</p>
       </div>
       <div class="room-gallery__grid">
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dusk-palm-1.jpg" alt="Palm tree at dusk over ocean" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dusk-surf.jpg" alt="Surf at dusk with palms" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dusk-palm-2.jpg" alt="Leaning palm in evening sky" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dusk-palm-3.jpg" alt="Palm frond against evening sky" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/palm-frond.jpg" alt="Palm frond macro at dusk" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/molokai-silhouette.jpg" alt="Molokai silhouette at dawn" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-1.jpg" alt="Evening surf at the reef" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/ocean-view-1.jpg" alt="Open ocean toward Molokai" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/ocean-view-2.jpg" alt="Waves at reef edge Molokai visible" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-view-4.jpg" alt="Ocean blue wide angle daytime" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-view-5.jpg" alt="Pacific open ocean midday" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-view-6.jpg" alt="Ocean view toward horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-view-7.jpg" alt="Ocean surface and sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-view-8.jpg" alt="Deep blue Pacific" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-view-9.jpg" alt="Pacific panorama west-facing" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-view-10.jpg" alt="Ocean and distant islands" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-1.jpg" alt="Ocean midmorning calm" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-2.jpg" alt="Pacific open water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-3.jpg" alt="Ocean reef edge view" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-4.jpg" alt="Ocean wide-view afternoon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-5.jpg" alt="Pacific blue horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-6.jpg" alt="Ocean and cloud reflection" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-7.jpg" alt="Open ocean toward Lanai" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-8.jpg" alt="Deep Pacific toward Molokai" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dark-water.jpg" alt="Deep indigo ocean before sunrise" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- GROUNDS AND EXTERIOR -->
+    <!-- 8. DUSK & EVENING (21 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
-        <span class="room-gallery__label" style="color:#fff">Grounds &amp; Exterior</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">9 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Tropical garden pathways, the beach stairs, and the building itself — set directly at the reef with no road between you and the water.</p>
+        <span class="room-gallery__label" style="color:#fff">Dusk &amp; Evening Skies</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">21 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">The hour after sunset on West Maui. Pinks, purples, and deep blues settle over the Pacific until the stars take over.</p>
+      </div>
+      <div class="room-gallery__grid">
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-1.jpg" alt="Ocean at dusk warm tones" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-2.jpg" alt="Dusk ocean and palms" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-3.jpg" alt="Deep dusk over the Pacific" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-4.jpg" alt="Dusk fading light ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-5.jpg" alt="Evening ocean purples" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-6.jpg" alt="Dusk sky reflection on water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-7.jpg" alt="Late dusk west Maui" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-8.jpg" alt="Deep blue dusk before dark" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-dusk-9.jpg" alt="Evening glow on ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-1.jpg" alt="Evening ocean calm" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-2.jpg" alt="Evening light on water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-3.jpg" alt="Evening ocean at reef edge" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-4.jpg" alt="Late evening Pacific" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-5.jpg" alt="Evening sky and ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-6.jpg" alt="Evening ocean warm tones" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-7.jpg" alt="Evening water and horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-8.jpg" alt="Evening light fading" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/ocean-eve-9.jpg" alt="Evening blue hour ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dusk-palm-2.jpg" alt="Leaning palm in evening sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dusk-palm-3.jpg" alt="Palm frond against evening sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/dusk-surf.jpg" alt="Surf at dusk with palms" loading="lazy" /></figure>
+      </div>
+    </div>
+
+    <!-- 9. WEST MAUI SURF & SHORE (42 photos) -->
+    <div class="room-gallery">
+      <div class="room-gallery__header">
+        <span class="room-gallery__label" style="color:#fff">West Maui Surf &amp; Shore</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">42 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">The shoreline just steps from the unit. The reef breaks into surf and the sand curves north toward Napili and Kapalua.</p>
+      </div>
+      <div class="room-gallery__grid">
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/coast-1.jpg" alt="West Maui coastal shoreline" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/coast-2.jpg" alt="Coastal rocks and surf" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/coast-3.jpg" alt="Shore and channel view" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/coast-4.jpg" alt="Coastline palms and beach" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/coast-5.jpg" alt="Coastal landscape reef edge" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-1.jpg" alt="Surf at the reef" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-2.jpg" alt="Waves breaking at reef edge" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-3.jpg" alt="Surf rolling in" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-4.jpg" alt="Ocean surf white water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-5.jpg" alt="Breaking surf turquoise water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-6.jpg" alt="Wave cresting reef" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-7.jpg" alt="Surf spray and foam" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-8.jpg" alt="Surf line approaching shore" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-9.jpg" alt="Surf and open ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-10.jpg" alt="Reef break wave" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-11.jpg" alt="Surf at low tide" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-12.jpg" alt="Multiple wave break" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-13.jpg" alt="Surf rolling over reef" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-14.jpg" alt="Wide surf panorama" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-15.jpg" alt="Surf and beach sand" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-16.jpg" alt="Wave explosion on reef" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-17.jpg" alt="Surf line and palms" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-18.jpg" alt="Surf clear water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-19.jpg" alt="Calm surf morning" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-20.jpg" alt="Surf at midday" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-21.jpg" alt="Shore break detail" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-22.jpg" alt="Surf and coral reef" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-23.jpg" alt="Wave at reef crest" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-24.jpg" alt="Surf white water and blue ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-25.jpg" alt="Surf and sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-26.jpg" alt="Reef surf wide" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-27.jpg" alt="Surf rolling to shore" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-28.jpg" alt="Late afternoon surf" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-29.jpg" alt="Surf energy at reef edge" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-30.jpg" alt="Surf and distant horizon" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-31.jpg" alt="Surf blue-green water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-32.jpg" alt="Surf heavy break" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-33.jpg" alt="Surf and shoreline" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/surf-34.jpg" alt="Final surf of the set" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/beach-palms-building.jpg" alt="Beach with leaning palms and building" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/beach-stairs.jpg" alt="Stairs to beach through tropical vegetation" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/palm-frond.jpg" alt="Palm frond close-up against sky" loading="lazy" /></figure>
+      </div>
+    </div>
+
+    <!-- 10. ISLAND SCENES (4 photos) -->
+    <div class="room-gallery">
+      <div class="room-gallery__header">
+        <span class="room-gallery__label" style="color:#fff">Island Scenes</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">4 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">The silhouette of Molokai at first light. Coconut palms against the trade-wind sky.</p>
+      </div>
+      <div class="room-gallery__grid room-gallery__grid--wide">
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/molokai-silhouette.jpg" alt="Molokai island silhouette at dawn" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/coconut-palms-sky.jpg" alt="Coconut palms against trade-wind sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/view/coconut-palm-closeup.jpg" alt="Coconut palm close-up fronds" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/moon-new.jpg" alt="Moonrise over the Pacific" loading="lazy" /></figure>
+      </div>
+    </div>
+
+    <!-- 11. NIGHT AT MAUI SANDS (29 photos) -->
+    <div class="room-gallery">
+      <div class="room-gallery__header">
+        <span class="room-gallery__label" style="color:#fff">Night at Maui Sands</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">29 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">When the last light fades, the building glows, the milky way appears, and the Pacific turns to black silk.</p>
+      </div>
+      <div class="room-gallery__grid">
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-pre-moon.jpg" alt="Pre-moonrise dark ocean sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-moon-palms.jpg" alt="Moon and palms at night" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-milkyway.jpg" alt="Milky Way over the Pacific" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-lanai-lit.jpg" alt="Lit lanai at night" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-dusk-exterior.jpg" alt="Building exterior at dusk" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-6.jpg" alt="Night building lights and ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-7.jpg" alt="Night exterior building glow" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-8.jpg" alt="Night building and palms" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-9.jpg" alt="Night wide building view" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-10.jpg" alt="Night building lit corridor" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-11.jpg" alt="Night exterior close" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-12.jpg" alt="Night building ocean beyond" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-13.jpg" alt="Deep night exterior" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-14.jpg" alt="Night building and sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/night-15.jpg" alt="Night exterior ground level" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-1.jpg" alt="Building at deep dusk" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-2.jpg" alt="Dusk exterior building glow" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-3.jpg" alt="Building dusk and water" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-4.jpg" alt="Dusk exterior west-facing" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-5.jpg" alt="Dusk building and sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-6.jpg" alt="Late dusk exterior" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-7.jpg" alt="Dusk building and palms" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-8.jpg" alt="Deep dusk building" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-9.jpg" alt="Dusk exterior corridor" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-10.jpg" alt="Dusk building edge" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-11.jpg" alt="Dusk exterior ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-12.jpg" alt="Late dusk sky and building" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/exterior/dusk-ext-13.jpg" alt="Dusk final light" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/ocean-view-3.jpg" alt="Night ocean panorama" loading="lazy" /></figure>
+      </div>
+    </div>
+
+    <!-- 12. PROPERTY GROUNDS & GARDEN (37 photos) -->
+    <div class="room-gallery">
+      <div class="room-gallery__header">
+        <span class="room-gallery__label" style="color:#fff">Property Grounds &amp; Garden</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">37 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Tropical garden pathways, bamboo, heliconia, and coconut palms surround the building. The ocean is never out of sight.</p>
       </div>
       <div class="room-gallery__grid">
         <figure class="room-gallery__item"><img src="assets/gallery/new/exterior-1.jpg" alt="Building with palms and ocean" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/exterior-2.jpg" alt="Building at dusk west Maui" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds-1.jpg" alt="Tropical garden pathway" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds-1.jpg" alt="Tropical garden pathway at Maui Sands" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/path-2.jpg" alt="Garden path through tropical foliage" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/path-3.jpg" alt="Bamboo garden walkway" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/beach-palms-building.jpg" alt="Beach with palms and Maui Sands building" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/view/beach-stairs.jpg" alt="Stairs to beach through tropical vegetation" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/leaning-palms-beach.jpg" alt="Leaning palms at the beach" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/property-sign.jpg" alt="Maui Sands Seaside property sign" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-1.jpg" alt="Garden exterior daytime" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-2.jpg" alt="Grounds exterior building" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-3.jpg" alt="Garden path and palms" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-4.jpg" alt="Exterior grounds wide" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-5.jpg" alt="Grounds garden feature" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-6.jpg" alt="Garden and building" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-7.jpg" alt="Grounds palm and path" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-8.jpg" alt="Garden tropical plants" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-9.jpg" alt="Grounds exterior detail" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-10.jpg" alt="Garden and ocean glimpse" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-11.jpg" alt="Grounds palms and building" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/exterior-12.jpg" alt="Grounds exterior full" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-1.jpg" alt="Tropical foliage garden" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-2.jpg" alt="Garden tropical plants" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-3.jpg" alt="Tropical bird in garden" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-4.jpg" alt="Garden foliage detail" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-5.jpg" alt="Tropical plants and sky" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-6.jpg" alt="Garden leaf macro" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-7.jpg" alt="Garden foliage close-up" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-8.jpg" alt="Tropical plant detail" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-9.jpg" alt="Garden tropical color" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-10.jpg" alt="Foliage and light" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-11.jpg" alt="Garden plants west Maui" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-12.jpg" alt="Tropical foliage macro" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/foliage-13.jpg" alt="Garden detail foliage" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/coastal-1.jpg" alt="Coastal garden area" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/coastal-2.jpg" alt="Coastal rocks and vegetation" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/coastal-3.jpg" alt="Shore garden path" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/coastal-4.jpg" alt="Coastal garden west Maui" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/coastal-5.jpg" alt="Shore and garden" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/coastal-6.jpg" alt="Coastal area and ocean" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/grounds/coastal-7.jpg" alt="Garden to beach transition" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- UNIT ENTRY -->
+    <!-- 13. AROUND THE PROPERTY (20 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
-        <span class="room-gallery__label" style="color:#fff">Unit Entry</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">3 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">The open-air corridors of Maui Sands Seaside, and the door that says you're home.</p>
+        <span class="room-gallery__label" style="color:#fff">Around the Property</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">20 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">The building approach, open-air corridors, the property sign, and the door to Unit 711.</p>
       </div>
-      <div class="room-gallery__grid room-gallery__grid--wide">
+      <div class="room-gallery__grid">
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/leaning-palms-beach.jpg" alt="Leaning palms at beach entrance" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/entry/building-corridor.jpg" alt="Open-air building corridor" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/entry/hallway.jpg" alt="Hallway to Unit 711" loading="lazy" /></figure>
         <figure class="room-gallery__item"><img src="assets/gallery/new/entry/unit-door.jpg" alt="O Thank Heaven 4 711 unit door" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/property-sign.jpg" alt="Maui Sands Seaside property sign" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/approach-1.jpg" alt="Property approach palm-lined" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/approach-2.jpg" alt="Property entrance area" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/approach-3.jpg" alt="Building approach and parking" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-1.jpg" alt="Building entry daytime" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-2.jpg" alt="Corridor and entry" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-3.jpg" alt="Entry corridor detail" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-4.jpg" alt="Building entry angle" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-5.jpg" alt="Corridor to unit" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-6.jpg" alt="Open-air entry way" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-7.jpg" alt="Building entry and palms" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-8.jpg" alt="Entry corridor wide" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-9.jpg" alt="Corridor detail" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-10.jpg" alt="Building approach entry" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-11.jpg" alt="Entry and outdoor corridor" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/entry/entry-12.jpg" alt="Building exterior entry" loading="lazy" /></figure>
       </div>
     </div>
 
-    <!-- WILDLIFE -->
+    <!-- 14. MAUI WILDLIFE (11 photos) -->
     <div class="room-gallery">
       <div class="room-gallery__header">
-        <span class="room-gallery__label" style="color:#fff">Wildlife</span>
-        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">8 photos</span>
-        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">Gold dust day geckos and Hawaiian red cardinals are your neighbors here. The honu (green sea turtles) rest on the reef below.</p>
+        <span class="room-gallery__label" style="color:#fff">Maui Wildlife</span>
+        <span class="room-gallery__count" style="color:rgba(255,255,255,.4)">11 photos</span>
+        <p class="room-gallery__desc" style="color:rgba(255,255,255,.5)">More of your neighbors — gold dust geckos, Hawaiian red cardinals, and the birds and creatures of the garden.</p>
       </div>
       <div class="room-gallery__grid room-gallery__grid--tight">
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/gecko-1.jpg" alt="Gold dust day gecko on leaf" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/gecko-2.jpg" alt="Gecko macro tropical foliage" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/gecko-3.jpg" alt="Day gecko close-up" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/gecko-4.jpg" alt="Gecko in garden" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/gecko-5.jpg" alt="Gold dust gecko on plant" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/cardinal-1.jpg" alt="Red cardinal bird in tropical garden" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/cardinal-2.jpg" alt="Hawaiian cardinal perched" loading="lazy" /></figure>
-        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/cardinal-3.jpg" alt="Cardinal in foliage" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/gecko-2.jpg" alt="Gecko macro on tropical foliage" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/gecko-4.jpg" alt="Gold dust gecko in garden" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/cardinal-3.jpg" alt="Hawaiian cardinal in foliage" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/cardinal-5.jpg" alt="Red cardinal perched" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/cardinal-6.jpg" alt="Cardinal garden close-up" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/cardinal-7.jpg" alt="Cardinal in tropical plants" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/scene-1.jpg" alt="Garden wildlife scene" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/scene-2.jpg" alt="Tropical garden creature" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/scene-3.jpg" alt="Garden bird West Maui" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/scene-4.jpg" alt="Wildlife in tropical foliage" loading="lazy" /></figure>
+        <figure class="room-gallery__item"><img src="assets/gallery/new/wildlife/scene-5.jpg" alt="Garden wildlife detail" loading="lazy" /></figure>
       </div>
     </div>
 
@@ -660,109 +940,83 @@
     <div class="section__header">
       <span class="section__eyebrow">Inside Unit 711</span>
       <h2 class="section__h2">Every room faces the right direction.</h2>
-      <p class="section__sub">A one-bedroom layout designed around the view, with everything you need and nothing in the way.</p>
+      <p class="section__sub">A one-bedroom layout with everything you need — built around the ocean view, not in spite of it.</p>
     </div>
 
-    <!-- Living Room feature -->
-    <div class="room-split">
-      <div class="room-split__photo">
-        <img src="assets/gallery/new/interior-living-1.jpg" alt="Living room with ocean view" loading="lazy" />
-      </div>
-      <div class="room-split__text">
-        <span class="room-split__eyebrow">Living Room</span>
-        <h3 class="room-split__h3">Rattan, teal walls, and the Pacific.</h3>
-        <p class="room-split__body">The living room opens fully to the lanai through sliding glass doors. The TV is there if you want it. Mostly, guests end up watching the channel.</p>
-        <ul class="room-split__list">
-          <li>Smart TV</li>
-          <li>High-speed WiFi</li>
-          <li>Ceiling fan</li>
-          <li>Jalousie windows</li>
-          <li>Rattan seating</li>
-          <li>Dining table</li>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px 48px;">
+
+      <div>
+        <span style="display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Living Room</span>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Smart TV</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>High-speed WiFi</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Ceiling fan</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Rattan seating</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Dining table (seats 4)</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Jalousie ocean windows</li>
         </ul>
       </div>
-    </div>
 
-    <!-- Bedroom feature -->
-    <div class="room-split room-split--reverse">
-      <div class="room-split__photo">
-        <img src="assets/gallery/new/interior-living-4.jpg" alt="Comfortable bedroom with ocean proximity" loading="lazy" />
-      </div>
-      <div class="room-split__text">
-        <span class="room-split__eyebrow">Bedroom</span>
-        <h3 class="room-split__h3">Wake up. The water is still there.</h3>
-        <p class="room-split__body">King bed, blackout curtains if you need them, and enough quiet that the only thing waking you is the surf — if you leave the lanai door open.</p>
-        <ul class="room-split__list">
-          <li>King bed</li>
-          <li>Blackout curtains</li>
-          <li>Ceiling fan</li>
-          <li>Built-in closet</li>
-          <li>Fresh linens</li>
-          <li>Beach towels</li>
+      <div>
+        <span style="display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Bedroom</span>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>King bed</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Blackout curtains</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Ceiling fan</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Built-in closet</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Fresh linens provided</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Sleeper sofa option</li>
         </ul>
       </div>
-    </div>
 
-    <!-- Kitchen feature -->
-    <div class="room-split">
-      <div class="room-split__photo">
-        <img src="assets/gallery/new/living/room-2.jpg" alt="Full kitchen with modern appliances" loading="lazy" />
-      </div>
-      <div class="room-split__text">
-        <span class="room-split__eyebrow">Kitchen</span>
-        <h3 class="room-split__h3">Full kitchen. Real plates.</h3>
-        <p class="room-split__body">A complete kitchen means you can do the farmers' market at Napili and cook what you found. No resort food required.</p>
-        <ul class="room-split__list">
-          <li>Full refrigerator</li>
-          <li>Gas range</li>
-          <li>Dishwasher</li>
-          <li>Coffee maker</li>
-          <li>Cookware set</li>
-          <li>Toaster &amp; blender</li>
+      <div>
+        <span style="display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Kitchen</span>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Full refrigerator</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Gas range + oven</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Dishwasher</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Coffee maker</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Full cookware set</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Toaster &amp; blender</li>
         </ul>
       </div>
-    </div>
 
-    <!-- Lanai feature -->
-    <div class="room-split room-split--reverse">
-      <div class="room-split__photo">
-        <img src="assets/gallery/new/lanai-new-1.jpg" alt="35ft private lanai with ocean view" loading="lazy" />
-      </div>
-      <div class="room-split__text">
-        <span class="room-split__eyebrow">The Lanai</span>
-        <h3 class="room-split__h3">Thirty-five feet of your own horizon.</h3>
-        <p class="room-split__body">The lanai is covered and private. There is a dining table, lounge seating, and an unobstructed view across the Pailolo Channel to Molokai and Lanai. Whale season runs December through April.</p>
-        <ul class="room-split__list">
-          <li>Covered &amp; private</li>
-          <li>Outdoor dining</li>
-          <li>Lounge chairs</li>
-          <li>Direct reef access</li>
-          <li>Whale watching spot</li>
-          <li>Sunset facing</li>
+      <div>
+        <span style="display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">The Lanai</span>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>35 ft covered &amp; private</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Outdoor dining table</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Lounge chairs</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Direct reef access</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Sunset-facing</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Whale watching in season</li>
         </ul>
       </div>
-    </div>
 
-    <!-- Bathroom feature -->
-    <div class="room-split">
-      <div class="room-split__photo">
-        <img src="assets/gallery/new/living/room-7.jpg" alt="Clean, well-appointed bathroom" loading="lazy" />
-      </div>
-      <div class="room-split__text">
-        <span class="room-split__eyebrow">Bathroom</span>
-        <h3 class="room-split__h3">Clean, calm, and stocked.</h3>
-        <p class="room-split__body">A full bathroom with everything you need. We provide shampoo, conditioner, body wash, and beach essentials so you can pack lighter.</p>
-        <ul class="room-split__list">
-          <li>Shower + tub</li>
-          <li>Beach towels</li>
-          <li>Toiletries provided</li>
-          <li>Hairdryer</li>
-          <li>Fresh bath mats</li>
-          <li>Snorkel gear</li>
+      <div>
+        <span style="display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Bathroom</span>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Shower + tub combo</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Shampoo &amp; body wash</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Hairdryer</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Fresh bath mats</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Beach towels</li>
         </ul>
       </div>
-    </div>
 
+      <div>
+        <span style="display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Extras</span>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Snorkel gear on-site</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Covered parking</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Air conditioning</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Washer &amp; dryer</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Iron + board</li>
+          <li style="font-size:.93rem;padding-left:18px;position:relative;opacity:.8;"><span style="position:absolute;left:0;color:var(--accent);">—</span>Pack-n-play available</li>
+        </ul>
+      </div>
+
+    </div>
   </div>
 </section>
 
