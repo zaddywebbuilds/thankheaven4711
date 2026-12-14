@@ -30,9 +30,9 @@
 <link rel="preload" as="image" href="assets/gallery/new/aerial-cover.jpg" fetchpriority="high" />
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
-<link rel="stylesheet" href="assets/css/site.css?v=64" />
+<link rel="stylesheet" href="assets/css/site.css?v=66" />
 
-<link rel="stylesheet" href="assets/css/pages.css?v=64" />
+<link rel="stylesheet" href="assets/css/pages.css?v=66" />
 
 <!-- JSON-LD -->
 <script type="application/ld+json">
@@ -184,8 +184,14 @@
     </div>
   </div>
   <div class="hero__photos">
-    <img class="hero__main-img" src="assets/gallery/new/aerial-cover.jpg"
-      alt="Aerial view of Maui Sands Seaside Unit 711 at the reef edge" width="1200" height="800" fetchpriority="high" />
+    <video class="hero__main-img" id="heroVideo"
+      poster="assets/gallery/new/aerial-cover.jpg"
+      autoplay muted loop playsinline preload="metadata"
+      aria-label="Aerial footage of Maui Sands Seaside Unit 711 at the reef edge">
+      <source src="assets/video/hero.mp4" type="video/mp4" />
+      <img src="assets/gallery/new/aerial-cover.jpg"
+        alt="Aerial view of Maui Sands Seaside Unit 711 at the reef edge" width="1200" height="800" />
+    </video>
     <div class="hero__strip">
       <img src="assets/gallery/new/interior-living-1.jpg" alt="Living room with ocean view" loading="lazy" />
       <img src="assets/gallery/new/lanai-new-1.jpg" alt="Private lanai looking out to sea" loading="lazy" />
@@ -484,6 +490,13 @@
     entries.forEach(function(e){ bar.classList.toggle('show', !e.isIntersecting); });
   }, {threshold: 0});
   if(hero) io.observe(hero);
+
+  // Hold the poster frame for anyone who has asked for less motion.
+  const v = document.getElementById('heroVideo');
+  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.removeAttribute('autoplay');
+    v.pause();
+  }
 })();
 </script>
 </body>

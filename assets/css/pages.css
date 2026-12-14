@@ -62,13 +62,14 @@
 .hero__btn-secondary:hover { background: rgba(255,255,255,.1); }
 
 .hero__photos { position: relative; overflow: hidden; }
-@media(max-width: 860px) { .hero__photos { min-height: 56vw; } }
+@media(max-width: 860px) { .hero__photos { min-height: 82vw; } }
 .hero__main-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero__strip {
   position: absolute; bottom: 0; left: 0; right: 0;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; height: 110px;
 }
 .hero__strip img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .88; }
+@media(max-width: 860px) { .hero__strip { height: 88px; } }
 
 /* ===== STATS BAR ===== */
 .stats {
