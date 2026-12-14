@@ -72,7 +72,7 @@ def pick_image(category: str) -> tuple[str, str]:
                 "rainbow": "Rainbow over the ocean from unit 711, West Maui",
                 "moon": "Moonrise over the ocean from the lanai at unit 711",
                 "local": "Napili-Honokowai area, West Maui near unit 711",
-                "building": "Maui Sands Seaside building exterior, Lahaina, HI 96767",
+                "building": "Maui Sands Seaside building exterior, Lahaina, HI 96761",
             }
             alt = alt_map.get(prefix, "O Thank Heaven 4 711 -- oceanfront condo in Lahaina, Maui")
             return web_path, alt
@@ -80,8 +80,9 @@ def pick_image(category: str) -> tuple[str, str]:
     return "/assets/img/og-cover.jpg", "Ocean view from unit 711 at Maui Sands Seaside"
 
 SYSTEM_PROMPT = """You are an expert SEO content writer producing blog posts for a vacation rental property website.
-The property is O Thank Heaven 4 711 -- a seventh-floor oceanfront condo at 3559 Lower Honoapiilani Rd #11, Lahaina, HI 96767 (Napili-Honokowai area, West Maui). The marketing name is Unit 711 / Maui Sands Seaside.
+The property is O Thank Heaven 4 711 -- an oceanfront condo at 3559 Lower Honoapiilani Rd Unit 711, Lahaina, HI 96761 (Napili-Honokowai area, West Maui). The marketing name is Unit 711 / Maui Sands Seaside.
 Key facts: 35-foot west-facing private lanai, views of Lanai and Molokai, reef snorkeling off the lawn, humpback whales in the AuAu Channel Nov-May, Hawaiian green sea turtles on the shoreline.
+Never state which floor the unit is on, and never describe it as a high-rise or a tower. Maui Sands Seaside is a low-rise complex. "711" is the unit name, not a floor number.
 Website: thankheaven4711maui.com. Booking link: https://www.myperfectstays.com/mauiseaside711/
 
 Output ONLY the complete HTML file -- no markdown fences, no explanation, just the raw HTML starting with <!doctype html>.
