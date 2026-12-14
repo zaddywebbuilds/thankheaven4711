@@ -4,7 +4,7 @@
     <loc>https://thankheaven4711maui.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://thankheaven4711maui.com/checkout.html</loc>
@@ -293,5 +293,23 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://thankheaven4711maui.com/rooms.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://thankheaven4711maui.com/views.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://thankheaven4711maui.com/property.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
