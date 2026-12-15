@@ -623,3 +623,109 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
   .lightbox__prev { left: 10px; } .lightbox__next { right: 10px; }
   .lightbox__btn { width: 42px; height: 42px; }
 }
+
+/* ---------- owner / personal section ---------- */
+.personal {
+  padding: clamp(72px,10vw,120px) 0;
+  background: var(--ivory);
+}
+.personal__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px,6vw,80px);
+  align-items: center;
+}
+@media (max-width: 760px) { .personal__grid { grid-template-columns: 1fr; } }
+.personal__copy .eyebrow { margin-bottom: 1rem; }
+.personal__copy h2 { margin: 0 0 1.4rem; }
+.personal__copy p { color: var(--muted); line-height: 1.75; margin: 0 0 1rem; }
+.personal__copy p:last-of-type { margin-bottom: 1.6rem; }
+.personal__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 8px;
+}
+.personal__photos img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--r); object-fit: cover;
+}
+.personal__photos img:first-child {
+  grid-column: 1 / -1;
+  max-height: 280px; object-fit: cover;
+}
+
+/* ---------- guide page ---------- */
+.guide-hero {
+  background: var(--teal-dark);
+  color: var(--ivory);
+  padding: clamp(72px,10vw,120px) clamp(20px,6vw,80px) clamp(48px,6vw,80px);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.guide-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("/assets/gallery/beach-063-400.webp") center/cover no-repeat;
+  opacity: .18; pointer-events: none;
+}
+.guide-hero__inner { position: relative; max-width: 680px; margin: 0 auto; }
+.guide-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem,5.5vw,4.4rem);
+  font-weight: 300; line-height: 1.12;
+  color: var(--ivory); margin: 0 0 .75rem;
+}
+.guide-hero h1 em { color: var(--seaglass); font-style: italic; }
+.guide-hero p { font-size: 1.05rem; color: var(--seaglass); margin: 0 auto; line-height: 1.6; }
+.guide-bread { font-family: var(--sans); font-size: .78rem; color: rgba(255,255,255,.55); margin: 0 0 1.4rem; letter-spacing: .04em; }
+.guide-bread a { color: rgba(255,255,255,.65); text-decoration: none; }
+.guide-bread a:hover { color: var(--seaglass); }
+.guide-grid {
+  max-width: 1360px; margin: 0 auto;
+  padding: clamp(40px,6vw,80px) clamp(16px,4vw,48px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px,1fr));
+  gap: 32px;
+}
+.guide-card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+}
+.guide-card__img {
+  width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;
+}
+.guide-card__body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.guide-card__eyebrow {
+  font-family: var(--sans); font-size: .72rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--coral);
+  margin: 0 0 10px;
+}
+.guide-card__title {
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 400;
+  color: var(--ink); margin: 0 0 10px; line-height: 1.25;
+}
+.guide-card__blurb { font-size: .9rem; color: var(--muted); line-height: 1.6; margin: 0 0 18px; flex: 1; }
+.guide-card__links { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+.guide-card__links li { margin-bottom: 8px; }
+.guide-card__links a {
+  font-family: var(--sans); font-size: .84rem; font-weight: 500;
+  color: var(--teal); text-decoration: none; display: flex; align-items: center; gap: 6px;
+}
+.guide-card__links a::before { content: "→"; flex-shrink: 0; }
+.guide-card__links a:hover { color: var(--coral); }
+.guide-cta {
+  background: var(--teal);
+  text-align: center;
+  padding: clamp(56px,8vw,100px) clamp(20px,6vw,80px);
+  color: var(--ivory);
+}
+.guide-cta h2 {
+  font-family: var(--serif); font-size: clamp(1.8rem,4vw,3rem);
+  font-weight: 300; margin: 0 0 .75rem;
+}
+.guide-cta h2 em { font-style: italic; color: var(--seaglass); }
+.guide-cta p { font-size: 1rem; color: rgba(250,244,233,.75); margin: 0 0 2rem; }
