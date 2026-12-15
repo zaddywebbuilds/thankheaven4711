@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Photo Gallery | O thank Heaven 4 711, Maui Oceanfront</title>
+<meta name="description" content="All 127 photographs of Unit 711 at Maui Sands Seaside. Every room, the lanai, the reef, sunsets and wildlife — from the owner's private archive." />
+<meta name="robots" content="noindex,nofollow" />
+<meta property="og:site_name" content="O thank Heaven 4 711" />
+<meta property="og:title" content="Photo Gallery | O thank Heaven 4 711" />
+<meta property="og:description" content="127 photographs: every room, the 35-foot lanai, the reef, nightly sunsets, moonlight, and the honu who live below." />
+<meta property="og:image" content="https://thankheaven4711maui.com/assets/gallery/view-065.webp" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#07565C" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/retreat.css?v=3" />
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  "name": "O thank Heaven 4 711 \u2014 Photo Gallery",
+  "description": "All 127 photographs of the oceanfront condo at Maui Sands Seaside, Unit 711.",
+  "url": "https://thankheaven4711maui.com/preview/gallery.html",
+  "author": {
+    "@type": "Person",
+    "name": "Nicholas G Photography"
+  },
+  "numberOfItems": 127
+}</script>
+<style>
+/* ---- gallery page ---- */
+.gal-hero {
+  background: var(--teal-dark);
+  color: var(--ivory);
+  padding: clamp(72px, 10vw, 120px) clamp(20px, 6vw, 80px) clamp(48px, 6vw, 80px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.gal-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("/assets/gallery/view-065-400.webp") center/cover no-repeat;
+  opacity: .18;
+  pointer-events: none;
+}
+.gal-hero__inner { position: relative; max-width: 680px; margin: 0 auto; }
+.gal-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.12;
+  color: var(--ivory);
+  margin: 0 0 .75rem;
+}
+.gal-hero h1 em { color: var(--seaglass); font-style: italic; }
+.gal-hero p {
+  font-size: 1.05rem;
+  color: var(--seaglass);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+/* breadcrumb */
+.gal-bread {
+  font-family: var(--sans);
+  font-size: .78rem;
+  color: rgba(255,255,255,.55);
+  margin: 0 0 1.4rem;
+  letter-spacing: .04em;
+}
+.gal-bread a { color: rgba(255,255,255,.65); text-decoration: none; }
+.gal-bread a:hover { color: var(--seaglass); }
+/* filter bar */
+.gal-filters-wrap {
+  background: var(--ivory);
+  border-bottom: 1px solid var(--cream);
+  position: sticky; top: 64px; z-index: 20;
+}
+.gal-filters {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  max-width: 1360px; margin: 0 auto;
+  padding: 14px clamp(16px, 4vw, 48px);
+}
+.gal-btn {
+  font-family: var(--sans); font-size: .78rem; font-weight: 600;
+  letter-spacing: .04em; white-space: nowrap;
+  padding: 7px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 100px;
+  background: var(--cream); color: var(--muted);
+  cursor: pointer; transition: all .2s;
+  line-height: 1;
+}
+.gal-btn:hover { background: var(--seaglass); color: var(--teal-dark); border-color: var(--seaglass); }
+.gal-btn.is-active { background: var(--teal); color: var(--ivory); border-color: var(--teal); }
+.gal-btn__n { opacity: .7; margin-left: 4px; }
+/* count + credit */
+.gal-meta {
+  max-width: 1360px; margin: 0 auto;
+  padding: 20px clamp(16px, 4vw, 48px) 10px;
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+}
+.gal-count { font-family: var(--sans); font-size: .82rem; color: var(--muted); margin: 0; }
+.gal-credit { font-family: var(--sans); font-size: .78rem; color: var(--muted); margin: 0; font-style: italic; }
+/* masonry grid */
+.gal-grid {
+  columns: 2 220px;
+  column-gap: 8px;
+  max-width: 1360px; margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 48px) 48px;
+}
+@media (max-width: 480px) {
+  .gal-grid { columns: 1; }
+}
+.gal-fig {
+  break-inside: avoid;
+  margin: 0 0 8px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: zoom-in;
+  background: var(--cream);
+}
+.gal-fig img {
+  display: block; width: 100%; height: auto;
+  transition: transform .4s ease;
+  vertical-align: bottom;
+}
+.gal-fig:hover img { transform: scale(1.03); }
+.gal-fig figcaption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 28px 12px 10px;
+  background: linear-gradient(to top, rgba(18,63,69,.82), transparent);
+  color: #fff;
+  font-family: var(--sans); font-size: .75rem; line-height: 1.35;
+  opacity: 0; transition: opacity .25s;
+  pointer-events: none;
+}
+.gal-fig:hover figcaption, .gal-fig:focus-within figcaption { opacity: 1; }
+/* video play badge */
+.gal-play {
+  position: absolute; top: 10px; right: 10px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2307565C'%3E%3Cpolygon points='8,5 19,12 8,19'/%3E%3C/svg%3E") center/16px no-repeat;
+  pointer-events: none;
+}
+/* hidden filter state */
+.gal-fig[hidden] { display: none; }
+/* lightbox video */
+#lbVideo {
+  display: none;
+  max-width: min(90vw, 1200px);
+  max-height: 80vh;
+  width: 100%;
+  border-radius: 4px;
+}
+#lbVideo[data-active] { display: block; }
+#lbImg[data-hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="masthead" id="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="/preview/">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="6.5" fill="#F47764"/>
+        <g fill="#F49A84">
+          <ellipse cx="20" cy="9"  rx="5.4" ry="8"/>
+          <ellipse cx="30.4" cy="15.6" rx="5.4" ry="8" transform="rotate(72 30.4 15.6)"/>
+          <ellipse cx="26.5" cy="28.4" rx="5.4" ry="8" transform="rotate(144 26.5 28.4)"/>
+          <ellipse cx="13.5" cy="28.4" rx="5.4" ry="8" transform="rotate(216 13.5 28.4)"/>
+          <ellipse cx="9.6" cy="15.6" rx="5.4" ry="8" transform="rotate(288 9.6 15.6)"/>
+        </g>
+        <circle cx="20" cy="20" r="3" fill="#FAF4E9"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">O <em>thank</em> Heaven 4 711</span>
+        <span class="brand__tag">Maui Oceanfront Retreat</span>
+      </span>
+    </a>
+
+    <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">
+      <span></span>
+    </button>
+
+    <nav class="mainnav" id="mainnav" aria-label="Main">
+      <ul class="mainnav__list">
+        <li><a class="mainnav__link" href="/preview/">Home</a></li>
+        <li><a class="mainnav__link" href="/preview/#the-condo">The Condo</a></li>
+        <li><a class="mainnav__link" href="/preview/gallery.html" aria-current="page">Gallery</a></li>
+        <li><a class="mainnav__link" href="/blog/">Maui Guide</a></li>
+        <li><a class="mainnav__link" href="/preview/#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-book">
+      <a class="btn btn--primary btn--sm" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+        </svg>
+        <span class="nav-book__label">Book Now</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ GALLERY HERO ============ -->
+<section class="gal-hero">
+  <div class="gal-hero__inner">
+    <p class="gal-bread"><a href="/preview/">Home</a> / Gallery</p>
+    <h1>Every photograph<br><em>taken here.</em></h1>
+    <p>127 photographs and short clips from the owner's archive. The view from the rail, the room as it is on a Tuesday morning, the reef at low tide. Nothing added, nothing staged.</p>
+  </div>
+</section>
+
+<!-- ============ FILTER BAR ============ -->
+<div class="gal-filters-wrap">
+  <div class="gal-filters" role="group" aria-label="Filter by category">
+    <button class="gal-btn is-active" data-cat="all" type="button">All <span class="gal-btn__n">127</span></button>
+  <button class="gal-btn" data-cat="lanai" type="button">The Lanai <span class="gal-btn__n">20</span></button>
+  <button class="gal-btn" data-cat="living" type="button">Living Room <span class="gal-btn__n">10</span></button>
+  <button class="gal-btn" data-cat="bedroom" type="button">Bedroom <span class="gal-btn__n">3</span></button>
+  <button class="gal-btn" data-cat="kitchen" type="button">Kitchen <span class="gal-btn__n">10</span></button>
+  <button class="gal-btn" data-cat="bathroom" type="button">Bathroom <span class="gal-btn__n">2</span></button>
+  <button class="gal-btn" data-cat="entry" type="button">Entry & Hallway <span class="gal-btn__n">8</span></button>
+  <button class="gal-btn" data-cat="view" type="button">The View <span class="gal-btn__n">14</span></button>
+  <button class="gal-btn" data-cat="sunset" type="button">Sunsets <span class="gal-btn__n">17</span></button>
+  <button class="gal-btn" data-cat="rainbow" type="button">Rainbows <span class="gal-btn__n">5</span></button>
+  <button class="gal-btn" data-cat="moon" type="button">Moonlight <span class="gal-btn__n">7</span></button>
+  <button class="gal-btn" data-cat="beach" type="button">The Beach & Reef <span class="gal-btn__n">20</span></button>
+  <button class="gal-btn" data-cat="honu" type="button">Honu & Wildlife <span class="gal-btn__n">3</span></button>
+  <button class="gal-btn" data-cat="building" type="button">The Building <span class="gal-btn__n">6</span></button>
+  <button class="gal-btn" data-cat="local" type="button">Nearby <span class="gal-btn__n">2</span></button>
+  </div>
+</div>
+
+<!-- ============ META LINE ============ -->
+<div class="gal-meta">
+  <p class="gal-count"><span id="galCount">127</span> photographs</p>
+  <p class="gal-credit">Photography by Nicholas G Photography</p>
+</div>
+
+<!-- ============ MASONRY GRID ============ -->
+<div class="gal-grid" id="galGrid" role="list" aria-label="Property photographs">
+  <figure class="gal-fig" data-cat="local" data-type="photo" data-full="/assets/gallery/local-001.webp" data-cap="Front Street, a few minutes down the coast" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/local-001-400.webp" width="1024" height="682" alt="Front Street, a few minutes down the coast" loading="lazy" decoding="async" />
+    <figcaption>Front Street, a few minutes down the coast</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-003.webp" data-cap="Afternoon sails off the point" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/view-003-400.webp" width="1024" height="682" alt="Afternoon sails off the point" loading="lazy" decoding="async" />
+    <figcaption>Afternoon sails off the point</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-004.webp" data-cap="Open water from the lanai" style="aspect-ratio:1024/512">
+    <img src="/assets/gallery/view-004-400.webp" width="1024" height="512" alt="Open water from the lanai" loading="lazy" decoding="async" />
+    <figcaption>Open water from the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="bedroom" data-type="photo" data-full="/assets/gallery/bedroom-005.webp" data-cap="The bed, with the Aloha sign" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/bedroom-005-400.webp" width="1024" height="682" alt="The bed, with the Aloha sign" loading="lazy" decoding="async" />
+    <figcaption>The bed, with the Aloha sign</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-006.webp" data-cap="A palm against the last light" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/sunset-006-400.webp" width="1024" height="682" alt="A palm against the last light" loading="lazy" decoding="async" />
+    <figcaption>A palm against the last light</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-007.webp" data-cap="Full kitchen, looking in" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/kitchen-007-400.webp" width="1024" height="682" alt="Full kitchen, looking in" loading="lazy" decoding="async" />
+    <figcaption>Full kitchen, looking in</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-008.webp" data-cap="The breakfast bar" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/kitchen-008-400.webp" width="1024" height="682" alt="The breakfast bar" loading="lazy" decoding="async" />
+    <figcaption>The breakfast bar</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-009.webp" data-cap="Outrigger canoes going by" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/view-009-400.webp" width="1024" height="682" alt="Outrigger canoes going by" loading="lazy" decoding="async" />
+    <figcaption>Outrigger canoes going by</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-010.webp" data-cap="Paddlers on a flat morning" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/view-010-400.webp" width="1024" height="682" alt="Paddlers on a flat morning" loading="lazy" decoding="async" />
+    <figcaption>Paddlers on a flat morning</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-011.webp" data-cap="A sail crossing the sun" style="aspect-ratio:1024/534">
+    <img src="/assets/gallery/sunset-011-400.webp" width="1024" height="534" alt="A sail crossing the sun" loading="lazy" decoding="async" />
+    <figcaption>A sail crossing the sun</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-012.webp" data-cap="Cushioned chairs at the near end" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/lanai-012-400.webp" width="1600" height="1200" alt="Cushioned chairs at the near end" loading="lazy" decoding="async" />
+    <figcaption>Cushioned chairs at the near end</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-013.webp" data-cap="The lanai runs the full length of the unit" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/lanai-013-400.webp" width="1024" height="682" alt="The lanai runs the full length of the unit" loading="lazy" decoding="async" />
+    <figcaption>The lanai runs the full length of the unit</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-014.webp" data-cap="Palms, water, and the island beyond" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/view-014-400.webp" width="1024" height="682" alt="Palms, water, and the island beyond" loading="lazy" decoding="async" />
+    <figcaption>Palms, water, and the island beyond</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-015.webp" data-cap="The beach below the building" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/beach-015-400.webp" width="1024" height="682" alt="The beach below the building" loading="lazy" decoding="async" />
+    <figcaption>The beach below the building</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-016.webp" data-cap="Kitchen and breakfast bar" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/kitchen-016-400.webp" width="1600" height="1200" alt="Kitchen and breakfast bar" loading="lazy" decoding="async" />
+    <figcaption>Kitchen and breakfast bar</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-017.webp" data-cap="Seating among the planters" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/lanai-017-400.webp" width="1600" height="1200" alt="Seating among the planters" loading="lazy" decoding="async" />
+    <figcaption>Seating among the planters</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-018.webp" data-cap="The island across the channel" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/view-018-400.webp" width="1024" height="682" alt="The island across the channel" loading="lazy" decoding="async" />
+    <figcaption>The island across the channel</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="bedroom" data-type="photo" data-full="/assets/gallery/bedroom-019.webp" data-cap="Bedroom, morning light" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/bedroom-019-400.webp" width="1024" height="682" alt="Bedroom, morning light" loading="lazy" decoding="async" />
+    <figcaption>Bedroom, morning light</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-020.webp" data-cap="Looking out through the palms" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/lanai-020-400.webp" width="1024" height="682" alt="Looking out through the palms" loading="lazy" decoding="async" />
+    <figcaption>Looking out through the palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-022.webp" data-cap="Where the lawn meets the sand" style="aspect-ratio:1024/684">
+    <img src="/assets/gallery/beach-022-400.webp" width="1024" height="684" alt="Where the lawn meets the sand" loading="lazy" decoding="async" />
+    <figcaption>Where the lawn meets the sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-119.webp" data-cap="The room, end to end" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/living-119-400.webp" width="1200" height="1600" alt="The room, end to end" loading="lazy" decoding="async" />
+    <figcaption>The room, end to end</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-023.webp" data-cap="The living room opens onto the lanai" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/living-023-400.webp" width="1024" height="682" alt="The living room opens onto the lanai" loading="lazy" decoding="async" />
+    <figcaption>The living room opens onto the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-024.webp" data-cap="Reef and palms" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/beach-024-400.webp" width="1024" height="682" alt="Reef and palms" loading="lazy" decoding="async" />
+    <figcaption>Reef and palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-026.webp" data-cap="Low water over the reef" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/beach-026-400.webp" width="1024" height="682" alt="Low water over the reef" loading="lazy" decoding="async" />
+    <figcaption>Low water over the reef</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-027.webp" data-cap="Inside, looking out" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/living-027-400.webp" width="1024" height="682" alt="Inside, looking out" loading="lazy" decoding="async" />
+    <figcaption>Inside, looking out</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="bedroom" data-type="photo" data-full="/assets/gallery/bedroom-028.webp" data-cap="Aloha" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/bedroom-028-400.webp" width="1024" height="682" alt="Aloha" loading="lazy" decoding="async" />
+    <figcaption>Aloha</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-029.webp" data-cap="The sun going down" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/sunset-029-400.webp" width="1024" height="682" alt="The sun going down" loading="lazy" decoding="async" />
+    <figcaption>The sun going down</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="local" data-type="photo" data-full="/assets/gallery/local-032.webp" data-cap="Shops along the coast road" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/local-032-400.webp" width="1024" height="682" alt="Shops along the coast road" loading="lazy" decoding="async" />
+    <figcaption>Shops along the coast road</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-034.webp" data-cap="Palm and last light" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/sunset-034-400.webp" width="1024" height="682" alt="Palm and last light" loading="lazy" decoding="async" />
+    <figcaption>Palm and last light</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="moon" data-type="photo" data-full="/assets/gallery/moon-035.webp" data-cap="Moonlight on the water" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/moon-035-400.webp" width="1024" height="682" alt="Moonlight on the water" loading="lazy" decoding="async" />
+    <figcaption>Moonlight on the water</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-036.webp" data-cap="A fleet of sails" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/view-036-400.webp" width="1024" height="682" alt="A fleet of sails" loading="lazy" decoding="async" />
+    <figcaption>A fleet of sails</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-037.webp" data-cap="The living room" style="aspect-ratio:1600/1175">
+    <img src="/assets/gallery/living-037-400.webp" width="1600" height="1175" alt="The living room" loading="lazy" decoding="async" />
+    <figcaption>The living room</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-038.webp" data-cap="Palms over the reef" style="aspect-ratio:1024/682">
+    <img src="/assets/gallery/beach-038-400.webp" width="1024" height="682" alt="Palms over the reef" loading="lazy" decoding="async" />
+    <figcaption>Palms over the reef</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="honu" data-type="photo" data-full="/assets/gallery/honu-039.webp" data-cap="A honu hauled out on the sand" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/honu-039-400.webp" width="1600" height="1200" alt="A honu hauled out on the sand" loading="lazy" decoding="async" />
+    <figcaption>A honu hauled out on the sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="honu" data-type="photo" data-full="/assets/gallery/honu-040.webp" data-cap="Close enough, and no closer" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/honu-040-400.webp" width="1600" height="1200" alt="Close enough, and no closer" loading="lazy" decoding="async" />
+    <figcaption>Close enough, and no closer</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="rainbow" data-type="photo" data-full="/assets/gallery/rainbow-041.webp" data-cap="A rainbow over the channel" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/rainbow-041-400.webp" width="1600" height="1200" alt="A rainbow over the channel" loading="lazy" decoding="async" />
+    <figcaption>A rainbow over the channel</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-042.webp" data-cap="Sunset caught on the wet sand" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/sunset-042-400.webp" width="1600" height="1200" alt="Sunset caught on the wet sand" loading="lazy" decoding="async" />
+    <figcaption>Sunset caught on the wet sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="rainbow" data-type="photo" data-full="/assets/gallery/rainbow-043.webp" data-cap="Rain passing along the shore" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/rainbow-043-400.webp" width="1600" height="1200" alt="Rain passing along the shore" loading="lazy" decoding="async" />
+    <figcaption>Rain passing along the shore</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-044.webp" data-cap="The beach, looking down the coast" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-044-400.webp" width="1600" height="1200" alt="The beach, looking down the coast" loading="lazy" decoding="async" />
+    <figcaption>The beach, looking down the coast</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-047.webp" data-cap="Reef, then the island" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/view-047-400.webp" width="1600" height="1200" alt="Reef, then the island" loading="lazy" decoding="async" />
+    <figcaption>Reef, then the island</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-048.webp" data-cap="Looking down over the grounds" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/lanai-048-400.webp" width="1600" height="1200" alt="Looking down over the grounds" loading="lazy" decoding="async" />
+    <figcaption>Looking down over the grounds</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-054.webp" data-cap="Palms along the sand" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-054-400.webp" width="1600" height="1200" alt="Palms along the sand" loading="lazy" decoding="async" />
+    <figcaption>Palms along the sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-055.webp" data-cap="The island on a clear day" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/view-055-400.webp" width="1600" height="1200" alt="The island on a clear day" loading="lazy" decoding="async" />
+    <figcaption>The island on a clear day</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-056.webp" data-cap="A palm leaning over the beach" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-056-400.webp" width="1600" height="1200" alt="A palm leaning over the beach" loading="lazy" decoding="async" />
+    <figcaption>A palm leaning over the beach</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-057.webp" data-cap="Water to the horizon" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/view-057-400.webp" width="1600" height="1200" alt="Water to the horizon" loading="lazy" decoding="async" />
+    <figcaption>Water to the horizon</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-059.webp" data-cap="A flat, still morning" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/view-059-400.webp" width="1600" height="1200" alt="A flat, still morning" loading="lazy" decoding="async" />
+    <figcaption>A flat, still morning</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-060.webp" data-cap="The shoreline at noon" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-060-400.webp" width="1600" height="1200" alt="The shoreline at noon" loading="lazy" decoding="async" />
+    <figcaption>The shoreline at noon</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-063.webp" data-cap="Reef shelf at low tide" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-063-400.webp" width="1600" height="1200" alt="Reef shelf at low tide" loading="lazy" decoding="async" />
+    <figcaption>Reef shelf at low tide</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="rainbow" data-type="photo" data-full="/assets/gallery/rainbow-064.webp" data-cap="A rainbow through the palms" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/rainbow-064-400.webp" width="1600" height="1200" alt="A rainbow through the palms" loading="lazy" decoding="async" />
+    <figcaption>A rainbow through the palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-065.webp" data-cap="The whole channel at once" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/view-065-400.webp" width="1600" height="1200" alt="The whole channel at once" loading="lazy" decoding="async" />
+    <figcaption>The whole channel at once</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-066.webp" data-cap="Palms and open sand" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-066-400.webp" width="1600" height="1200" alt="Palms and open sand" loading="lazy" decoding="async" />
+    <figcaption>Palms and open sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-067.webp" data-cap="The sun breaking through the palms" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/sunset-067-400.webp" width="1600" height="1200" alt="The sun breaking through the palms" loading="lazy" decoding="async" />
+    <figcaption>The sun breaking through the palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-068.webp" data-cap="Surf on the reef" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-068-400.webp" width="1600" height="1200" alt="Surf on the reef" loading="lazy" decoding="async" />
+    <figcaption>Surf on the reef</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-069.webp" data-cap="A palm over the water" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/beach-069-400.webp" width="1600" height="1200" alt="A palm over the water" loading="lazy" decoding="async" />
+    <figcaption>A palm over the water</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-070.webp" data-cap="Cloud lit from underneath" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/sunset-070-400.webp" width="1600" height="1200" alt="Cloud lit from underneath" loading="lazy" decoding="async" />
+    <figcaption>Cloud lit from underneath</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-071.webp" data-cap="Figures on the sand at dusk" style="aspect-ratio:1600/1200">
+    <img src="/assets/gallery/sunset-071-400.webp" width="1600" height="1200" alt="Figures on the sand at dusk" loading="lazy" decoding="async" />
+    <figcaption>Figures on the sand at dusk</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-072.webp" data-cap="Rattan seating and the sea beyond" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/living-072-400.webp" width="1200" height="1600" alt="Rattan seating and the sea beyond" loading="lazy" decoding="async" />
+    <figcaption>Rattan seating and the sea beyond</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-073.webp" data-cap="Living room, looking to the lanai" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/living-073-400.webp" width="1200" height="1600" alt="Living room, looking to the lanai" loading="lazy" decoding="async" />
+    <figcaption>Living room, looking to the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-074.webp" data-cap="Loungers at the far end" style="aspect-ratio:1340/1600">
+    <img src="/assets/gallery/lanai-074-400.webp" width="1340" height="1600" alt="Loungers at the far end" loading="lazy" decoding="async" />
+    <figcaption>Loungers at the far end</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-075.webp" data-cap="The sitting area" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/living-075-400.webp" width="1200" height="1600" alt="The sitting area" loading="lazy" decoding="async" />
+    <figcaption>The sitting area</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="moon" data-type="photo" data-full="/assets/gallery/moon-076.webp" data-cap="A sailboat on a moonlit sea" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/moon-076-400.webp" width="682" height="1024" alt="A sailboat on a moonlit sea" loading="lazy" decoding="async" />
+    <figcaption>A sailboat on a moonlit sea</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-077.webp" data-cap="The entry" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-077-400.webp" width="768" height="1024" alt="The entry" loading="lazy" decoding="async" />
+    <figcaption>The entry</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-078.webp" data-cap="The hallway, with the fern" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-078-400.webp" width="768" height="1024" alt="The hallway, with the fern" loading="lazy" decoding="async" />
+    <figcaption>The hallway, with the fern</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-079.webp" data-cap="Chairs facing the water" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-079-400.webp" width="1200" height="1600" alt="Chairs facing the water" loading="lazy" decoding="async" />
+    <figcaption>Chairs facing the water</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-080.webp" data-cap="Living room and the lanai door" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/living-080-400.webp" width="1200" height="1600" alt="Living room and the lanai door" loading="lazy" decoding="async" />
+    <figcaption>Living room and the lanai door</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-081.webp" data-cap="Binoculars kept on the rail" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-081-400.webp" width="1200" height="1600" alt="Binoculars kept on the rail" loading="lazy" decoding="async" />
+    <figcaption>Binoculars kept on the rail</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-084.webp" data-cap="The console table" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-084-400.webp" width="768" height="1024" alt="The console table" loading="lazy" decoding="async" />
+    <figcaption>The console table</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-085.webp" data-cap="Entry and the light from the lanai" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-085-400.webp" width="768" height="1024" alt="Entry and the light from the lanai" loading="lazy" decoding="async" />
+    <figcaption>Entry and the light from the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-086.webp" data-cap="Down the hall" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-086-400.webp" width="768" height="1024" alt="Down the hall" loading="lazy" decoding="async" />
+    <figcaption>Down the hall</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-087.webp" data-cap="Kitchen, the working end" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/kitchen-087-400.webp" width="1200" height="1600" alt="Kitchen, the working end" loading="lazy" decoding="async" />
+    <figcaption>Kitchen, the working end</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-089.webp" data-cap="The fern by the door" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-089-400.webp" width="768" height="1024" alt="The fern by the door" loading="lazy" decoding="async" />
+    <figcaption>The fern by the door</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-090.webp" data-cap="A sail on the sunset" style="aspect-ratio:758/1024">
+    <img src="/assets/gallery/sunset-090-400.webp" width="758" height="1024" alt="A sail on the sunset" loading="lazy" decoding="async" />
+    <figcaption>A sail on the sunset</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-091.webp" data-cap="The deck below" style="aspect-ratio:684/1024">
+    <img src="/assets/gallery/lanai-091-400.webp" width="684" height="1024" alt="The deck below" loading="lazy" decoding="async" />
+    <figcaption>The deck below</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="moon" data-type="photo" data-full="/assets/gallery/moon-092.webp" data-cap="The moon laying a path on the water" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/moon-092-400.webp" width="682" height="1024" alt="The moon laying a path on the water" loading="lazy" decoding="async" />
+    <figcaption>The moon laying a path on the water</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-093.webp" data-cap="Entry through to the living room" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-093-400.webp" width="768" height="1024" alt="Entry through to the living room" loading="lazy" decoding="async" />
+    <figcaption>Entry through to the living room</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-094.webp" data-cap="Palm and weather" style="aspect-ratio:1024/1024">
+    <img src="/assets/gallery/view-094-400.webp" width="1024" height="1024" alt="Palm and weather" loading="lazy" decoding="async" />
+    <figcaption>Palm and weather</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="entry" data-type="photo" data-full="/assets/gallery/entry-095.webp" data-cap="Hall, living room, lanai" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/entry-095-400.webp" width="768" height="1024" alt="Hall, living room, lanai" loading="lazy" decoding="async" />
+    <figcaption>Hall, living room, lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="bathroom" data-type="photo" data-full="/assets/gallery/bathroom-096.webp" data-cap="The bathroom" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/bathroom-096-400.webp" width="682" height="1024" alt="The bathroom" loading="lazy" decoding="async" />
+    <figcaption>The bathroom</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-097.webp" data-cap="Rail, planters, open water" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-097-400.webp" width="1200" height="1600" alt="Rail, planters, open water" loading="lazy" decoding="async" />
+    <figcaption>Rail, planters, open water</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="moon" data-type="photo" data-full="/assets/gallery/moon-098.webp" data-cap="Moon behind a palm" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/moon-098-400.webp" width="682" height="1024" alt="Moon behind a palm" loading="lazy" decoding="async" />
+    <figcaption>Moon behind a palm</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-099.webp" data-cap="Rocking chairs on the lanai" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-099-400.webp" width="1200" height="1600" alt="Rocking chairs on the lanai" loading="lazy" decoding="async" />
+    <figcaption>Rocking chairs on the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-100.webp" data-cap="Cushions and palms" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-100-400.webp" width="1200" height="1600" alt="Cushions and palms" loading="lazy" decoding="async" />
+    <figcaption>Cushions and palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-101.webp" data-cap="Privacy, please" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/lanai-101-400.webp" width="768" height="1024" alt="Privacy, please" loading="lazy" decoding="async" />
+    <figcaption>Privacy, please</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="building" data-type="photo" data-full="/assets/gallery/building-102.webp" data-cap="The building from the grounds" style="aspect-ratio:739/1600">
+    <img src="/assets/gallery/building-102-400.webp" width="739" height="1600" alt="The building from the grounds" loading="lazy" decoding="async" />
+    <figcaption>The building from the grounds</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-103.webp" data-cap="Living room and the view" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/living-103-400.webp" width="682" height="1024" alt="Living room and the view" loading="lazy" decoding="async" />
+    <figcaption>Living room and the view</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-104.webp" data-cap="Set up to watch the water" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-104-400.webp" width="1200" height="1600" alt="Set up to watch the water" loading="lazy" decoding="async" />
+    <figcaption>Set up to watch the water</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-105.webp" data-cap="Planters the length of the rail" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-105-400.webp" width="1200" height="1600" alt="Planters the length of the rail" loading="lazy" decoding="async" />
+    <figcaption>Planters the length of the rail</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="building" data-type="photo" data-full="/assets/gallery/building-106.webp" data-cap="O thank Heaven 4 — 711" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/building-106-400.webp" width="682" height="1024" alt="O thank Heaven 4 — 711" loading="lazy" decoding="async" />
+    <figcaption>O thank Heaven 4 — 711</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-107.webp" data-cap="Kitchen, full length" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/kitchen-107-400.webp" width="682" height="1024" alt="Kitchen, full length" loading="lazy" decoding="async" />
+    <figcaption>Kitchen, full length</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-108.webp" data-cap="Fruit on the counter" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/kitchen-108-400.webp" width="1200" height="1600" alt="Fruit on the counter" loading="lazy" decoding="async" />
+    <figcaption>Fruit on the counter</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-109.webp" data-cap="The deck down to the sand" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/beach-109-400.webp" width="682" height="1024" alt="The deck down to the sand" loading="lazy" decoding="async" />
+    <figcaption>The deck down to the sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-110.webp" data-cap="A lei on the counter" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/kitchen-110-400.webp" width="1200" height="1600" alt="A lei on the counter" loading="lazy" decoding="async" />
+    <figcaption>A lei on the counter</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="building" data-type="photo" data-full="/assets/gallery/building-111.webp" data-cap="Maui Sands Seaside" style="aspect-ratio:684/1024">
+    <img src="/assets/gallery/building-111-400.webp" width="684" height="1024" alt="Maui Sands Seaside" loading="lazy" decoding="async" />
+    <figcaption>Maui Sands Seaside</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-112.webp" data-cap="Kitchen, from the bar" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/kitchen-112-400.webp" width="1200" height="1600" alt="Kitchen, from the bar" loading="lazy" decoding="async" />
+    <figcaption>Kitchen, from the bar</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="bathroom" data-type="photo" data-full="/assets/gallery/bathroom-113.webp" data-cap="Bathroom, looking in" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/bathroom-113-400.webp" width="682" height="1024" alt="Bathroom, looking in" loading="lazy" decoding="async" />
+    <figcaption>Bathroom, looking in</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-114.webp" data-cap="Dusk, framed" style="aspect-ratio:600/1024">
+    <img src="/assets/gallery/sunset-114-400.webp" width="600" height="1024" alt="Dusk, framed" loading="lazy" decoding="async" />
+    <figcaption>Dusk, framed</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-115.webp" data-cap="Cactus on the lanai" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/lanai-115-400.webp" width="768" height="1024" alt="Cactus on the lanai" loading="lazy" decoding="async" />
+    <figcaption>Cactus on the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="photo" data-full="/assets/gallery/lanai-116.webp" data-cap="Director's chairs by the door" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/lanai-116-400.webp" width="1200" height="1600" alt="Director's chairs by the door" loading="lazy" decoding="async" />
+    <figcaption>Director's chairs by the door</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-118.webp" data-cap="Kitchen and breakfast stools" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/kitchen-118-400.webp" width="768" height="1024" alt="Kitchen and breakfast stools" loading="lazy" decoding="async" />
+    <figcaption>Kitchen and breakfast stools</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="living" data-type="photo" data-full="/assets/gallery/living-120.webp" data-cap="Living room toward the lanai" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/living-120-400.webp" width="1200" height="1600" alt="Living room toward the lanai" loading="lazy" decoding="async" />
+    <figcaption>Living room toward the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="view" data-type="photo" data-full="/assets/gallery/view-121.webp" data-cap="Palm over turquoise" style="aspect-ratio:682/1024">
+    <img src="/assets/gallery/view-121-400.webp" width="682" height="1024" alt="Palm over turquoise" loading="lazy" decoding="async" />
+    <figcaption>Palm over turquoise</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="kitchen" data-type="photo" data-full="/assets/gallery/kitchen-122.webp" data-cap="The kitchen, wide" style="aspect-ratio:768/1024">
+    <img src="/assets/gallery/kitchen-122-400.webp" width="768" height="1024" alt="The kitchen, wide" loading="lazy" decoding="async" />
+    <figcaption>The kitchen, wide</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-123.webp" data-cap="A cairn on the rocks" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/beach-123-400.webp" width="1200" height="1600" alt="A cairn on the rocks" loading="lazy" decoding="async" />
+    <figcaption>A cairn on the rocks</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="honu" data-type="photo" data-full="/assets/gallery/honu-125.webp" data-cap="A gecko on the window" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/honu-125-400.webp" width="1200" height="1600" alt="A gecko on the window" loading="lazy" decoding="async" />
+    <figcaption>A gecko on the window</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="rainbow" data-type="photo" data-full="/assets/gallery/rainbow-126.webp" data-cap="A rainbow standing over the palms" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/rainbow-126-400.webp" width="1200" height="1600" alt="A rainbow standing over the palms" loading="lazy" decoding="async" />
+    <figcaption>A rainbow standing over the palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-127.webp" data-cap="Lawn, palms, and the sand" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/beach-127-400.webp" width="1200" height="1600" alt="Lawn, palms, and the sand" loading="lazy" decoding="async" />
+    <figcaption>Lawn, palms, and the sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-128.webp" data-cap="Two palms and the setting sun" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/sunset-128-400.webp" width="1200" height="1600" alt="Two palms and the setting sun" loading="lazy" decoding="async" />
+    <figcaption>Two palms and the setting sun</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-130.webp" data-cap="Sunset from the beach" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/sunset-130-400.webp" width="1200" height="1600" alt="Sunset from the beach" loading="lazy" decoding="async" />
+    <figcaption>Sunset from the beach</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="photo" data-full="/assets/gallery/beach-132.webp" data-cap="The shore in the afternoon" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/beach-132-400.webp" width="1200" height="1600" alt="The shore in the afternoon" loading="lazy" decoding="async" />
+    <figcaption>The shore in the afternoon</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="photo" data-full="/assets/gallery/sunset-134.webp" data-cap="The sand going gold" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/sunset-134-400.webp" width="1200" height="1600" alt="The sand going gold" loading="lazy" decoding="async" />
+    <figcaption>The sand going gold</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="moon" data-type="photo" data-full="/assets/gallery/moon-135.webp" data-cap="Moonrise through the palm" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/moon-135-400.webp" width="1200" height="1600" alt="Moonrise through the palm" loading="lazy" decoding="async" />
+    <figcaption>Moonrise through the palm</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="moon" data-type="photo" data-full="/assets/gallery/moon-136.webp" data-cap="Moonlight between the palms" style="aspect-ratio:1200/1600">
+    <img src="/assets/gallery/moon-136-400.webp" width="1200" height="1600" alt="Moonlight between the palms" loading="lazy" decoding="async" />
+    <figcaption>Moonlight between the palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="building" data-type="photo" data-full="/assets/gallery/building-137.webp" data-cap="The building from the beach" style="aspect-ratio:1152/1536">
+    <img src="/assets/gallery/building-137-400.webp" width="1152" height="1536" alt="The building from the beach" loading="lazy" decoding="async" />
+    <figcaption>The building from the beach</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="video" data-full="/assets/gallery/lanai-v074.webp" data-video="/assets/gallery/lanai-v074.mp4" data-cap="Looking out through the palms" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/lanai-v074-400.webp" width="640" height="360" alt="Looking out through the palms" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>Looking out through the palms</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="video" data-full="/assets/gallery/lanai-v051.webp" data-video="/assets/gallery/lanai-v051.mp4" data-cap="The view from the rail" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/lanai-v051-400.webp" width="640" height="360" alt="The view from the rail" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>The view from the rail</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="lanai" data-type="video" data-full="/assets/gallery/lanai-v110.webp" data-video="/assets/gallery/lanai-v110.mp4" data-cap="Walking the length of the lanai" style="aspect-ratio:640/1140">
+    <img src="/assets/gallery/lanai-v110-400.webp" width="640" height="1140" alt="Walking the length of the lanai" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>Walking the length of the lanai</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="video" data-full="/assets/gallery/beach-v210.webp" data-video="/assets/gallery/beach-v210.mp4" data-cap="Reef water, close up" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/beach-v210-400.webp" width="640" height="360" alt="Reef water, close up" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>Reef water, close up</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="video" data-full="/assets/gallery/beach-v063.webp" data-video="/assets/gallery/beach-v063.mp4" data-cap="The shore below" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/beach-v063-400.webp" width="640" height="360" alt="The shore below" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>The shore below</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="beach" data-type="video" data-full="/assets/gallery/beach-v087.webp" data-video="/assets/gallery/beach-v087.mp4" data-cap="Surf on a grey morning" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/beach-v087-400.webp" width="640" height="360" alt="Surf on a grey morning" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>Surf on a grey morning</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="building" data-type="video" data-full="/assets/gallery/building-v179.webp" data-video="/assets/gallery/building-v179.mp4" data-cap="The grounds and the sand" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/building-v179-400.webp" width="640" height="360" alt="The grounds and the sand" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>The grounds and the sand</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="rainbow" data-type="video" data-full="/assets/gallery/rainbow-v129.webp" data-video="/assets/gallery/rainbow-v129.mp4" data-cap="A rainbow over the water" style="aspect-ratio:640/1138">
+    <img src="/assets/gallery/rainbow-v129-400.webp" width="640" height="1138" alt="A rainbow over the water" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>A rainbow over the water</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="video" data-full="/assets/gallery/sunset-v198.webp" data-video="/assets/gallery/sunset-v198.mp4" data-cap="The sun going into the channel" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/sunset-v198-400.webp" width="640" height="360" alt="The sun going into the channel" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>The sun going into the channel</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="video" data-full="/assets/gallery/sunset-v192.webp" data-video="/assets/gallery/sunset-v192.mp4" data-cap="Orange cloud at the end of the day" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/sunset-v192-400.webp" width="640" height="360" alt="Orange cloud at the end of the day" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>Orange cloud at the end of the day</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="video" data-full="/assets/gallery/sunset-v170.webp" data-video="/assets/gallery/sunset-v170.mp4" data-cap="A sail against the sunset" style="aspect-ratio:640/1140">
+    <img src="/assets/gallery/sunset-v170-400.webp" width="640" height="1140" alt="A sail against the sunset" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>A sail against the sunset</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="sunset" data-type="video" data-full="/assets/gallery/sunset-v161.webp" data-video="/assets/gallery/sunset-v161.mp4" data-cap="The beach at golden hour" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/sunset-v161-400.webp" width="640" height="360" alt="The beach at golden hour" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>The beach at golden hour</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="moon" data-type="video" data-full="/assets/gallery/moon-v149.webp" data-video="/assets/gallery/moon-v149.mp4" data-cap="Moonlight on a dark sea" style="aspect-ratio:640/1140">
+    <img src="/assets/gallery/moon-v149-400.webp" width="640" height="1140" alt="Moonlight on a dark sea" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>Moonlight on a dark sea</figcaption>
+  </figure>
+  <figure class="gal-fig" data-cat="building" data-type="video" data-full="/assets/gallery/building-v207.webp" data-video="/assets/gallery/building-v207.mp4" data-cap="O thank Heaven 4 — 711" style="aspect-ratio:640/360">
+    <img src="/assets/gallery/building-v207-400.webp" width="640" height="360" alt="O thank Heaven 4 — 711" loading="lazy" decoding="async" />
+    <span class="gal-play" aria-hidden="true"></span><figcaption>O thank Heaven 4 — 711</figcaption>
+  </figure>
+</div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot2">
+  <div class="shell">
+    <div class="foot2__grid">
+      <div>
+        <span class="brand__text">
+          <span class="brand__name">O <em>thank</em> Heaven 4 711</span>
+          <span class="brand__tag">Maui Oceanfront Retreat</span>
+        </span>
+        <p class="foot2__about">A private oceanfront condo at Maui Sands Seaside, cared for by its owner rather than run as a resort.</p>
+      </div>
+      <div>
+        <p class="foot2__title">Explore</p>
+        <ul class="foot2__list">
+          <li><a href="/preview/#the-condo">The Condo</a></li>
+          <li><a href="/preview/#the-lanai">The Lanai</a></li>
+          <li><a href="/preview/gallery.html">Gallery</a></li>
+          <li><a href="/blog/">Maui Guide</a></li>
+          <li><a href="/preview/#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot2__title">Stay</p>
+        <ul class="foot2__list">
+          <li><a href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Check dates</a></li>
+          <li><a href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Book direct</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot2__title">Find us</p>
+        <ul class="foot2__list">
+          <li>Maui Sands Seaside, Unit 711</li>
+          <li>3559 Lower Honoapiilani Rd</li>
+          <li>Lahaina, HI 96761</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="foot2__rule" />
+    <div class="foot2__fine">
+      <span>&copy; 2026 O thank Heaven 4 711. All rights reserved.</span>
+      <span>Photography by Nicholas G Photography.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph">
+  <button class="lightbox__btn lightbox__close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lightbox__btn lightbox__prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <button class="lightbox__btn lightbox__next" id="lbNext" aria-label="Next">&#8250;</button>
+  <div>
+    <img id="lbImg" alt="" />
+    <video id="lbVideo" controls autoplay loop muted playsinline></video>
+    <p class="lightbox__cap" id="lbCap"></p>
+  </div>
+</div>
+
+<script src="/assets/js/retreat.js?v=1" defer></script>
+<script>
+(function () {
+  var gal = document.getElementById('galGrid');
+  if (!gal) return;
+  var figs = Array.prototype.slice.call(gal.querySelectorAll('.gal-fig'));
+  var countEl = document.getElementById('galCount');
+
+  /* ---- filter ---- */
+  var active = 'all';
+  document.querySelectorAll('.gal-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      active = btn.getAttribute('data-cat');
+      document.querySelectorAll('.gal-btn').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var n = 0;
+      figs.forEach(function (f) {
+        var show = active === 'all' || f.getAttribute('data-cat') === active;
+        if (show) { f.removeAttribute('hidden'); n++; } else { f.setAttribute('hidden', ''); }
+      });
+      if (countEl) countEl.textContent = n;
+    });
+  });
+
+  /* ---- lightbox ---- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbVid = document.getElementById('lbVideo');
+  var lbCap = document.getElementById('lbCap');
+  if (!lb) return;
+
+  var group = [];
+  var at = 0;
+  var opener = null;
+
+  function getVisible() {
+    return figs.filter(function (f) { return !f.hasAttribute('hidden'); });
+  }
+
+  function show(i) {
+    var vis = getVisible();
+    at = ((i % vis.length) + vis.length) % vis.length;
+    var f = vis[at];
+    var cap = f.getAttribute('data-cap') || '';
+    var type = f.getAttribute('data-type');
+    lbCap.textContent = cap;
+    if (type === 'video') {
+      lbImg.removeAttribute('src');
+      lbImg.setAttribute('data-hidden', '');
+      lbVid.removeAttribute('data-hidden'); // legacy
+      lbVid.setAttribute('data-active', '');
+      var src = f.getAttribute('data-video');
+      if (lbVid.getAttribute('src') !== src) {
+        lbVid.src = src;
+        lbVid.load();
+      }
+      lbVid.play().catch(function(){});
+    } else {
+      lbVid.pause();
+      lbVid.removeAttribute('src');
+      lbVid.removeAttribute('data-active');
+      lbImg.removeAttribute('data-hidden');
+      lbImg.src = f.getAttribute('data-full') || f.querySelector('img').src;
+      lbImg.alt = cap;
+    }
+  }
+
+  function open(figEl) {
+    var vis = getVisible();
+    var i = vis.indexOf(figEl);
+    lb.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    show(i);
+    document.getElementById('lbClose').focus();
+  }
+
+  function close() {
+    lb.removeAttribute('open');
+    document.body.style.overflow = '';
+    lbVid.pause();
+    if (opener) opener.focus();
+  }
+
+  figs.forEach(function (f) {
+    f.setAttribute('role', 'listitem');
+    f.setAttribute('tabindex', '0');
+    var go = function () { opener = f; open(f); };
+    f.addEventListener('click', go);
+    f.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function () { show(at - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(at + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.hasAttribute('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+
+  /* ---- touch swipe ---- */
+  var tx = 0;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) show(dx < 0 ? at + 1 : at - 1);
+  });
+})();
+</script>
+</body>
+</html>
