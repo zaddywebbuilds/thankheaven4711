@@ -121,6 +121,20 @@
     });
   }
 
+
+  /* ---------- hero video: hold on the poster if the visitor asks for less motion ---------- */
+  (function () {
+    var v = document.getElementById('heroVideo');
+    if (!v) return;
+    var quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function apply() {
+      if (quiet.matches) { v.removeAttribute('autoplay'); v.pause(); }
+      else if (v.paused) { v.play().catch(function () {}); }
+    }
+    apply();
+    if (quiet.addEventListener) quiet.addEventListener('change', apply);
+  })();
+
   /* ---------- faq ---------- */
   document.querySelectorAll('.faq__q').forEach(function (btn) {
     var body = btn.nextElementSibling;

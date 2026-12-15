@@ -256,31 +256,40 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 /* ---------- hero ---------- */
 .hero { position: relative; background: var(--teal-dark); overflow: hidden; }
 .hero__grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  min-height: clamp(500px, 64vh, 650px);
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr;
+  min-height: clamp(560px, 78vh, 780px);
 }
 .hero__copy {
-  display: flex; flex-direction: column; justify-content: center;
-  padding: clamp(50px, 6vw, 86px) clamp(24px, 4.5vw, 72px) clamp(96px, 10vw, 128px);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: clamp(72px, 8vw, 118px) clamp(20px, 4vw, 54px) clamp(118px, 12vw, 164px);
   color: var(--ivory); position: relative; z-index: 2;
-  max-width: 660px; margin-left: auto; width: 100%;
+  width: 100%; max-width: 1320px; margin: 0 auto;
 }
-.hero__copy .eyebrow { color: rgba(250, 244, 233, .72); }
-.hero__title { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.06; }
+.hero__copy > * { max-width: 640px; }
+.hero__copy .eyebrow { color: rgba(250, 244, 233, .82); }
+.hero__title {
+  font-size: clamp(2.6rem, 5.6vw, 4.9rem); line-height: 1.04;
+  text-shadow: 0 2px 30px rgba(4, 38, 41, .52);
+}
 .hero__title em { font-style: italic; }
 .hero__lede {
-  font-size: clamp(1rem, 1.25vw, 1.14rem); line-height: 1.75;
-  color: rgba(250, 244, 233, .82); max-width: 42ch; margin: 0 0 34px;
+  font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.72;
+  color: rgba(250, 244, 233, .9); max-width: 44ch; margin: 0 0 34px;
+  text-shadow: 0 1px 18px rgba(4, 38, 41, .46);
 }
-.hero__media { position: relative; overflow: hidden; }
-.hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 32%; display: block; }
+.hero__media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero__media img,
+.hero__media video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.hero__media video { background: var(--teal-dark); }
 .hero__media::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(100deg, var(--teal-dark) 0%, rgba(18,63,69,.55) 26%, transparent 62%);
-  pointer-events: none;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(94deg, rgba(6,69,74,.92) 0%, rgba(6,69,74,.78) 28%, rgba(6,69,74,.42) 58%, rgba(6,69,74,.2) 100%),
+    linear-gradient(180deg, rgba(6,69,74,.44) 0%, rgba(6,69,74,0) 30%, rgba(6,69,74,.58) 100%);
 }
 .hero__credit {
-  position: absolute; right: 14px; bottom: 96px; z-index: 3;
+  position: absolute; right: 16px; bottom: 104px; z-index: 3;
   font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
   color: rgba(250, 244, 233, .62);
 }
@@ -291,16 +300,21 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 }
 
 @media (max-width: 900px) {
-  .hero__grid { grid-template-columns: 1fr; min-height: 0; }
-  .hero__copy { padding: clamp(42px, 8vw, 60px) clamp(22px, 6vw, 40px) 54px; max-width: none; order: 2; }
-  .hero__media { order: 1; height: clamp(260px, 52vw, 400px); }
-  .hero__media::after { background: linear-gradient(180deg, transparent 52%, rgba(18,63,69,.85) 100%); }
+  .hero__grid { min-height: clamp(520px, 84vh, 680px); }
+  .hero__copy { padding: clamp(60px, 10vw, 84px) clamp(22px, 6vw, 34px) clamp(104px, 16vw, 128px); }
+  .hero__media::after {
+    background: linear-gradient(180deg,
+      rgba(6,69,74,.62) 0%, rgba(6,69,74,.54) 34%,
+      rgba(6,69,74,.70) 68%, rgba(6,69,74,.93) 100%);
+  }
+  .hero__title { font-size: clamp(2.25rem, 9vw, 3rem); }
+  .hero__lede { font-size: 1rem; line-height: 1.65; }
   .hero__credit {
-    bottom: 10px; top: auto; right: 10px; left: auto;
+    bottom: 92px; top: auto; right: 10px; left: auto;
     font-size: .52rem; letter-spacing: .1em;
     background: rgba(11, 46, 51, .42); padding: 4px 8px; border-radius: 99px;
   }
-  .hero__botanical { width: 118px; left: -20px; bottom: -8px; opacity: .55; }
+  .hero__botanical { width: 118px; left: -20px; bottom: -8px; opacity: .4; }
 }
 
 /* ---------- reservation bar ---------- */

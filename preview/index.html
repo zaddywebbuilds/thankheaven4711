@@ -19,9 +19,9 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="image" href="/assets/gallery/new/lanai/lifestyle-1.jpg" fetchpriority="high" />
+<link rel="preload" as="image" href="/assets/video/hero-poster.jpg" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/retreat.css?v=6" />
+<link rel="stylesheet" href="/assets/css/retreat.css?v=9" />
 <script>document.documentElement.className += " js";</script>
 </head>
 <body>
@@ -95,8 +95,14 @@
     </div>
 
     <div class="hero__media">
-      <img src="/assets/gallery/new/lanai/lifestyle-1.jpg"
-           alt="Cushioned loungers at the far end of the private lanai, looking out over the railing to open ocean" fetchpriority="high" />
+      <video class="hero__video" id="heroVideo"
+             poster="/assets/video/hero-poster.jpg"
+             autoplay muted loop playsinline preload="metadata"
+             aria-label="A walk along the private lanai past the rocking chairs and out to the open channel, then through the rooms of Unit 711">
+        <source src="/assets/video/hero.mp4" type="video/mp4" />
+        <img src="/assets/gallery/new/lanai/lifestyle-1.jpg"
+             alt="Cushioned loungers at the far end of the private lanai, looking out over the railing to open ocean" />
+      </video>
       <p class="hero__credit">Photography: Nicholas G Photography</p>
     </div>
   </div>
@@ -625,6 +631,6 @@
   </div>
 </div>
 
-<script src="/assets/js/retreat.js?v=2" defer></script>
+<script src="/assets/js/retreat.js?v=3" defer></script>
 </body>
 </html>
