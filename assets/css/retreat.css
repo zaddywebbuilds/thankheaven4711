@@ -83,7 +83,7 @@ a { color: inherit; }
 .shell { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 54px); }
 .shell--narrow { max-width: 980px; }
 
-.band { padding: clamp(68px, 9vw, 130px) 0; position: relative; }
+.band { padding: clamp(44px, 5vw, 74px) 0; position: relative; }
 .band--cream  { background: var(--cream); }
 .band--ivory  { background: var(--ivory); }
 .band--teal   { background: var(--teal-dark); color: var(--ivory); }
@@ -109,7 +109,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 .h-section {
   font-size: clamp(1.9rem, 3.8vw, 3rem);
   line-height: 1.15;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 .h-card { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.2; }
 
@@ -350,7 +350,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 }
 
 /* ---------- highlights strip ---------- */
-.highlights { padding: clamp(32px, 4.5vw, 54px) 0 clamp(10px, 2vw, 20px); }
+.highlights { padding: clamp(24px, 3vw, 38px) 0 clamp(6px, 1.4vw, 14px); }
 .highlights__list {
   display: grid; grid-template-columns: repeat(4, 1fr);
   list-style: none; margin: 0; padding: 0;
@@ -419,7 +419,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 /* ---------- editorial split ---------- */
 .split {
   display: grid; grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 5vw, 78px); align-items: center;
+  gap: clamp(28px, 3.6vw, 56px); align-items: center;
 }
 .split--reverse .split__media { order: 2; }
 .split__media { position: relative; }
@@ -457,7 +457,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 
 /* ---------- room explorer ---------- */
 .explorer__tabs {
-  display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: clamp(26px, 3vw, 38px);
+  display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: clamp(20px, 2.2vw, 28px);
   padding: 0; list-style: none;
 }
 .explorer__tab {
@@ -471,7 +471,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 .explorer__tab[aria-selected="true"] {
   background: var(--teal); border-color: var(--teal); color: var(--ivory);
 }
-.explorer__panel { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(26px, 4vw, 54px); align-items: center; }
+.explorer__panel { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 3vw, 42px); align-items: center; }
 .explorer__panel[hidden] { display: none; }
 .explorer__figure { margin: 0; }
 .explorer__figure img {
@@ -497,7 +497,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 @media (max-width: 880px) { .explorer__panel { grid-template-columns: 1fr; } }
 
 /* ---------- day timeline ---------- */
-.daypart { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4.4vw, 70px); align-items: center; }
+.daypart { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3.2vw, 48px); align-items: center; }
 .daypart + .daypart { margin-top: clamp(48px, 6vw, 86px); }
 .daypart:nth-child(even) .daypart__media { order: 2; }
 .daypart__media img {
@@ -568,13 +568,13 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 }
 .invite__inner {
   position: relative; z-index: 2; text-align: center; color: var(--ivory);
-  padding: clamp(84px, 11vw, 150px) 0; max-width: 680px; margin: 0 auto;
+  padding: clamp(62px, 7vw, 104px) 0; max-width: 680px; margin: 0 auto;
 }
 .invite__inner .lede { margin: 0 auto 36px; color: rgba(250,244,233,.84); }
 .invite__acts { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- footer ---------- */
-.foot2 { background: var(--teal-deeper); color: rgba(250, 244, 233, .72); padding: clamp(56px, 7vw, 86px) 0 34px; }
+.foot2 { background: var(--teal-deeper); color: rgba(250, 244, 233, .72); padding: clamp(40px, 4.6vw, 62px) 0 30px; }
 .foot2__grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.1fr; gap: clamp(26px, 3.4vw, 54px); }
 .foot2 .brand__name { color: var(--ivory); }
 .foot2 .brand__tag { color: rgba(250,244,233,.5); }
@@ -626,13 +626,13 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 
 /* ---------- owner / personal section ---------- */
 .personal {
-  padding: clamp(72px,10vw,120px) 0;
+  padding: clamp(44px, 5vw, 74px) 0;
   background: var(--ivory);
 }
 .personal__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(32px,6vw,80px);
+  gap: clamp(28px, 3.8vw, 58px);
   align-items: center;
 }
 @media (max-width: 760px) { .personal__grid { grid-template-columns: 1fr; } }
