@@ -95,7 +95,7 @@
     document.querySelectorAll('.explorer__panel').forEach(function (panel) {
       var raw = panel.getAttribute('data-shots');
       if (!raw) return;
-      var shots = raw.split(',').map(function (s) {
+      var shots = raw.split(';').map(function (s) {
         var bits = s.split('|');
         return { id: bits[0].trim(), cap: (bits[1] || '').trim() };
       });
@@ -109,9 +109,9 @@
         b.className = 'explorer__thumb';
         b.setAttribute('aria-label', 'Show: ' + shot.cap);
         if (idx === 0) b.setAttribute('aria-current', 'true');
-        b.innerHTML = '<img src="/assets/gallery/' + shot.id + '-400.webp" alt="" loading="lazy">';
+        b.innerHTML = '<img src="/assets/gallery/new/thumbs/' + shot.id + '.webp" alt="" loading="lazy">';
         b.addEventListener('click', function () {
-          main.src = '/assets/gallery/' + shot.id + '.webp';
+          main.src = '/assets/gallery/new/' + shot.id + '.jpg';
           main.alt = shot.cap;
           strip.querySelectorAll('.explorer__thumb').forEach(function (o) { o.removeAttribute('aria-current'); });
           b.setAttribute('aria-current', 'true');
