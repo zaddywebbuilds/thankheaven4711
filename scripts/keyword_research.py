@@ -50,7 +50,7 @@ def load_existing(topics_file: Path) -> tuple[list, set]:
     """Return (all_topics_list, set_of_existing_slugs)."""
     if not topics_file.exists():
         return [], set()
-    with open(topics_file, "r", encoding="utf-8") as f:
+    with open(topics_file, "r", encoding="utf-8-sig") as f:
         topics = json.load(f)
     slugs = {t["slug"] for t in topics}
     return topics, slugs

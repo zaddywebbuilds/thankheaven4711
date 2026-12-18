@@ -131,7 +131,7 @@ CSS classes to use (already defined in blog.css):
 
 
 def load_topics():
-    with open(TOPICS_FILE, "r", encoding="utf-8") as f:
+    with open(TOPICS_FILE, "r", encoding="utf-8-sig") as f:
         return json.load(f)
 
 
