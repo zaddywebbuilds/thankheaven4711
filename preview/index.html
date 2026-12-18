@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="image" href="/assets/video/hero-poster.jpg" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/retreat.css?v=9" />
+<link rel="stylesheet" href="/assets/css/retreat.css?v=10" />
 <script>document.documentElement.className += " js";</script>
 </head>
 <body>
@@ -103,6 +103,19 @@
         <img src="/assets/gallery/new/lanai/lifestyle-1.jpg"
              alt="Cushioned loungers at the far end of the private lanai, looking out over the railing to open ocean" />
       </video>
+      <script>
+      (function () {
+        var v = document.getElementById('heroVideo');
+        if (!v) return;
+        var c = navigator.connection || {};
+        if (c.saveData) return;                         // respect Data Saver
+        var px = window.innerWidth * (window.devicePixelRatio || 1);
+        if (px <= 1920) return;                         // 1080p is already sharp here
+        var s = v.querySelector('source');
+        s.src = '/assets/video/hero-2560.mp4';
+        v.load();
+      })();
+      </script>
       <p class="hero__credit">Photography: Nicholas G Photography</p>
     </div>
   </div>
@@ -631,6 +644,6 @@
   </div>
 </div>
 
-<script src="/assets/js/retreat.js?v=3" defer></script>
+<script src="/assets/js/retreat.js?v=4" defer></script>
 </body>
 </html>
