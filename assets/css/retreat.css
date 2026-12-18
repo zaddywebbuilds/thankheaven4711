@@ -258,7 +258,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 .hero__grid {
   position: relative; z-index: 2;
   display: grid; grid-template-columns: 1fr;
-  min-height: clamp(560px, 78vh, 780px);
+  min-height: clamp(560px, 78vh, 900px);
 }
 .hero__copy {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="image" href="/assets/video/hero-poster.jpg" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/retreat.css?v=14" />
+<link rel="stylesheet" href="/assets/css/retreat.css?v=15" />
 <script>document.documentElement.className += " js";</script>
 </head>
 <body>
@@ -110,7 +110,7 @@
         var c = navigator.connection || {};
         if (c.saveData) return;                         // respect Data Saver
         var px = window.innerWidth * (window.devicePixelRatio || 1);
-        if (px <= 1920) return;                         // 1080p is already sharp here
+        if (px <= 1500) return;                         // 1080p still has margin below this
         var s = v.querySelector('source');
         s.src = '/assets/video/hero-2560.mp4';
         v.load();
