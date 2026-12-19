@@ -36,7 +36,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -46,7 +46,7 @@ html { scroll-behavior: smooth; }
 }
 
 body {
-  margin: 0;
+  margin: 0; position: relative;
   background: var(--ivory);
   color: var(--ink);
   font-family: var(--sans);
@@ -157,10 +157,25 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
   display: inline-flex; align-items: center; gap: 9px;
   font-size: .76rem; font-weight: 700; letter-spacing: .14em;
   text-transform: uppercase; color: var(--teal); text-decoration: none;
-  border-bottom: 1.5px solid rgba(7, 86, 92, .28); padding-bottom: 4px;
-  transition: border-color .3s var(--ease), gap .3s var(--ease);
+  border: 1.5px solid rgba(7, 86, 92, .30); border-radius: 999px;
+  padding: 11px 22px;
+  transition: border-color .3s var(--ease), background .3s var(--ease), gap .3s var(--ease);
 }
-.link-more:hover { border-color: var(--teal); gap: 14px; }
+.link-more:hover { border-color: var(--teal); background: rgba(7, 86, 92, .06); gap: 14px; }
+
+/* ---------- page-top botanicals (reference: fronds bleed past the top bar) ---------- */
+.topdeco {
+  position: absolute; top: 0; left: 0; right: 0; height: 0;
+  z-index: 120; pointer-events: none; user-select: none;
+}
+.topdeco img { position: absolute; top: -30px; width: clamp(126px, 14vw, 236px); }
+.topdeco__a { left: -64px; transform: rotate(-9deg); opacity: .38; }
+.topdeco__b { right: -68px; transform: scaleX(-1) rotate(-7deg); opacity: .35; }
+@media (max-width: 900px) {
+  .topdeco img { width: 104px; top: -22px; }
+  .topdeco__a { left: -38px; opacity: .3; }
+  .topdeco__b { right: -40px; opacity: .28; }
+}
 
 /* ---------- header ---------- */
 .masthead {
@@ -235,10 +250,12 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
     position: fixed; inset: var(--nav-h) 0 auto 0;
     background: var(--ivory); border-bottom: 1px solid var(--line);
     padding: 10px clamp(18px, 5vw, 40px) 30px;
-    transform: translateY(-120%); transition: transform .4s var(--ease);
+    transform: translateY(calc(-100% - var(--nav-h) - 12px));
+    visibility: hidden;
+    transition: transform .4s var(--ease), visibility 0s linear .4s;
     box-shadow: var(--shadow); max-height: calc(100vh - var(--nav-h)); overflow-y: auto;
   }
-  .mainnav.is-open { transform: translateY(0); }
+  .mainnav.is-open { transform: translateY(0); visibility: visible; transition: transform .4s var(--ease), visibility 0s; }
   .mainnav__list { flex-direction: column; align-items: stretch; gap: 0; }
   .mainnav__link { padding: 17px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
   .mainnav__link::after { display: none; }
@@ -292,8 +309,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 .hero__media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(96deg, rgba(6,69,74,.80) 0%, rgba(6,69,74,.58) 24%, rgba(6,69,74,.22) 50%, rgba(6,69,74,.04) 100%),
-    linear-gradient(180deg, rgba(6,69,74,.26) 0%, rgba(6,69,74,0) 28%, rgba(6,69,74,.38) 100%);
+    linear-gradient(96deg, rgba(6,69,74,.62) 0%, rgba(6,69,74,.40) 26%, rgba(6,69,74,.13) 52%, rgba(6,69,74,0) 100%),
+    linear-gradient(180deg, rgba(6,69,74,.20) 0%, rgba(6,69,74,0) 30%, rgba(6,69,74,.30) 100%);
 }
 .hero__credit {
   position: absolute; right: 16px; bottom: 104px; z-index: 3;
@@ -315,7 +332,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
   transform: rotate(15deg); opacity: .5;
 }
 .hero__deco--bl {
-  bottom: 16px; left: 20px; width: clamp(74px, 8vw, 128px);
+  bottom: clamp(6px, 1.4vh, 24px); left: clamp(-18px, .4vw, 8px);
+  width: clamp(100px, 12vw, 190px);
   opacity: .95; z-index: 4;
   filter: drop-shadow(0 6px 16px rgba(4,38,41,.35));
 }
@@ -342,7 +360,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 }
 
 /* ---------- reservation bar ---------- */
-.reserve { position: relative; z-index: 20; margin-top: clamp(-74px, -6vw, -56px); }
+.reserve { position: relative; z-index: 20; max-width: 1096px;
+  margin-top: clamp(-74px, -6vw, -56px); }
 .reserve__card {
   background: var(--ivory); border-radius: var(--r-lg);
   box-shadow: var(--shadow-lg); padding: 10px;
@@ -399,6 +418,11 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
   border-right: 1px solid var(--line);
 }
 .highlights__item:last-child { border-right: none; }
+.highlights__item:first-child::before,
+.highlights__item:last-child::after {
+  content: ""; height: 1px; background: var(--line);
+  flex: 1 1 auto; max-width: 74px; min-width: 12px;
+}
 .highlights__item svg { width: 26px; height: 26px; color: var(--teal); flex: none; }
 .highlights__item span { font-size: .88rem; font-weight: 500; color: var(--ink); line-height: 1.35; }
 @media (max-width: 860px) {
