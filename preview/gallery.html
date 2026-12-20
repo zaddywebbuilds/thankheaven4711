@@ -518,6 +518,19 @@ a{color:inherit}
     });
   });
 
+  function fromHash(){
+    var c=(location.hash||'').replace('#','');
+    if(!c) return;
+    var b=document.querySelector('.gf[data-cat="'+c+'"]');
+    if(!b) return;
+    var top=window.scrollTo; window.scrollTo=function(){};   // no jump on first paint
+    b.click();
+    window.scrollTo=top;
+    b.scrollIntoView({block:'center'});
+  }
+  fromHash();
+  window.addEventListener('hashchange',fromHash);
+
   var lb=document.getElementById('lb'), li=document.getElementById('lbi'),
       lc=document.getElementById('lbc'), at=0, opener=null;
   function vis(){return figs.filter(function(f){return !f.hasAttribute('hidden');});}
