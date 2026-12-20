@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="image" href="/assets/video/hero-poster.jpg" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/retreat.css?v=21" />
+<link rel="stylesheet" href="/assets/css/retreat.css?v=22" />
 <script>document.documentElement.className += " js";</script>
 </head>
 <body>
@@ -148,7 +148,7 @@
       </svg>
       <span class="reserve__body">
         <label class="reserve__label" for="checkin">Check-in</label>
-        <input class="reserve__input" type="date" id="checkin" name="checkin" />
+        <input class="reserve__input" type="date" id="checkin" />
       </span>
     </div>
 
@@ -158,7 +158,7 @@
       </svg>
       <span class="reserve__body">
         <label class="reserve__label" for="checkout">Check-out</label>
-        <input class="reserve__input" type="date" id="checkout" name="checkout" />
+        <input class="reserve__input" type="date" id="checkout" />
       </span>
     </div>
 
@@ -167,12 +167,24 @@
         <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
       </svg>
       <span class="reserve__body">
-        <label class="reserve__label" for="guests">Guests</label>
-        <select class="reserve__input" id="guests" name="guests">
-          <option value="1">1 guest</option>
-          <option value="2" selected>2 guests</option>
-          <option value="3">3 guests</option>
-          <option value="4">4 guests</option>
+        <label class="reserve__label" for="adults">Adults</label>
+        <select class="reserve__input" id="adults">
+          <option value="1">1 adult</option>
+          <option value="2" selected>2 adults</option>
+        </select>
+      </span>
+    </div>
+
+    <div class="reserve__field">
+      <svg class="reserve__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="9" r="3.2"/><path d="M6 21c0-3.6 2.7-5.8 6-5.8s6 2.2 6 5.8"/>
+      </svg>
+      <span class="reserve__body">
+        <label class="reserve__label" for="children">Children</label>
+        <select class="reserve__input" id="children">
+          <option value="0" selected>No children</option>
+          <option value="1">1 child</option>
+          <option value="2">2 children</option>
         </select>
       </span>
     </div>
@@ -180,11 +192,13 @@
     <div class="reserve__submit">
       <button class="btn btn--primary" type="submit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        Search availability
+        Check availability
       </button>
     </div>
   </form>
-  <p class="reserve__note">Dates and availability are confirmed on our booking page. Five-night minimum, sleeps four.</p>
+  <p class="reserve__note" id="reserveNote">Five-night minimum, sleeps four: two adults and up to two children.
+    Our booking page opens with its own calendar, so pick your dates again there,
+    or <a href="#contact">send them to the owner</a> instead.</p>
 </div>
 
 <!-- ============ HIGHLIGHTS ============ -->
@@ -222,7 +236,7 @@
         <div class="panel__body">
           <h2 class="h-card">Oceanfront Views</h2>
           <p>Take in sweeping ocean vistas, watch sailboats glide across the channel, and experience Maui's natural beauty from your own private retreat.</p>
-          <a class="link-more" href="#a-day">Learn more
+          <a class="link-more" href="#the-ocean">Learn more
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="12" height="12" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -526,8 +540,100 @@
   </div>
 </section>
 
+<!-- ============ LOCATION ============ -->
+<section class="band band--ivory" id="location">
+  <img class="botanic botanic--guide" src="/assets/img/frond-b.svg" alt="" aria-hidden="true" />
+  <div class="shell locate">
+    <div class="locate__copy reveal">
+      <span class="eyebrow">Where you will be</span>
+      <h2 class="h-section">On the water at <em>Maui Sands Seaside</em>.</h2>
+      <svg class="wave" viewBox="0 0 92 11" aria-hidden="true"><path d="M0 5.5c7.7-6 15.3-6 23 0s15.3 6 23 0 15.3-6 23 0 15.3 6 23 0"/></svg>
+      <p>Unit 711 sits on Lower Honoapiilani Road on the west coast of Maui, between Lahaina and Kapalua. The lawn runs to the reef, so the snorkelling starts where the grass ends.</p>
+      <address class="locate__addr">
+        Maui Sands Seaside, Unit 711<br />
+        3559 Lower Honoapiilani Rd<br />
+        Lahaina, HI 96761
+      </address>
+      <div class="locate__acts">
+        <a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=3559+Lower+Honoapiilani+Rd%2C+Lahaina%2C+HI+96761" target="_blank" rel="noopener">Get directions
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <ul class="locate__links">
+        <li><a href="/blog/maui-airport-tips-ogg.html">Arriving at Kahului Airport (OGG)</a></li>
+        <li><a href="/blog/lahaina-napili-honokowai-restaurants-guide.html">Where to eat nearby</a></li>
+        <li><a href="/blog/kihei-vs-lahaina-where-to-stay.html">Kihei or the West Side?</a></li>
+      </ul>
+    </div>
+    <div class="locate__map reveal">
+      <iframe title="Map showing Maui Sands Seaside on Lower Honoapiilani Road"
+              src="https://www.google.com/maps?q=3559%20Lower%20Honoapiilani%20Rd,%20Lahaina,%20HI%2096761&amp;z=14&amp;output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENQUIRY ============ -->
+<section class="band band--cream" id="contact">
+  <img class="botanic botanic--faq" src="/assets/img/hibiscus.svg" alt="" aria-hidden="true" />
+  <div class="shell enquire">
+    <div class="enquire__copy reveal">
+      <span class="eyebrow">Ask before you book</span>
+      <h2 class="h-section">Questions? Write to <em>the owner</em>.</h2>
+      <svg class="wave" viewBox="0 0 92 11" aria-hidden="true"><path d="M0 5.5c7.7-6 15.3-6 23 0s15.3 6 23 0 15.3-6 23 0 15.3 6 23 0"/></svg>
+      <p>This condo is looked after by its owner, not a front desk. Send your dates and anything you want to know, and you will get a reply from a person.</p>
+      <p class="enquire__direct">Or email <a href="mailto:thankheaven4711Maui@gmail.com">thankheaven4711Maui@gmail.com</a> directly.</p>
+    </div>
+
+    <form class="enquire__form reveal" id="enquireForm" novalidate>
+      <div class="field field--half">
+        <label for="q-name">Your name</label>
+        <input type="text" id="q-name" name="name" autocomplete="name" required />
+      </div>
+      <div class="field field--half">
+        <label for="q-email">Email</label>
+        <input type="email" id="q-email" name="email" autocomplete="email" required />
+      </div>
+      <div class="field field--half">
+        <label for="q-in">Check-in</label>
+        <input type="date" id="q-in" name="checkin" />
+      </div>
+      <div class="field field--half">
+        <label for="q-out">Check-out</label>
+        <input type="date" id="q-out" name="checkout" />
+      </div>
+      <div class="field field--half">
+        <label for="q-adults">Adults</label>
+        <select id="q-adults" name="adults">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+        </select>
+      </div>
+      <div class="field field--half">
+        <label for="q-children">Children</label>
+        <select id="q-children" name="children">
+          <option value="0" selected>0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="q-msg">Your message</label>
+        <textarea id="q-msg" name="message" rows="4" placeholder="Anything you would like to know about the condo, the reef or the area."></textarea>
+      </div>
+      <div class="field field--actions">
+        <button class="btn btn--primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          Send your enquiry
+        </button>
+        <p class="field__note" id="enquireNote" role="status">This opens your own email app with the message ready to send, so nothing is stored on this site.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
 <!-- ============ INVITATION ============ -->
-<section class="invite" id="contact">
+<section class="invite" id="stay">
   <div class="invite__bg">
     <img src="/assets/gallery/new/exterior/dusk-ext-2.jpg" loading="lazy" alt="A palm leaning against the setting sun over the ocean" />
   </div>
@@ -605,6 +711,6 @@
   </div>
 </div>
 
-<script src="/assets/js/retreat.js?v=6" defer></script>
+<script src="/assets/js/retreat.js?v=7" defer></script>
 </body>
 </html>

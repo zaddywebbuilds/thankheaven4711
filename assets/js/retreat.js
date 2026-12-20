@@ -40,27 +40,114 @@
   }
 
   /* ---------- reservation bar ----------
-     Keeps the two dates sensible. Submitting hands the dates and guest
-     count to the real booking page; availability is never shown here. */
+     Keeps the two dates sensible and enforces the five-night minimum.
+     My Perfect Stays ignores query parameters, so we never pretend the
+     dates travel: they are copied into the owner enquiry form instead,
+     and the booking page opens on its own calendar. Availability and
+     pricing are never shown or guessed here. */
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var MIN_NIGHTS = 5;
+
+  var nightsBetween = function (a, b) {
+    return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+  };
+
   var form = document.getElementById('reserveForm');
   if (form) {
     var ci = form.querySelector('#checkin');
     var co = form.querySelector('#checkout');
-    var pad = function (n) { return String(n).padStart(2, '0'); };
-    var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
-    var today = new Date();
-    ci.min = iso(today);
+    var note = document.getElementById('reserveNote');
+    var noteHTML = note ? note.innerHTML : '';
+    ci.min = iso(new Date());
 
     var syncOut = function () {
       if (!ci.value) return;
-      // five-night minimum, so check-out cannot be sooner than that
       var min = new Date(ci.value + 'T12:00:00');
-      min.setDate(min.getDate() + 5);
+      min.setDate(min.getDate() + MIN_NIGHTS);
       co.min = iso(min);
       if (co.value && co.value < co.min) co.value = co.min;
     };
     ci.addEventListener('change', syncOut);
     syncOut();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (ci.value && co.value && nightsBetween(ci.value, co.value) < MIN_NIGHTS) {
+        if (note) {
+          note.innerHTML = 'That is ' + nightsBetween(ci.value, co.value) +
+            ' nights. The minimum stay is five, so please move the check-out date.';
+          note.classList.add('reserve__note--warn');
+        }
+        co.focus();
+        return;
+      }
+      if (note) { note.innerHTML = noteHTML; note.classList.remove('reserve__note--warn'); }
+
+      // carry what was chosen into the enquiry form, so it is not lost
+      var map = { 'q-in': ci.value, 'q-out': co.value };
+      var a = form.querySelector('#adults'), k = form.querySelector('#children');
+      if (a) map['q-adults'] = a.value;
+      if (k) map['q-children'] = k.value;
+      Object.keys(map).forEach(function (id) {
+        var t = document.getElementById(id);
+        if (t && map[id]) t.value = map[id];
+      });
+
+      window.open(form.getAttribute('action'), '_blank', 'noopener');
+    });
+  }
+
+  /* ---------- owner enquiry ----------
+     No backend on a static host, so the message is handed to the guest's
+     own mail app. Nothing is stored, sent or confirmed by this site. */
+  var enq = document.getElementById('enquireForm');
+  if (enq) {
+    var eNote = document.getElementById('enquireNote');
+    var eIn = document.getElementById('q-in');
+    var eOut = document.getElementById('q-out');
+    eIn.min = iso(new Date());
+
+    eIn.addEventListener('change', function () {
+      if (!eIn.value) return;
+      var m = new Date(eIn.value + 'T12:00:00');
+      m.setDate(m.getDate() + MIN_NIGHTS);
+      eOut.min = iso(m);
+      if (eOut.value && eOut.value < eOut.min) eOut.value = eOut.min;
+    });
+
+    enq.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = function (id) { return (document.getElementById(id).value || '').trim(); };
+      var plural = function (n, one, many) { return n + ' ' + (n === '1' ? one : (many || one + 's')); };
+      var fail = function (msg, id) {
+        eNote.textContent = msg;
+        eNote.classList.add('field__note--warn');
+        document.getElementById(id).focus();
+      };
+      if (!val('q-name')) return fail('Please add your name so the owner knows who is writing.', 'q-name');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('q-email'))) return fail('Please check the email address.', 'q-email');
+      if (val('q-in') && val('q-out') && nightsBetween(val('q-in'), val('q-out')) < MIN_NIGHTS) {
+        return fail('The minimum stay is five nights, so please move the check-out date.', 'q-out');
+      }
+      eNote.classList.remove('field__note--warn');
+
+      var lines = [
+        'Name: ' + val('q-name'),
+        'Email: ' + val('q-email'),
+        'Check-in: ' + (val('q-in') || 'not decided'),
+        'Check-out: ' + (val('q-out') || 'not decided'),
+        'Guests: ' + plural(val('q-adults'), 'adult') + ', ' + plural(val('q-children'), 'child', 'children'),
+        '',
+        val('q-msg') || '(no message)'
+      ];
+      var subject = 'Enquiry about Unit 711' + (val('q-in') ? ' for ' + val('q-in') : '');
+      var href = 'mailto:thankheaven4711Maui@gmail.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      window.location.assign(href);
+      eNote.textContent = 'Your email app should now be open with the message ready. ' +
+        'If nothing happened, write to thankheaven4711Maui@gmail.com.';
+    });
   }
 
   /* ---------- room explorer ---------- */
