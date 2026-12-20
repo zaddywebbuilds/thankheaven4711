@@ -76,6 +76,18 @@
         var p = panelFor(t);
         if (p) p.hidden = !on;
       });
+      // a lazy image that was inside a display:none panel never starts
+      // loading on its own, so nudge the newly shown panel's images
+      var shown = panelFor(tab);
+      if (shown) {
+        shown.querySelectorAll('img[loading="lazy"]').forEach(function (im) {
+          if (!im.complete || im.naturalWidth === 0) {
+            im.loading = 'eager';
+            var src = im.getAttribute('src');
+            if (src) im.setAttribute('src', src);
+          }
+        });
+      }
       if (focus) tab.focus();
     };
 
@@ -220,7 +232,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px 18% 0px', threshold: 0 });
     reveals.forEach(function (el) { io.observe(el); });
   }
 })();

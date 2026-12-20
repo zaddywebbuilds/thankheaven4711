@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="image" href="/assets/video/hero-poster.jpg" fetchpriority="high" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/retreat.css?v=17" />
+<link rel="stylesheet" href="/assets/css/retreat.css?v=18" />
 <script>document.documentElement.className += " js";</script>
 </head>
 <body>
@@ -109,8 +109,8 @@
       <video class="hero__video" id="heroVideo"
              poster="/assets/video/hero-poster.jpg"
              autoplay muted loop playsinline preload="metadata"
-             aria-label="A walk along the private lanai past the rocking chairs and out to the open channel, then through the rooms of Unit 711">
-        <source src="/assets/video/hero.mp4" type="video/mp4" />
+             aria-label="The private lanai at Unit 711, the rocking chairs, the open channel and sailboats on the water">
+        <source src="/assets/video/hero-ocean.mp4" type="video/mp4" />
         <img src="/assets/gallery/new/lanai/lifestyle-1.jpg"
              alt="Cushioned loungers at the far end of the private lanai, looking out over the railing to open ocean" />
       </video>
@@ -123,7 +123,7 @@
         var px = window.innerWidth * (window.devicePixelRatio || 1);
         if (px <= 1500) return;                         // 1080p still has margin below this
         var s = v.querySelector('source');
-        s.src = '/assets/video/hero-2560.mp4';
+        s.src = '/assets/video/hero-ocean-2560.mp4';
         v.load();
       })();
       </script>
@@ -190,19 +190,19 @@
   <ul class="highlights__list">
     <li class="highlights__item">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 21c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0 6-2.6 9 0M2 27c3.5-3.5 7-3.5 10.5 0s7 3.5 10.5 0 6-2.6 9 0M8 15V7l8-4 8 4v8"/></svg>
-      <span>Oceanfront at the reef's edge</span>
+      <span>Oceanfront Location</span>
     </li>
     <li class="highlights__item">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h26M5 12v16M27 12v16M11 12v16M19 12v16M3 20h26M16 3v9"/></svg>
-      <span>35-foot private lanai</span>
+      <span>35-Foot Private Lanai</span>
     </li>
     <li class="highlights__item">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5h22v22H5zM5 14h22M11 5v9M9 20h7"/></svg>
-      <span>Full kitchen and breakfast bar</span>
+      <span>Fully Equipped Condo</span>
     </li>
     <li class="highlights__item">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="7"/><circle cx="16" cy="16" r="3.4"/><path d="M4 16c0-6 5.4-11 12-11s12 5 12 11"/></svg>
-      <span>Snorkelling straight off the reef</span>
+      <span>West Maui Setting</span>
     </li>
   </ul>
 </section>
@@ -259,66 +259,51 @@
 </section>
 
 <!-- ============ WELCOME ============ -->
-<section class="band band--cream">
-  <div class="shell split">
-    <div class="split__copy reveal">
-      <span class="eyebrow">Welcome to your Maui retreat</span>
-      <h2 class="h-section">A little closer to <em>heaven</em>.</h2>
-      <div class="prose lede">
-        <p>Some places are more than somewhere to stay. They're somewhere to slow down, reconnect, and remember how good it feels to simply be.</p>
-        <p>At O thank Heaven 4 711, the ocean is part of your everyday experience. From slow mornings on the lanai to evenings watching the sun disappear across the water, every moment invites you to settle into the rhythm of Maui.</p>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="stack2">
-        <figure class="split__media" style="margin:0">
-          <img src="/assets/gallery/new/grounds/exterior-3.jpg" loading="lazy"
-               alt="The lanai running the full length of the unit, railing to the right and open water beyond" />
-        </figure>
-        <figure class="split__media" style="margin:0">
-          <img src="/assets/gallery/new/view/rainbow-3.jpg" loading="lazy"
-               alt="The whole channel seen at once from the lanai, with the island on the horizon" />
-        </figure>
-      </div>
+<section class="band band--cream" id="welcome">
+  <img class="botanic botanic--wel-a" src="/assets/img/frond-a.svg" alt="" aria-hidden="true" />
+  <img class="botanic botanic--wel-b" src="/assets/img/frond-b.svg" alt="" aria-hidden="true" />
+  <img class="botanic botanic--wel-c" src="/assets/img/hibiscus.svg" alt="" aria-hidden="true" />
+  <div class="shell">
+    <div class="welcome reveal">
+      <h2 class="h-section">A little closer to <em>heaven</em></h2>
+      <svg class="wave" viewBox="0 0 92 11" aria-hidden="true"><path d="M0 5.5c7.7-6 15.3-6 23 0s15.3 6 23 0 15.3-6 23 0 15.3 6 23 0"/></svg>
+      <p>Welcome to O thank Heaven 4 711, a boutique oceanfront retreat in West Maui where ocean views,
+         island breezes, and the spirit of aloha come together. Thoughtfully appointed and ideally located,
+         it is the perfect place to relax, recharge, and experience Maui at your own pace.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ THE LANAI ============ -->
-<section class="band band--teal" id="the-lanai">
-  <div class="shell">
-    <div class="reveal" style="max-width:640px;margin-bottom:clamp(30px,4vw,48px)">
-      <span class="eyebrow">Thirty-five feet of it</span>
-      <h2 class="h-section">Your own front-row seat to the <em>Pacific</em>.</h2>
-      <p class="lede">The lanai runs the full length of the unit, facing west across the channel. Coffee at one end in the morning, the whole sunset from the other.</p>
-    </div>
-
-    <div class="rail" tabindex="0" aria-label="Photographs of the lanai, scrollable">
-      <figure class="rail__item"><img src="/assets/gallery/new/lanai/lifestyle-2.jpg" loading="lazy" alt="Directors chairs at the far end of the lanai facing open water"><figcaption>Set up to watch the water</figcaption></figure>
-      <figure class="rail__item"><img src="/assets/gallery/new/lanai-new-1.jpg" loading="lazy" alt="The full length of the lanai with planters along the rail"><figcaption>Planters the length of the rail</figcaption></figure>
-      <figure class="rail__item"><img src="/assets/gallery/new/lanai-new-2.jpg" loading="lazy" alt="Glass table and rattan chairs on the lanai beneath the palms"><figcaption>Glass table under the palms</figcaption></figure>
-      <figure class="rail__item"><img src="/assets/gallery/new/lanai-new-3.jpg" loading="lazy" alt="Looking out through the palms from the lanai to open ocean"><figcaption>Out through the palms</figcaption></figure>
-      <figure class="rail__item"><img src="/assets/gallery/new/grounds/exterior-2.jpg" loading="lazy" alt="A breakfast table set at the lanai rail above the beach"><figcaption>Breakfast at the rail</figcaption></figure>
-      <figure class="rail__item"><img src="/assets/gallery/new/lanai/lanai-railing.jpg" loading="lazy" alt="Binoculars resting on the lanai rail"><figcaption>Binoculars kept on the rail</figcaption></figure>
-      <figure class="rail__item"><img src="/assets/gallery/new/lanai/detail-1.jpg" loading="lazy" alt="Morning shadows falling across the lanai deck"><figcaption>Morning across the deck</figcaption></figure>
-    </div>
-
-    <a class="btn btn--ghost" href="#gallery">Experience the lanai
+<!-- ============ PRIVATE LANAI ============ -->
+<section class="feature" id="the-lanai">
+  <figure class="feature__media">
+    <img src="/assets/gallery/new/lanai-new-2.jpg" loading="lazy"
+         alt="Glass table and rattan chairs on the private lanai, palms and open ocean beyond the rail" />
+  </figure>
+  <div class="feature__copy reveal">
+    <span class="eyebrow">Your private lanai</span>
+    <h2 class="h-section">Maui at Arm&rsquo;s <em>Reach</em></h2>
+    <p class="lede">Step onto your expansive 35-foot private lanai and take in uninterrupted ocean views,
+       gentle trade winds, and the sound of the waves. A front-row seat to Maui&rsquo;s natural beauty.</p>
+    <a class="btn btn--primary" href="/preview/gallery.html">Experience the lanai
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </div>
+  <img class="botanic botanic--lanai" src="/assets/img/frond-b.svg" alt="" aria-hidden="true" />
 </section>
 
-<!-- ============ ROOM EXPLORER ============ -->
+<!-- ============ EXPLORE THE CONDO ============ -->
 <section class="band band--ivory" id="the-condo">
-  <div class="shell">
-    <div class="reveal" style="max-width:620px;margin-bottom:clamp(26px,3vw,40px)">
-      <span class="eyebrow">Room by room</span>
-      <h2 class="h-section">Make yourself at <em>home</em>.</h2>
-      <p class="lede">One bedroom, one bathroom, a full kitchen and a living room that opens straight onto the lanai. Around 700 square feet, sleeping four.</p>
+  <img class="botanic botanic--condo-l" src="/assets/img/frond-a.svg" alt="" aria-hidden="true" />
+  <img class="botanic botanic--condo-r" src="/assets/img/hibiscus.svg" alt="" aria-hidden="true" />
+  <div class="shell explore3">
+    <div class="explore3__intro reveal">
+      <h2 class="h-section">Explore the <em>Condo</em></h2>
+      <svg class="wave" viewBox="0 0 92 11" aria-hidden="true"><path d="M0 5.5c7.7-6 15.3-6 23 0s15.3 6 23 0 15.3-6 23 0 15.3 6 23 0"/></svg>
+      <p>Make yourself at home in a comfortable, well-appointed space designed for a relaxing Maui stay.</p>
     </div>
-
-    <ul class="explorer__tabs" role="tablist" aria-label="Rooms">
+    <div class="explore3__main">
+<ul class="explorer__tabs" role="tablist" aria-label="Rooms">
       <li role="none"><button class="explorer__tab" role="tab" id="tab-living"   aria-controls="p-living"   aria-selected="true">Living Room</button></li>
       <li role="none"><button class="explorer__tab" role="tab" id="tab-kitchen"  aria-controls="p-kitchen"  aria-selected="false" tabindex="-1">Kitchen</button></li>
       <li role="none"><button class="explorer__tab" role="tab" id="tab-bedroom"  aria-controls="p-bedroom"  aria-selected="false" tabindex="-1">Bedroom</button></li>
@@ -414,95 +399,91 @@
         </ul>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ A DAY HERE ============ -->
-<section class="band band--cream" id="a-day">
-  <div class="shell">
-    <div class="reveal" style="max-width:620px;margin-bottom:clamp(36px,5vw,64px)">
-      <span class="eyebrow">A day at 711</span>
-      <h2 class="h-section">The day sets its own <em>pace</em>.</h2>
+<!-- ============ OCEAN ============ -->
+<section class="feature" id="the-ocean">
+  <figure class="feature__media">
+    <img src="/assets/gallery/new/view/sailboat-2.jpg" loading="lazy"
+         alt="Two catamarans under sail on the channel, seen from the lanai" />
+  </figure>
+  <div class="feature__copy reveal">
+    <h2 class="h-section">Let the ocean set the <em>pace</em></h2>
+    <p class="lede">Watch the sailboats drift by, feel the ocean breeze, and settle into the calm,
+       natural beauty of West Maui. Here, the ocean is always part of the experience.</p>
+    <a class="btn btn--primary" href="/preview/gallery.html">Ocean experiences
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <img class="botanic botanic--ocean" src="/assets/img/hibiscus.svg" alt="" aria-hidden="true" />
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="band band--cream" id="gallery">
+  <div class="shell gstrip">
+    <div class="gstrip__copy reveal">
+      <h2 class="h-section">Gallery</h2>
+      <svg class="wave" viewBox="0 0 92 11" aria-hidden="true"><path d="M0 5.5c7.7-6 15.3-6 23 0s15.3 6 23 0 15.3-6 23 0 15.3 6 23 0"/></svg>
+      <p>A closer look at O thank Heaven 4 711.</p>
     </div>
-
-    <article class="daypart reveal">
-      <figure class="daypart__media" style="margin:0">
-        <img src="/assets/gallery/new/entry/entry-12.jpg" loading="lazy" alt="The glass table on the lanai laid out in the morning" />
-      </figure>
-      <div>
-        <span class="daypart__time">Morning</span>
-        <h3 class="h-card">Wake up to the water.</h3>
-        <p class="lede" style="font-size:1rem">The channel is usually flattest early. Coffee on the lanai, the islands sharpening up across the water, and nobody on the lawn yet.</p>
-      </div>
-    </article>
-
-    <article class="daypart reveal">
-      <figure class="daypart__media" style="margin:0">
-        <img src="/assets/gallery/new/view/surf-2.jpg" loading="lazy" alt="A wave standing up over the reef shelf below the property" />
-      </figure>
-      <div>
-        <span class="daypart__time">Afternoon</span>
-        <h3 class="h-card">Let the ocean set the pace.</h3>
-        <p class="lede" style="font-size:1rem">The reef is right there, so snorkelling takes no planning and no driving. Walk down, get in, come back up when you feel like it.</p>
-      </div>
-    </article>
-
-    <article class="daypart reveal">
-      <figure class="daypart__media" style="margin:0">
-        <img src="/assets/gallery/new/view/rainbow-2.jpg" loading="lazy" alt="Rainbow colour coming down into the water off the lanai" />
-      </figure>
-      <div>
-        <span class="daypart__time">Evening</span>
-        <h3 class="h-card">Watch the sky change.</h3>
-        <p class="lede" style="font-size:1rem">West-facing, so the sunset arrives to you. No driving to a viewpoint and no competing for a spot at the rail.</p>
-      </div>
-    </article>
-
-    <article class="daypart reveal">
-      <figure class="daypart__media" style="margin:0">
-        <img src="/assets/gallery/new/exterior/night-6.jpg" loading="lazy" alt="The building lit under a full moon with the channel beyond" />
-      </figure>
-      <div>
-        <span class="daypart__time">Night</span>
-        <h3 class="h-card">End the day somewhere peaceful.</h3>
-        <p class="lede" style="font-size:1rem">On a clear night the moon lays a path straight across the water, and the only sound is the reef.</p>
-      </div>
-    </article>
+    <div class="gstrip__shots reveal">
+      <a href="/preview/gallery.html"><img src="/assets/gallery/new/thumbs/lanai/lifestyle-2.webp" loading="lazy"
+         alt="Rocking chairs along the lanai, looking out over the rail to the water" /></a>
+      <a href="/preview/gallery.html"><img src="/assets/gallery/new/thumbs/view/sailboat-1.webp" loading="lazy"
+         alt="Two sails out on the channel on a clear day" /></a>
+      <a href="/preview/gallery.html"><img src="/assets/gallery/new/thumbs/living/hdr-2.webp" loading="lazy"
+         alt="Cream sofa and rattan chairs in the living room, facing the water" /></a>
+    </div>
   </div>
 </section>
 
-<!-- ============ NATURE ============ -->
-<section class="band band--ivory" id="gallery">
-  <div class="shell">
-    <div class="reveal" style="max-width:640px;margin-bottom:clamp(28px,3.4vw,44px)">
-      <span class="eyebrow">Just outside</span>
-      <h2 class="h-section">Nature is your nearest <em>neighbour</em>.</h2>
-      <p class="lede">Honu rest on the sand below the building, whales cross the channel between December and April, and rainbows turn up over the water more often than you would expect. None of it is guaranteed, and all of it is worth watching for.</p>
+<!-- ============ MAUI GUIDE ============ -->
+<section class="band band--ivory" id="maui-guide">
+  <img class="botanic botanic--guide" src="/assets/img/frond-a.svg" alt="" aria-hidden="true" />
+  <div class="shell mguide">
+    <div class="mguide__copy reveal">
+      <h2 class="h-section">Maui <em>Guide</em></h2>
+      <svg class="wave" viewBox="0 0 92 11" aria-hidden="true"><path d="M0 5.5c7.7-6 15.3-6 23 0s15.3 6 23 0 15.3-6 23 0 15.3 6 23 0"/></svg>
+      <p>Discover the best of Maui, from nearby beaches to local dining and island adventures.</p>
     </div>
-
-    <div class="nature reveal">
-      <figure><img src="/assets/gallery/honu-039.webp" width="1600" height="1200" loading="lazy" alt="A Hawaiian green sea turtle hauled out on the sand"><figcaption>A honu hauled out on the sand</figcaption></figure>
-      <figure><img src="/assets/gallery/new/wildlife/cardinal-4.jpg" loading="lazy" alt="A red cardinal perched on the bamboo fence"><figcaption>A cardinal on the fence</figcaption></figure>
-      <figure><img src="/assets/gallery/new/wildlife/gecko-2.jpg" loading="lazy" alt="A gold dust day gecko on the wall of the building"><figcaption>A gold dust day gecko</figcaption></figure>
-      <figure><img src="/assets/gallery/new/view/channel-7.jpg" loading="lazy" alt="Two Java sparrows side by side on the lanai rail"><figcaption>Java sparrows on the rail</figcaption></figure>
-      <figure><img src="/assets/gallery/new/view/rainbow-1.jpg" loading="lazy" alt="A rainbow standing over the channel"><figcaption>A rainbow over the channel</figcaption></figure>
+    <div class="mguide__cards reveal">
+      <a class="mcard" href="/preview/guide.html#beaches">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M16 29V15M16 15c0-5 4-9 9-9 0 5-4 9-9 9zM16 15c0-5-4-9-9-9 0 5 4 9 9 9zM4 29h24"/></svg>
+        <span class="mcard__name">Beaches</span><span class="mcard__go">&rsaquo;</span>
+      </a>
+      <a class="mcard" href="/preview/guide.html#dining">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M9 3v11M6 3v7a3 3 0 0 0 6 0V3M9 14v15M23 3c-2 0-3.5 3-3.5 7s1.5 5 3.5 5v14"/></svg>
+        <span class="mcard__name">Dining</span><span class="mcard__go">&rsaquo;</span>
+      </a>
+      <a class="mcard" href="/preview/guide.html#things-to-do">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 25l8-12 5 7 4-6 11 11zM20.5 8.5a2 2 0 1 0 .01 0"/></svg>
+        <span class="mcard__name">Things to Do</span><span class="mcard__go">&rsaquo;</span>
+      </a>
+      <a class="mcard" href="/preview/guide.html#island-tips">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="16" cy="16" r="5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/></svg>
+        <span class="mcard__name">Island Tips</span><span class="mcard__go">&rsaquo;</span>
+      </a>
     </div>
-
-    <p class="lede reveal" style="margin-top:26px;font-size:.92rem">
-      Honu are protected under federal and Hawai&#699;i state law. Give them room on the sand and in the water, never touch or feed them, and keep at least ten feet away.
-    </p>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="band band--teal" id="faq">
-  <div class="shell">
-    <div class="reveal" style="margin-bottom:clamp(24px,3vw,38px)">
-      <span class="eyebrow">Good to know</span>
-      <h2 class="h-section">Questions, answered.</h2>
+<section class="band band--cream" id="faq">
+  <img class="botanic botanic--faq" src="/assets/img/hibiscus.svg" alt="" aria-hidden="true" />
+  <div class="shell faq2">
+    <div class="faq2__copy reveal">
+      <h2 class="h-section">Frequently Asked <em>Questions</em></h2>
+      <svg class="wave" viewBox="0 0 92 11" aria-hidden="true"><path d="M0 5.5c7.7-6 15.3-6 23 0s15.3 6 23 0 15.3-6 23 0 15.3 6 23 0"/></svg>
+      <p>Quick answers to help you plan your stay at O thank Heaven 4 711.</p>
     </div>
+    <div class="faq faq--boxed reveal">
 
-    <div class="faq reveal">
       <div class="faq__item">
         <button class="faq__q" aria-expanded="false"><span>How close is the water, really?</span><span class="faq__sign" aria-hidden="true"></span></button>
         <div class="faq__a"><div>The lawn ends at the reef. There is no road and no parking lot between the property and the ocean, which is the thing that makes this unit what it is.</div></div>
@@ -543,29 +524,6 @@
   </div>
 </section>
 
-<!-- ============ OWNER SECTION ============ -->
-<section class="personal reveal" id="the-owner">
-  <div class="shell">
-    <div class="personal__grid">
-      <div class="personal__copy">
-        <span class="eyebrow">Cared for by its owner</span>
-        <h2 class="h-section">Not a managed resort.<br><em>An owner's home.</em></h2>
-        <p>This is not a unit that rotates between rental managers and linen services. One owner. Seven years of watching the sun go into the channel from this exact rail. The binoculars on the lanai are there because the owner put them there.</p>
-        <p>Everything that makes this place what it is — the planters, the chairs facing the water, the reef you can walk to without driving anywhere — is kept because one person uses it and genuinely cares about it. The photos you see are from this unit, as it sits right now. Nothing staged.</p>
-        <a class="btn btn--primary" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">
-          Book your stay
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="personal__photos">
-        <img src="/assets/gallery/new/lanai/maui-magazine.jpg" loading="lazy" alt="A Maui magazine and coffee on the tray on the lanai table" />
-        <img src="/assets/gallery/honu-039.webp" width="1600" height="1200" loading="lazy" alt="A Hawaiian green sea turtle hauled out on the sand below" />
-        <img src="/assets/gallery/new/lanai/sandals-ocean.jpg" loading="lazy" alt="Sandals left by the lanai door, ocean beyond" />
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ INVITATION ============ -->
 <section class="invite" id="contact">
   <div class="invite__bg">
@@ -580,8 +538,8 @@
         <a class="btn btn--light" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Book your stay
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn--ghost" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Ask us a question</a>
       </div>
+      <a class="invite__site" href="https://www.mauisandsseaside.com/" target="_blank" rel="noopener">www.mauisandsseaside.com</a>
     </div>
   </div>
 </section>
@@ -589,46 +547,47 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="foot2">
+<footer class="foot3">
+  <img class="botanic botanic--foot-l" src="/assets/img/hibiscus.svg" alt="" aria-hidden="true" />
+  <img class="botanic botanic--foot-r" src="/assets/img/frond-b.svg" alt="" aria-hidden="true" />
   <div class="shell">
-    <div class="foot2__grid">
-      <div>
+    <div class="foot3__bar">
+      <a class="brand" href="/preview/">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="6.5" fill="#F47764"/>
+          <g fill="#F49A84">
+            <ellipse cx="20" cy="9"  rx="5.4" ry="8"/>
+            <ellipse cx="30.4" cy="15.6" rx="5.4" ry="8" transform="rotate(72 30.4 15.6)"/>
+            <ellipse cx="26.5" cy="28.4" rx="5.4" ry="8" transform="rotate(144 26.5 28.4)"/>
+            <ellipse cx="13.5" cy="28.4" rx="5.4" ry="8" transform="rotate(216 13.5 28.4)"/>
+            <ellipse cx="9.6" cy="15.6" rx="5.4" ry="8" transform="rotate(288 9.6 15.6)"/>
+          </g>
+          <circle cx="20" cy="20" r="3" fill="#FAF4E9"/>
+        </svg>
         <span class="brand__text">
           <span class="brand__name">O <em>thank</em> Heaven 4 711</span>
           <span class="brand__tag">Maui Oceanfront Retreat</span>
         </span>
-        <p class="foot2__about">A private oceanfront condo at Maui Sands Seaside, cared for by its owner rather than run as a resort.</p>
-      </div>
-      <div>
-        <p class="foot2__title">Explore</p>
-        <ul class="foot2__list">
-          <li><a href="#the-condo">The Condo</a></li>
-          <li><a href="#the-lanai">The Lanai</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="/preview/guide.html">Maui Guide</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot2__title">Stay</p>
-        <ul class="foot2__list">
-          <li><a href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Check dates</a></li>
-          <li><a href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">Book direct</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot2__title">Find us</p>
-        <ul class="foot2__list">
-          <li>Maui Sands Seaside, Unit 711</li>
-          <li>3559 Lower Honoapiilani Rd</li>
-          <li>Lahaina, HI 96761</li>
-        </ul>
-      </div>
+      </a>
+      <ul class="foot3__nav">
+        <li><a href="/preview/">Home</a></li>
+        <li><a href="#the-condo">The Condo</a></li>
+        <li><a href="/preview/gallery.html">Gallery</a></li>
+        <li><a href="/preview/guide.html">Maui Guide</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost btn--sm" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+        </svg>
+        Book Now
+      </a>
     </div>
-    <hr class="foot2__rule" />
-    <div class="foot2__fine">
+    <div class="foot3__fine">
+      <span>Maui Sands Seaside, Unit 711 &middot; 3559 Lower Honoapiilani Rd, Lahaina, HI 96761</span>
+      <span>Photography by Nicholas G Photography</span>
       <span>&copy; 2026 O thank Heaven 4 711. All rights reserved.</span>
-      <span>Photography by Nicholas G Photography.</span>
     </div>
   </div>
 </footer>
@@ -644,6 +603,6 @@
   </div>
 </div>
 
-<script src="/assets/js/retreat.js?v=4" defer></script>
+<script src="/assets/js/retreat.js?v=5" defer></script>
 </body>
 </html>

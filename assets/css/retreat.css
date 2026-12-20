@@ -332,8 +332,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
   transform: rotate(15deg); opacity: .5;
 }
 .hero__deco--bl {
-  bottom: clamp(6px, 1.4vh, 24px); left: clamp(-18px, .4vw, 8px);
-  width: clamp(100px, 12vw, 190px);
+  bottom: -6px; left: clamp(-26px, -1vw, -6px);
+  width: clamp(84px, 10vw, 158px);
   opacity: .95; z-index: 4;
   filter: drop-shadow(0 6px 16px rgba(4,38,41,.35));
 }
@@ -800,3 +800,165 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 }
 .guide-cta h2 em { font-style: italic; color: var(--seaglass); }
 .guide-cta p { font-size: 1rem; color: rgba(250,244,233,.75); margin: 0 0 2rem; }
+
+/* ==========================================================================
+   Full-page reference build: edge features, condo explorer layout,
+   gallery strip, Maui guide, two-column FAQ, footer bar, botanical art.
+   ========================================================================== */
+
+/* keep section content above the decorative art */
+.band > .shell { position: relative; z-index: 1; }
+
+.botanic { position: absolute; pointer-events: none; user-select: none; z-index: 0; }
+
+/* ---------- edge feature: photography bleeds to the page edge ---------- */
+.feature {
+  display: grid; grid-template-columns: 1.06fr 1fr;
+  align-items: stretch; position: relative; overflow: hidden;
+}
+.feature__media {
+  margin: 0; position: relative; overflow: hidden;
+  min-height: clamp(300px, 34vw, 480px);
+}
+.feature__media img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.feature__copy {
+  padding: clamp(34px, 5vw, 74px) clamp(22px, 5vw, 78px);
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+}
+.feature__copy > * { max-width: 580px; }
+.feature__copy .h-section { margin-top: .2rem; }
+.feature__copy .lede { margin-bottom: clamp(20px, 2.6vw, 30px); }
+.feature--flip .feature__media { order: 2; }
+@media (max-width: 900px) {
+  .feature { grid-template-columns: 1fr; }
+  .feature--flip .feature__media { order: 0; }
+  .feature__media img { min-height: 250px; }
+  .feature__copy { padding: clamp(28px, 7vw, 40px) clamp(20px, 6vw, 34px); }
+}
+
+/* ---------- explore the condo: intro column beside the panel ---------- */
+.explore3 {
+  display: grid; grid-template-columns: .82fr 2.3fr;
+  gap: clamp(22px, 3.2vw, 52px); align-items: start;
+}
+.explore3__intro .h-section { margin: .2rem 0 1rem; }
+.explore3__intro p { color: var(--muted); font-size: .97rem; line-height: 1.72; margin: 0; }
+@media (max-width: 1040px) { .explore3 { grid-template-columns: 1fr; } }
+
+/* ---------- gallery strip ---------- */
+.gstrip { display: grid; grid-template-columns: .72fr 2fr; gap: clamp(20px, 3vw, 48px); align-items: center; }
+.gstrip__copy p { color: var(--muted); font-size: .96rem; margin: 14px 0 0; }
+.gstrip__shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.4vw, 18px); }
+.gstrip__shots a { display: block; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-sm); }
+.gstrip__shots img {
+  width: 100%; height: clamp(118px, 13vw, 176px); object-fit: cover; display: block;
+  transition: transform .5s var(--ease);
+}
+.gstrip__shots a:hover img { transform: scale(1.05); }
+@media (max-width: 900px) { .gstrip { grid-template-columns: 1fr; } }
+
+/* ---------- maui guide ---------- */
+.mguide { display: grid; grid-template-columns: .72fr 2fr; gap: clamp(20px, 3vw, 48px); align-items: center; }
+.mguide__copy p { color: var(--muted); font-size: .96rem; margin: 14px 0 0; }
+.mguide__cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.4vw, 18px); }
+.mcard {
+  background: var(--ivory); border: 1px solid var(--line); border-radius: var(--r);
+  padding: clamp(16px, 1.9vw, 25px) 12px; text-decoration: none; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+.mcard:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--seaglass); }
+.mcard svg { width: 29px; height: 29px; color: var(--botanical); }
+.mcard__name { font-size: .84rem; font-weight: 600; letter-spacing: .03em; line-height: 1.3; }
+.mcard__go { font-size: .95rem; color: var(--teal); line-height: 1; }
+@media (max-width: 900px) {
+  .mguide { grid-template-columns: 1fr; }
+  .mguide__cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- faq in two columns ---------- */
+.faq2 { display: grid; grid-template-columns: .78fr 2fr; gap: clamp(20px, 3vw, 48px); align-items: start; }
+.faq2__copy p { color: var(--muted); font-size: .96rem; margin: 14px 0 0; }
+.faq2 .faq { max-width: none; }
+.faq--boxed .faq__item {
+  background: var(--ivory); border: 1px solid var(--line);
+  border-radius: var(--r); margin-bottom: 10px;
+}
+.faq--boxed .faq__q { padding: 15px 20px; }
+.faq--boxed .faq__a > div { padding: 0 20px 18px; }
+@media (max-width: 900px) { .faq2 { grid-template-columns: 1fr; } }
+
+/* ---------- footer bar ---------- */
+.foot3 { background: var(--teal-deeper); color: rgba(250, 244, 233, .72); position: relative; overflow: hidden; }
+.foot3__bar {
+  display: flex; align-items: center; gap: clamp(16px, 2.6vw, 40px);
+  flex-wrap: wrap; padding: clamp(20px, 2.5vw, 32px) 0; position: relative; z-index: 1;
+}
+.foot3 .brand__name { color: var(--ivory); }
+.foot3 .brand__tag { color: rgba(250, 244, 233, .5); }
+.foot3__nav {
+  display: flex; gap: clamp(13px, 1.9vw, 30px); list-style: none;
+  margin: 0 auto; padding: 0; flex-wrap: wrap; justify-content: center;
+}
+.foot3__nav a {
+  font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(250, 244, 233, .8); text-decoration: none; transition: color .25s var(--ease);
+}
+.foot3__nav a:hover { color: var(--ivory); }
+.foot3__fine {
+  border-top: 1px solid var(--line-light); padding: 16px 0 22px;
+  display: flex; justify-content: space-between; gap: 12px 26px; flex-wrap: wrap;
+  font-size: .76rem; color: rgba(250, 244, 233, .56); position: relative; z-index: 1;
+}
+.foot3__fine a { color: rgba(250, 244, 233, .72); }
+@media (max-width: 820px) {
+  .foot3__bar { justify-content: center; text-align: center; }
+  .foot3__nav { margin: 0; width: 100%; }
+}
+
+/* ---------- the invitation's booking domain line ---------- */
+.invite__site {
+  display: block; margin: 18px 0 0; font-size: .82rem; letter-spacing: .06em;
+  color: rgba(250, 244, 233, .72); text-decoration: none;
+}
+.invite__site:hover { color: var(--ivory); }
+
+/* ---------- welcome block ---------- */
+.welcome { max-width: 760px; position: relative; z-index: 1; }
+.welcome .h-section { margin: 0 0 .4rem; }
+.welcome .wave { margin-bottom: 1.1rem; }
+.welcome p { color: var(--muted); font-size: 1.02rem; line-height: 1.8; margin: 0; max-width: 62ch; }
+
+/* ---------- botanical placement, band by band ---------- */
+.botanic--wel-a { top: -26px; right: 16%; width: clamp(120px, 16vw, 250px); transform: rotate(18deg); opacity: .5; }
+.botanic--wel-b { top: 32%; right: -54px; width: clamp(130px, 17vw, 272px); transform: scaleX(-1) rotate(-14deg); opacity: .45; }
+.botanic--wel-c { bottom: 8%; right: 9%;  width: clamp(76px, 9vw, 150px); opacity: .85; }
+
+.botanic--lanai { top: -24px; right: -40px; width: clamp(110px, 13vw, 212px); transform: scaleX(-1) rotate(-12deg); opacity: .4; }
+.botanic--ocean { bottom: -18px; right: 3%; width: clamp(74px, 8vw, 134px); opacity: .8; }
+
+.botanic--condo-l { top: 16%; left: -66px;  width: clamp(110px, 13vw, 208px); transform: rotate(14deg);  opacity: .34; }
+.botanic--condo-r { bottom: 10%; right: -24px; width: clamp(70px, 8vw, 128px); opacity: .62; }
+
+.botanic--guide { bottom: -30px; left: -56px; width: clamp(120px, 14vw, 226px); transform: rotate(-16deg); opacity: .32; }
+.botanic--faq   { top: 10%; right: -22px; width: clamp(72px, 8vw, 132px); opacity: .6; }
+
+.botanic--foot-l { bottom: -26px; left: -30px;  width: clamp(76px, 9vw, 142px); opacity: .5; }
+.botanic--foot-r { bottom: -34px; right: -44px; width: clamp(110px, 13vw, 206px); transform: scaleX(-1) rotate(-10deg); opacity: .3; }
+
+@media (max-width: 900px) {
+  .botanic--wel-a, .botanic--condo-l, .botanic--guide, .botanic--foot-r { display: none; }
+  .botanic--wel-b { width: 120px; opacity: .3; }
+  .botanic--wel-c { width: 70px; bottom: 4%; }
+}
+
+/* ---------- hero: a band, not a full screen, as in the reference ---------- */
+.hero__grid { min-height: clamp(420px, 56vh, 620px); }
+.hero__copy { padding: clamp(44px, 5vw, 76px) clamp(20px, 4vw, 54px) clamp(92px, 9vw, 124px); }
+@media (max-width: 900px) {
+  .hero__grid { min-height: clamp(400px, 62vh, 540px); }
+}
