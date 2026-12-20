@@ -274,31 +274,46 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 .hero { position: relative; background: var(--teal-dark); overflow: hidden; }
 .hero__grid {
   position: relative; z-index: 2;
-  display: grid; grid-template-columns: 1.02fr 1.2fr;
-  min-height: clamp(400px, 50vh, 580px);
+  display: grid; grid-template-columns: 1fr;
+  min-height: clamp(480px, 62vh, 700px);
 }
 .hero__copy {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-  padding: clamp(34px, 4vw, 62px) clamp(22px, 4vw, 58px) clamp(50px, 5.5vw, 78px);
+  padding: clamp(56px, 6vw, 92px) clamp(20px, 4vw, 54px) clamp(104px, 10vw, 140px);
   color: var(--ivory); position: relative; z-index: 2;
-  background: var(--teal-dark);
+  width: 100%; max-width: 1320px; margin: 0 auto;
 }
 .hero__copy > * { max-width: 640px; position: relative; }
+/* soft pool of shade behind the copy only, so the rest of the frame stays open */
+.hero__copy::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  inset: 4% -18% 4% -16%;
+  background: radial-gradient(ellipse 64% 58% at 30% 50%,
+              rgba(6,69,74,.56) 0%, rgba(6,69,74,.34) 46%, rgba(6,69,74,0) 74%);
+}
 .hero__copy .eyebrow { color: rgba(250, 244, 233, .82); }
 .hero__title {
-  font-size: clamp(2.2rem, 3.6vw, 3.5rem); line-height: 1.06;
+  font-size: clamp(2.6rem, 5.6vw, 4.9rem); line-height: 1.04;
+  text-shadow: 0 2px 10px rgba(4,38,41,.55), 0 4px 34px rgba(4,38,41,.6);
 }
 .hero__title em { font-style: italic; }
 .hero__lede {
   font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.72;
-  color: rgba(250, 244, 233, .9); max-width: 44ch; margin: 0 0 28px;
+  color: rgba(250, 244, 233, .9); max-width: 44ch; margin: 0 0 34px;
+  text-shadow: 0 1px 6px rgba(4,38,41,.72), 0 2px 20px rgba(4,38,41,.6);
 }
-.hero__media { position: relative; overflow: hidden; margin: 0; }
+.hero__media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .hero__media img,
 .hero__media video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .hero__media video { background: var(--teal-dark); }
+.hero__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(96deg, rgba(6,69,74,.62) 0%, rgba(6,69,74,.40) 26%, rgba(6,69,74,.13) 52%, rgba(6,69,74,0) 100%),
+    linear-gradient(180deg, rgba(6,69,74,.20) 0%, rgba(6,69,74,0) 30%, rgba(6,69,74,.30) 100%);
+}
 .hero__credit {
-  position: absolute; right: 12px; bottom: 10px; z-index: 3;
+  position: absolute; right: 16px; bottom: 104px; z-index: 3;
   font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
   color: rgba(250, 244, 233, .62);
 }
@@ -324,7 +339,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 }
 
 @media (max-width: 900px) {
-  .hero__grid { min-height: clamp(520px, 84vh, 680px); }
+  .hero__grid { min-height: clamp(460px, 72vh, 600px); }
   .hero__copy { padding: clamp(60px, 10vw, 84px) clamp(22px, 6vw, 34px) clamp(104px, 16vw, 128px); }
   .hero__media::after {
     background: linear-gradient(180deg,
@@ -346,7 +361,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 
 /* ---------- reservation bar ---------- */
 .reserve { position: relative; z-index: 20; max-width: 1096px;
-  margin-top: clamp(14px, 1.6vw, 22px); }
+  margin-top: clamp(-74px, -6vw, -56px); }
 .reserve__card {
   background: var(--ivory); border-radius: var(--r-lg);
   box-shadow: var(--shadow-lg); padding: 10px;
@@ -380,7 +395,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 }
 
 @media (max-width: 880px) {
-  .reserve { margin-top: 14px; }
+  .reserve { margin-top: -36px; }
   .reserve__card { grid-template-columns: 1fr 1fr; gap: 2px; padding: 12px; }
   .reserve__field { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 14px; }
   .reserve__field:nth-child(3) { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
@@ -1061,34 +1076,16 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
 .link-more svg { width: 13px; height: 13px; flex: none; }
 .room__copy .link-more { white-space: nowrap; }
 
-/* nothing decorative sits over the footage either: the film column stays clean */
-.hero__deco--tr, .hero__deco--bl2 { display: none; }
-.hero__deco--tl { top: -34px; left: -52px; width: clamp(130px, 13vw, 230px); opacity: .34; }
-.hero__deco--bl { bottom: -10px; left: -22px; width: clamp(78px, 8vw, 132px); opacity: .9; }
-@media (max-width: 900px) {
-  .hero__grid { grid-template-columns: 1fr; min-height: 0; }
-  .hero__media { min-height: 230px; }
-  .hero__deco--tl { width: 110px; opacity: .26; }
-}
-
 /* teal panels that are not .band--teal still need the light-on-dark treatment */
 .invite .eyebrow { color: var(--seaglass); }
 .foot3 .btn--ghost { color: var(--ivory); border-color: rgba(250, 244, 233, .45); }
 .foot3 .btn--ghost:hover { background: var(--ivory); color: var(--teal-deeper); border-color: var(--ivory); }
 
-/* ---------- nothing overlaps the film, not even the credit ---------- */
-.hero__credit {
-  position: static; display: block; text-align: right;
-  padding: 7px 14px 0; color: var(--seaglass);
-}
-
 /* ---------- botanicals sit in the margins, never across copy ---------- */
 .topdeco img { top: -44px; width: clamp(104px, 11vw, 184px); }
-.topdeco__a { left: -86px; }
-.topdeco__b { right: -88px; }
+.topdeco__a { left: -124px; }
+.topdeco__b { right: -126px; }
 
-.hero__deco--tl { top: -74px; left: -104px; width: clamp(96px, 9.5vw, 162px); opacity: .28; }
-.hero__deco--bl { bottom: -16px; left: -40px; width: clamp(70px, 7vw, 116px); opacity: .85; }
 
 .botanic--wel-a { top: -34px; right: 12%; }
 .botanic--wel-b { top: 28%; right: -84px; }
@@ -1122,7 +1119,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
    rather than drift across the copy */
 @media (max-width: 900px) {
   .botanic--wel-b, .botanic--wel-c, .botanic--faq, .botanic--ocean,
-  .botanic--condo-r, .botanic--lanai, .hero__deco--bl, .hero__deco--tl { display: none; }
+  .botanic--condo-r, .botanic--lanai { display: none; }
   .topdeco img { top: -36px; width: 84px; }
   .topdeco__a { left: -40px; opacity: .22; }
   .topdeco__b { right: -42px; opacity: .2; }
