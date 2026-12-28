@@ -1,7 +1,12 @@
 # O Thank Heaven 4 711 — Project Handoff
 
-Oceanfront one-bedroom condo at **Maui Sands Seaside, Unit 711**, Kihei, Maui.
+Oceanfront one-bedroom condo at **Maui Sands Seaside, Unit 711**,
+3559 Lower Honoapiilani Rd, Lahaina, HI 96761 (Honokowai, **West Maui**).
 35-foot private lanai, open water to Molokai and Lanai, reef snorkelling off the lawn.
+
+> **The property is West Maui, not Kihei.** Earlier copies of this file said Kihei and a lot
+> of the older blog content was written for the south side as a result. The Google Business
+> Profile still carries the wrong town and needs changing in the GBP dashboard.
 
 ---
 
@@ -50,12 +55,23 @@ tells Pages to serve on `thankheaven4711maui.com`.
 ## File Structure
 
 ```
-index.html                  The entire site (one page)
+index.html                  Home
+booking.html                Rates, policies, how to book
+rooms.html                  The Condo
+views.html                  The Views
+property.html               The Property
+gallery.html                Full gallery
+guide.html                  Maui guide hub
+west-maui-oceanfront-condo-rental.html   SEO landing page (primary commercial)
+maui-sands-seaside-unit-711.html         SEO landing page (building name)
+honokowai-vacation-rental.html           SEO landing page (neighbourhood)
 CNAME                       Custom domain for GitHub Pages
 checkout.html               Mock Stripe checkout page (demo mode)
 assets/
   css/
-    site.css                All site styles (v=45)
+    retreat.css             Main site styles (v=24)
+    pages.css               Legacy page styles
+    site.css                Blog styles (v=46)
     chatbot-widget.css      Chatbot panel styles (v=5)
   js/
     site.js                 CONFIG block + hero video + nav + whale video (v=43)
@@ -187,7 +203,12 @@ Empty strings render nothing — safe to publish before these are filled.
 - [x] Performance pass — WebP images, non-blocking fonts, lazy whale video, defer scripts
 - [x] Mobile: responsive at all breakpoints, chatbot lifts above sticky CTA bar
 - [x] Custom domain `thankheaven4711maui.com` — DNS set, CNAME committed, worker updated
-- [x] SEO: LodgingBusiness + VacationRental + FAQPage JSON-LD, canonical, OG, Twitter card
+- [x] SEO: LodgingBusiness + VacationRental + FAQPage + BreadcrumbList JSON-LD on every
+      root page, canonical, OG, Twitter card
+- [x] `scripts/build_sitemap.py` rebuilds sitemap.xml from disk (the old append-only
+      updater drifted and the daily workflow never committed the file)
+- [x] `scripts/check_links.py` fails on internal links that 404; the daily workflow
+      runs it in `--warn` mode after each generated post
 
 ---
 
@@ -203,7 +224,9 @@ Empty strings render nothing — safe to publish before these are filled.
 | **Stripe secret key** | Owner/dev | `sk_live_...` when ready to take real payments |
 | **Switch SITE_URL back to www** | Dev | Update wrangler.toml if they use `www.` as canonical |
 | **Photo consent/releases** | Owner | 20 images held back (faces). One-line change per image in gallery classification. |
-| **Street address** | Owner | JSON-LD has region only — add street address when confirmed |
+| **Google Business Profile town** | Owner | GBP still says Kihei. The property is Honokowai, West Maui. Fix in the GBP dashboard. |
+| **Published from-rate** | Owner | `booking.html` quotes per dates. Add a verified from-rate to put a price in the Offer schema. |
+| **Geo coordinates** | Owner | JSON-LD omits `geo` rather than guess. Add the exact lat/long for a map pin. |
 | **Landscape photography** | Owner | Source album is portrait-heavy; reshoots wanted for lanai wide, view, and living room |
 
 ---
@@ -270,4 +293,4 @@ The worker reads it at deploy time — redeploy (`npx wrangler deploy`) after an
 
 ---
 
-*Last updated: 2026-09-26. Site version: main branch, commit c0c19a0.*
+*Last updated: 2026-12-28.*

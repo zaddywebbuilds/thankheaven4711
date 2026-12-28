@@ -17,6 +17,7 @@ import requests
 from openai import OpenAI
 
 REPO_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(Path(__file__).parent))  # for build_sitemap
 BLOG_DIR = REPO_ROOT / "blog"
 GALLERY_DIR = REPO_ROOT / "assets" / "gallery"
 TOPICS_FILE = BLOG_DIR / "topics.json"
@@ -354,23 +355,16 @@ def post_to_gbp(topic, post_date, img_web_path):
         print(f"GBP post failed ({resp.status_code}): {resp.text}", file=sys.stderr)
 
 
-def update_sitemap(topic, post_date):
-    """Append a new <url> entry to sitemap.xml for the given topic."""
-    sitemap_path = REPO_ROOT / "sitemap.xml"
-    content = sitemap_path.read_text(encoding="utf-8")
-    new_url = f"""  <url>
-    <loc>{BASE_URL}/blog/{topic['slug']}.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>{post_date.isoformat()}</lastmod>
-  </url>
-</urlset>"""
-    if f"/blog/{topic['slug']}.html" in content:
-        print(f"Sitemap already contains {topic['slug']} -- skipping.")
-        return
-    updated = content.replace("</urlset>", new_url)
-    sitemap_path.write_text(updated, encoding="utf-8")
-    print(f"Sitemap updated with: {topic['slug']}")
+def update_sitemap(topic=None, post_date=None):
+    """Rebuild sitemap.xml from the files on disk.
+
+    This used to append a single <url> per post. Appending drifted: a failed run,
+    a hand-added page or a backfill left the sitemap behind the blog, and the
+    daily workflow did not commit the file at all. Rebuilding every run is cheap
+    and cannot drift. See scripts/build_sitemap.py.
+    """
+    import build_sitemap
+    build_sitemap.main()
 
 
 def main():

@@ -1185,3 +1185,51 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; margin: 0; letter-
   .enquire__form { grid-template-columns: 1fr; }
   .field--half { grid-column: 1 / -1; }
 }
+
+/* ==========================================================================
+   Landing pages: long-form prose + hero descriptor line
+   ========================================================================== */
+.prose {
+  max-width: 68ch;
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.82;
+  color: var(--muted);
+}
+.prose p { margin: 0 0 1.3em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.prose a:hover { color: var(--teal-dark); }
+.band--teal .prose, .band--deep .prose { color: rgba(250, 244, 233, .78); }
+
+/* descriptor under the brand wordmark in the hero: keeps the H1 readable to
+   search engines without shrinking the brand type */
+.hero__title-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: clamp(.78rem, 1.1vw, .95rem);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: rgba(250, 244, 233, .82);
+  margin-top: 14px;
+  text-shadow: 0 1px 6px rgba(4, 38, 41, .72);
+}
+
+/* the phero H1 on landing pages wraps longer headlines than property.html did */
+.phero__copy h1.h-section { max-width: 560px; }
+
+/* ghost buttons sitting on dark photography need light ink, the same way they
+   do inside .band--teal */
+.hero .btn--ghost,
+.phero__copy .btn--ghost,
+.invite .btn--ghost {
+  color: var(--ivory);
+  border-color: rgba(250, 244, 233, .5);
+}
+.hero .btn--ghost:hover,
+.phero__copy .btn--ghost:hover,
+.invite .btn--ghost:hover {
+  background: var(--ivory);
+  color: var(--teal-dark);
+}

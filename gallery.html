@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/retreat.css?v=22" />
+<link rel="stylesheet" href="/assets/css/retreat.css?v=24" />
 <style>
 /* gallery-only: the masthead, footer, type and colour all come from retreat.css */
 .gfw{position:sticky;top:var(--nav-h,58px);z-index:40;background:rgba(250,244,233,.95);
@@ -77,6 +77,56 @@
 .lbn{right:clamp(8px,2vw,26px);top:50%;margin-top:-23px}
 </style>
 <script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thankheaven4711maui.com/gallery.html#webpage",
+      "url": "https://thankheaven4711maui.com/gallery.html",
+      "name": "Photo Gallery | O thank Heaven 4 711",
+      "description": "257 original photographs of Unit 711, the lanai, the views, the grounds and the wildlife at Maui Sands Seaside.",
+      "isPartOf": {
+        "@id": "https://thankheaven4711maui.com/#website"
+      },
+      "about": {
+        "@id": "https://thankheaven4711maui.com/#accommodation"
+      },
+      "inLanguage": "en-US",
+      "primaryImageOfPage": "https://thankheaven4711maui.com/assets/gallery/new/aerial-cover.jpg"
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://thankheaven4711maui.com/gallery.html#gallery",
+      "name": "O thank Heaven 4 711 photo gallery",
+      "about": {
+        "@id": "https://thankheaven4711maui.com/#accommodation"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@id": "https://thankheaven4711maui.com/#accommodation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thankheaven4711maui.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gallery"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -119,6 +169,7 @@
         <li><a class="mainnav__link" href="/property.html">The Property</a></li>
         <li><a class="mainnav__link" href="/gallery.html" aria-current="page">Gallery</a></li>
         <li><a class="mainnav__link" href="/guide.html">Maui Guide</a></li>
+        <li><a class="mainnav__link" href="/booking.html">Rates</a></li>
         <li><a class="mainnav__link" href="/#contact">Contact</a></li>
       </ul>
     </nav>
@@ -467,9 +518,14 @@
       <ul class="foot3__nav">
         <li><a href="/">Home</a></li>
         <li><a href="/rooms.html">The Condo</a></li>
+        <li><a href="/views.html">The Views</a></li>
+        <li><a href="/property.html">The Property</a></li>
         <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/west-maui-oceanfront-condo-rental.html">Oceanfront Rental</a></li>
+        <li><a href="/maui-sands-seaside-unit-711.html">Maui Sands Seaside</a></li>
+        <li><a href="/honokowai-vacation-rental.html">Honokowai</a></li>
+        <li><a href="/booking.html">Rates &amp; Booking</a></li>
         <li><a href="/guide.html">Maui Guide</a></li>
-        <li><a href="/#faq">FAQ</a></li>
         <li><a href="/#contact">Contact</a></li>
       </ul>
       <a class="btn btn--ghost btn--sm" href="https://www.myperfectstays.com/mauiseaside711/" target="_blank" rel="noopener">
@@ -494,7 +550,7 @@
   <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
 </div>
 
-<script src="/assets/js/retreat.js?v=7" defer></script>
+<script src="/assets/js/retreat.js?v=8" defer></script>
 <script>
 (function(){
   var grid=document.getElementById('grid');

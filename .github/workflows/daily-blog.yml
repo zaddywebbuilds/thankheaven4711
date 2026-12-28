@@ -37,11 +37,17 @@ jobs:
           GBP_LOCATION_NAME: ${{ secrets.GBP_LOCATION_NAME }}
         run: python scripts/generate_post.py
 
+      - name: Rebuild sitemap
+        run: python scripts/build_sitemap.py
+
+      - name: Check internal links
+        run: python scripts/check_links.py --warn
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add blog/ scripts/
+          git add blog/ scripts/ sitemap.xml
           git diff --staged --quiet && echo "Nothing to commit" || \
             git commit -m "feat: daily blog post $(date -u +%Y-%m-%d)" && \
             git push

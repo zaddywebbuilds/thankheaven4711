@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zaddywebbuilds.github.io/thankheaven4711/sitemap.xml
+Disallow: /checkout.html
+Disallow: /preview/
+
+Sitemap: https://thankheaven4711maui.com/sitemap.xml
