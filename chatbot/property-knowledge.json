@@ -7,12 +7,12 @@
     "description": "The lawn ends at the reef. No road or parking lot between the property and the ocean."
   },
   "unit": {
-    "floor": 7,
     "number": "711",
     "size_sqft": 700,
     "bedrooms": 1,
     "bathrooms": 1,
-    "max_occupancy": 4
+    "max_occupancy": 4,
+    "level": "Upper floor of a two-storey low-rise. 711 is the unit name, not a floor number."
   },
   "features": {
     "lanai": "35-foot private lanai facing the Maui channel toward Molokai and Lanai",

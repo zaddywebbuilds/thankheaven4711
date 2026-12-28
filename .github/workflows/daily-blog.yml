@@ -43,6 +43,9 @@ jobs:
       - name: Check internal links
         run: python scripts/check_links.py --warn
 
+      - name: Check for known-false claims
+        run: python scripts/check_claims.py --warn
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
