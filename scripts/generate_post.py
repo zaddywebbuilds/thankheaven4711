@@ -140,10 +140,59 @@ def get_existing_slugs():
     return {p.stem for p in BLOG_DIR.glob("*.html") if p.name != "index.html"}
 
 
+# Words that appear in nearly every slug and so carry no subject meaning.
+_SLUG_STOP = {
+    "maui", "guide", "the", "a", "an", "in", "to", "from", "for", "and", "of",
+    "your", "what", "best", "how", "on", "with", "vs", "at", "is", "it", "you",
+    "west", "south", "tips", "complete",
+}
+_MONTHS = {
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+}
+
+
+def _subject_words(slug):
+    return {w for w in re.findall(r"[a-z]+", slug.lower()) if w not in _SLUG_STOP}
+
+
+def duplicate_of(slug, existing_slugs):
+    """Return an existing slug covering the same subject, or None.
+
+    Thin restatements of a post we already have earn nothing and split whatever
+    authority the original had, so the generator refuses them rather than
+    publishing another near-copy. Month-specific posts are a deliberate series:
+    the same subject in a different month is not a duplicate.
+    """
+    want = _subject_words(slug)
+    if not want:
+        return None
+    want_months = want & _MONTHS
+    for other in sorted(existing_slugs):
+        have = _subject_words(other)
+        if not have:
+            continue
+        shared = want & have
+        if len(shared) < 2:
+            continue
+        if len(shared) / min(len(want), len(have)) < 0.7:
+            continue
+        have_months = have & _MONTHS
+        if (want_months or have_months) and want_months != have_months:
+            continue
+        return other
+    return None
+
+
 def pick_next_topic(topics, existing_slugs):
     for topic in topics:
-        if topic["slug"] not in existing_slugs:
-            return topic
+        if topic["slug"] in existing_slugs:
+            continue
+        clash = duplicate_of(topic["slug"], existing_slugs)
+        if clash:
+            print(f"Skipping {topic['slug']}: already covered by {clash}.")
+            continue
+        return topic
     return None
 
 
