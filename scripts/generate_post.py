@@ -97,10 +97,12 @@ The post must:
 - Have exactly one H1 (.blog-h1) containing the primary keyword
 - Have 6-8 H2 sections covering different aspects of the topic (each H2 must have an id attribute for the ToC)
 - Have a .blog-lead paragraph after the H1
-- After the .blog-lead, include a "In This Guide" table of contents as a <div class="blog-toc"><ol>...</ol></div> linking to each H2 by its id
+- After the .blog-lead, include a "In This Guide" table of contents as a <div class="blog-toc"><ol>...</ol></div> linking to each H2 by its id.
+  Every href="#x" in the ToC must match an id="x" that exists on the page. If the ToC lists the FAQ, the FAQ section must carry that id,
+  e.g. <section class="blog-faq" id="faq">
 - Have a .blog-cta block mid-article linking to https://www.myperfectstays.com/mauiseaside711/
 - Have a FAQ section near the end with EXACTLY 5 Q&A pairs:
-  <section class="blog-faq"><h2>Frequently Asked Questions</h2>
+  <section class="blog-faq" id="faq"><h2>Frequently Asked Questions</h2>
     <div class="blog-faq__item"><details><summary class="blog-faq__q">Question?</summary><p class="blog-faq__a">Answer.</p></details></div>
     ... (5 items total)
   </section>
@@ -108,10 +110,24 @@ The post must:
 - Have a .blog-related section at the end with exactly 3 related post cards
 - Have a breadcrumb nav (.blog-crumb) above the header
 - Have a .blog-meta with the date, category tag, and read time
-- Use root-relative paths: /assets/css/site.css?v=45, /blog/blog.css, /assets/img/og-cover.jpg, /assets/img/favicon.svg
+- Use root-relative paths: /assets/css/site.css?v=46, /blog/blog.css, /assets/img/og-cover.jpg, /assets/img/favicon.svg
 - Link naturally to 2-3 other blog posts using their slugs (e.g. /blog/best-snorkeling-spots-kihei-maui.html)
 - Link to the main property page at / or the booking page at https://www.myperfectstays.com/mauiseaside711/ at least twice
-- Include the nav header with brand + nav links (Blog, Photos, The Condo) + Check availability pill linking to https://www.myperfectstays.com/mauiseaside711/
+- Include the nav header with brand + nav links + Check availability pill linking to https://www.myperfectstays.com/mauiseaside711/.
+  Use these exact hrefs and nothing else: Blog /blog/, Gallery /gallery.html, The Condo /rooms.html, Rates /booking.html
+- Only ever link to a page on this list. Do NOT invent a path; there is no /photos.html, /the-condo.html or /blog/blog.html:
+    /                                           home
+    /rooms.html                                 the condo
+    /views.html                                 the views
+    /property.html                              the property
+    /gallery.html                               all photographs
+    /guide.html                                 Maui guide
+    /booking.html                               rates and booking
+    /west-maui-oceanfront-condo-rental.html     oceanfront condo rental
+    /maui-sands-seaside-unit-711.html           the building and unit
+    /honokowai-vacation-rental.html             the neighbourhood
+    /blog/                                      the blog index
+    /blog/<slug>.html                           a post that already exists
 - Include the blog-footer
 - NOT use em dashes (--) -- use " -- " with spaces or rewrite the sentence
 - NOT include any URL in the article text (link text only)
@@ -182,6 +198,61 @@ def duplicate_of(slug, existing_slugs):
             continue
         return other
     return None
+
+
+# Paths the model keeps inventing, and what it actually meant.
+_BAD_HREFS = {
+    "/photos.html": "/gallery.html",
+    "/photos/": "/gallery.html",
+    "/the-condo.html": "/rooms.html",
+    "/the-views.html": "/views.html",
+    "/blog/blog.html": "/blog/",
+    "/book.html": "/booking.html",
+    "/rates.html": "/booking.html",
+    "/#book": "/booking.html",
+}
+
+
+def repair_html(html, existing_slugs):
+    """Fix the link mistakes the generator makes despite the prompt saying not to.
+
+    The prompt is advice; the model ignores it a few times a month and the post
+    ships with links that 404. Three repairs, all safe to apply blind:
+    invented paths, in-page anchors with no matching id, and links to blog posts
+    that do not exist.
+    """
+    fixes = []
+
+    for bad, good in _BAD_HREFS.items():
+        token = 'href="%s"' % bad
+        if token in html:
+            fixes.append("%s -> %s (x%d)" % (bad, good, html.count(token)))
+            html = html.replace(token, 'href="%s"' % good)
+
+    # anchors that point at nothing: give the FAQ section the id it was promised,
+    # otherwise drop the link and keep the label
+    ids = set(re.findall(r'\bid="([^"]+)"', html))
+    for frag in sorted(set(re.findall(r'href="#([^"]+)"', html))):
+        if frag in ids:
+            continue
+        if frag.startswith("faq") and '<section class="blog-faq"' in html:
+            html = html.replace('<section class="blog-faq"',
+                                '<section class="blog-faq" id="%s"' % frag, 1)
+            fixes.append("added id=%s to the FAQ section" % frag)
+        else:
+            html = re.sub(r'<a href="#%s">(.*?)</a>' % re.escape(frag), r"\1", html)
+            fixes.append("unlinked dead anchor #%s" % frag)
+
+    # links to posts that were never written
+    for slug in sorted(set(re.findall(r'href="/blog/([a-z0-9-]+)\.html"', html))):
+        if slug in existing_slugs:
+            continue
+        html = re.sub(r'<a href="/blog/%s\.html">(.*?)</a>' % re.escape(slug), r"\1", html)
+        fixes.append("unlinked missing post /blog/%s.html" % slug)
+
+    if fixes:
+        print("repair_html: " + "; ".join(fixes))
+    return html
 
 
 def pick_next_topic(topics, existing_slugs):
@@ -449,6 +520,8 @@ def main():
     # Strip accidental markdown fences if model adds them
     html = re.sub(r"^```html\s*", "", html)
     html = re.sub(r"\s*```$", "", html)
+
+    html = repair_html(html, existing_slugs | {topic["slug"]})
 
     out_path = BLOG_DIR / f"{topic['slug']}.html"
     out_path.write_text(html, encoding="utf-8")
