@@ -4,14 +4,15 @@
   "location": {
     "complex": "Maui Sands",
     "area": "Lahaina, Maui, Hawaii",
-    "description": "The lawn ends at the reef. No road or parking lot between the property and the ocean."
+    "description": "The lawn ends at the reef. No road or parking lot between the property and the ocean.",
+    "shoreline": "Sandy beach with a shoreline walking path in front of the property, next to the neighbouring beach park. Not a rocky shore."
   },
   "unit": {
     "number": "711",
     "size_sqft": 700,
     "bedrooms": 1,
     "bathrooms": 1,
-    "max_occupancy": 4,
+    "max_occupancy": 2,
     "level": "Upper floor of a two-storey low-rise. 711 is the unit name, not a floor number."
   },
   "features": {
@@ -25,7 +26,7 @@
     "ac": "Air conditioning"
   },
   "wildlife": {
-    "turtles": "Hawaiian green sea turtles (Honu) regularly haul out on the lawn and reef directly below the unit",
+    "turtles": "Hawaiian green sea turtles graze the reef below the unit and sometimes rest on the sandy beach. They do not haul out on the lawn.",
     "whales": "Humpback whale season December through April, visible from the lanai",
     "reef": "Snorkeling directly off the property reef, no driving required"
   },
@@ -36,7 +37,8 @@
     "pets": "No pets",
     "smoking": "No smoking anywhere on property",
     "parties": "No parties or events",
-    "max_occupancy": 4
+    "max_occupancy": 2,
+    "occupancy_note": "Strictly two guests. The unit is a romantic oceanfront getaway for couples, not a family rental."
   },
   "rates_note": "Current rates are provided when you check specific dates",
   "faqs": [
@@ -50,7 +52,7 @@
     },
     {
       "q": "Will we see turtles?",
-      "a": "Very likely. Hawaiian green sea turtles haul out on the lawn and reef below the unit regularly. We cannot guarantee wildlife but guests report sightings on most days."
+      "a": "Very likely. Hawaiian green sea turtles graze the reef below the unit and sometimes rest on the sand. We cannot guarantee wildlife but guests report sightings on most days."
     },
     {
       "q": "When is whale season?",
@@ -70,7 +72,7 @@
     },
     {
       "q": "How many guests can stay?",
-      "a": "The unit accommodates up to 4 guests."
+      "a": "The unit accommodates two guests. It is a couples retreat."
     },
     {
       "q": "What is the check-in and check-out time?",
@@ -80,5 +82,6 @@
       "q": "Is there a kitchen?",
       "a": "Yes, a full kitchen with full-size oven, refrigerator, dishwasher, and coffee maker."
     }
-  ]
+  ],
+  "positioning": "A romantic oceanfront getaway for two."
 }

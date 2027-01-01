@@ -86,9 +86,8 @@
 
       // carry what was chosen into the enquiry form, so it is not lost
       var map = { 'q-in': ci.value, 'q-out': co.value };
-      var a = form.querySelector('#adults'), k = form.querySelector('#children');
+      var a = form.querySelector('#adults');
       if (a) map['q-adults'] = a.value;
-      if (k) map['q-children'] = k.value;
       Object.keys(map).forEach(function (id) {
         var t = document.getElementById(id);
         if (t && map[id]) t.value = map[id];
@@ -137,7 +136,7 @@
         'Email: ' + val('q-email'),
         'Check-in: ' + (val('q-in') || 'not decided'),
         'Check-out: ' + (val('q-out') || 'not decided'),
-        'Guests: ' + plural(val('q-adults'), 'adult') + ', ' + plural(val('q-children'), 'child', 'children'),
+        'Guests: ' + plural(val('q-adults'), 'guest'),
         '',
         val('q-msg') || '(no message)'
       ];

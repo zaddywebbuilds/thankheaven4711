@@ -27,6 +27,18 @@ BANNED = [
      "The complex is a low-rise; do not describe it as a tower or high-rise."),
     (r"\bunit 711\b[^.]{0,60}\b(floor|storey|story)\s*(seven|7)\b",
      "711 is not a floor number."),
+    # --- owner corrections, Jan 1 2027 ---
+    (r"\b(sleeps|sleep)\s+(four|4)\b|\bfour guests\b|\bmaximum occupancy is four\b",
+     "Maximum occupancy is TWO. The unit is a couples retreat."),
+    (r"\b(unit 711|our condo|the condo|our unit|our building)\b[^.]{0,80}\b(in|at)\s+(Kihei|South Kihei|South Maui|Wailea|Makena)\b",
+     "The unit is in Honokowai, Lahaina, West Maui. It is not in or near the south side."),
+    (r"\b(Kihei|South Maui|Makena|Wailea|Kamaole)\b[^.]{0,60}\b(walking distance|a short drive|minutes? away)\b[^.]{0,60}\b(of|from) (the|our) (condo|unit|lanai|lawn|property|building)\b|\b(off|from) (the|our) (lawn|lanai|condo|unit)\b[^.]{0,50}\b(Kihei|South Maui|Makena|Wailea|Kamaole)\b[^.]{0,30}\b(a short drive|walking distance|minutes)\b",
+     "The south side is about an hour away, not a short drive."),
+    (r"\bturtles?\b[^.]{0,60}\bhaul out\b[^.]{0,40}\blawn\b|\bhaul out on the lawn\b",
+     "Turtles graze the reef and sometimes rest on the sand; they do not haul out on the lawn."),
+    (r"\brocky\s+(shore|shoreline|lava)\b[^.]{0,60}\b(711|Maui Sands|our condo|the lawn)\b"
+     r"|\b(711|Maui Sands|below the property|near the condo|off the lawn)\b[^.]{0,60}\brocky\s+(shore|shoreline)\b",
+     "The beach in front of the property is sandy with a walking path, not rocky."),
     (r"\b(4711|47-11)\s+S\.?\s*Kihei\b",
      "Wrong address. The property is 3559 Lower Honoapiilani Rd, Lahaina, HI 96761."),
     (r"\b96767\b",
