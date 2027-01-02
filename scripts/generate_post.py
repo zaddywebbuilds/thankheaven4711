@@ -213,6 +213,12 @@ def duplicate_of(slug, existing_slugs):
 
 
 # Paths the model keeps inventing, and what it actually meant.
+_SITE_PAGES = {
+    "index", "rooms", "views", "property", "gallery", "guide", "booking",
+    "checkout", "west-maui-oceanfront-condo-rental",
+    "maui-sands-seaside-unit-711", "honokowai-vacation-rental",
+}
+
 _BAD_HREFS = {
     "/photos.html": "/gallery.html",
     "/photos/": "/gallery.html",
@@ -254,6 +260,14 @@ def repair_html(html, existing_slugs):
         else:
             html = re.sub(r'<a href="#%s">(.*?)</a>' % re.escape(frag), r"\1", html)
             fixes.append("unlinked dead anchor #%s" % frag)
+
+    # a blog slug written at the root, missing its /blog/ prefix
+    for slug in sorted(set(re.findall(r'href="/([a-z0-9-]+)\.html"', html))):
+        if slug in _SITE_PAGES:
+            continue
+        if slug in existing_slugs:
+            html = html.replace('href="/%s.html"' % slug, 'href="/blog/%s.html"' % slug)
+            fixes.append("/%s.html -> /blog/%s.html" % (slug, slug))
 
     # links to posts that were never written
     for slug in sorted(set(re.findall(r'href="/blog/([a-z0-9-]+)\.html"', html))):

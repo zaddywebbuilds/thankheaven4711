@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).parent.parent
 PAGE_GROUPS = {
     "rooms.html":    ["living", "bedroom", "kitchen", "bathroom", "lanai"],
     "views.html":    ["water", "rainbows", "sailboats", "evening"],
-    "property.html": ["grounds", "walkway", "birds", "geckos"],
+    "property.html": ["grounds", "walkway", "birds", "geckos", "aerial"],
 }
 
 
@@ -47,6 +47,7 @@ def main():
     t = re.sub(r'(?P<head><button class="gf[^"]*" data-cat="(?P<cat>[a-z]+)" type="button">[^<]*)<i>\d+</i>',
                pill, t)
     t = re.sub(r"\b\d+ pictures from the owner", "%d pictures from the owner" % total, t)
+    t = re.sub(r"\b\d+ photographs (of Unit 711|from the owner)", lambda m: "%d photographs %s" % (total, m.group(1)), t)
     t = re.sub(r"All \d+ photographs", "All %d photographs" % total, t)
     t = re.sub(r'(<span id="gn">)\d+(</span>)', r"\g<1>%d\g<2>" % total, t)
     if t != orig:
@@ -74,6 +75,19 @@ def main():
         if grp:
             n = sum(cat.get(c, 0) for c in grp)
             t = re.sub(r"\b\d+ original room photographs", "%d original room photographs" % n, t)
+
+        # cards that link to another page of the site rather than a gallery anchor
+        def pagecard(m):
+            n = sum(cat.get(c, 0) for c in PAGE_GROUPS[m.group("page") + ".html"])
+            return "%s%d photographs</div>" % (m.group("head"), n)
+
+        t = re.sub(
+            r'(?P<head>href="/(?P<page>rooms|views|property)\.html"'
+            r'(?:(?!</a>).){0,400}?<div class="ccard__s">)\d+ photographs</div>',
+            pagecard, t, flags=re.S)
+
+        # any remaining bare total in prose
+        t = re.sub(r"All \d+ photographs", "All %d photographs" % total, t)
 
         if t != orig:
             p.write_text(t, encoding="utf-8"); changed.append(p.name)
