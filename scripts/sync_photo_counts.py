@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).parent.parent
 # which gallery categories make up each page's headline count
 PAGE_GROUPS = {
     "rooms.html":    ["living", "bedroom", "kitchen", "bathroom", "lanai"],
-    "views.html":    ["water", "rainbows", "sailboats", "evening"],
+    "views.html":    ["water", "rainbows", "sailboats", "evening", "local"],
     "property.html": ["grounds", "walkway", "birds", "geckos", "aerial"],
 }
 
